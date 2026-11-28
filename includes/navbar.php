@@ -1,7 +1,7 @@
 <header class="navbar">
     <div class="navbar__inner">
         <a href="dashboard_mahasiswa.php" class="navbar__brand">
-            <span>sylvara</span>
+            <img src="../images/logo_sylvara.png" alt="logo" class="logo">
         </a>
 
         <button class="navbar__toggle" type="button" aria-label="Buka menu" aria-expanded="false"

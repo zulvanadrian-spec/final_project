@@ -4,7 +4,7 @@
   --sage: #b8a8e5;
   --cream: #f6f4fb;
   --paper: #fff;
-  --gold: #f6c936;
+  --gold: #D4AF37;
   --ink: #242743;
   --muted: #73758a;
   --line: rgba(36, 39, 67, 0.12);
@@ -14,7 +14,6 @@
   --putih-tulang-netral: #F8F7F4; /* Putih tulang netral (lebih mendekati putih) */
   --biru-tua: #0F172A;        /* Biru dongker gelap (Midnight Navy) */
   --biru-indigo: #1E2952;     /* Biru tua keunguan */
-  --gold-gelap: rgb(187, 159, 0);
   --gold-terang: rgb(255, 230, 0);
 }
 :root {
@@ -45,7 +44,7 @@ body {
     font-family: var(--font-isi);
 }
 
-h1, h2, h3 {
+h1, h2, h3 p{
     font-family: var(--font-judul);
 }
 

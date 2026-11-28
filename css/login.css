@@ -24,18 +24,21 @@
   flex-direction: column;
   justify-content: center;
   padding: 3rem 2.5rem;
-  color: var(--forest);
-  background: var(--putih-tulang);;
+  color: var(--cream);
+  background-image: 
+  linear-gradient(to bottom, rgba(4, 0, 53, 0.85) 0%, rgba(255, 255, 255, 0.95) 100%), 
+  url('../images/corak.jpg');
+  background-size: cover;
+  background-position: center;
 }
 .login-sisi h2 {
   font-size: 1.9rem;
   line-height: 1.25;
   margin-bottom: 1rem;
-  background: var(--putih-tulang);
 }
 .login-sisi p {
   line-height: 1.7;
-  color: var(--frosted-mint);
+  color: var(--cream);
 }
 
 /* form kanan */
@@ -106,10 +109,10 @@
 .btn-submit {
   width: 100%;
   padding: 0.8rem;
-  background: var(--gold);
+  background: var(--gold-terang);
   color: var(--forest);
   border: none;
-  border-radius: 6px;
+  border-radius: 50px;
   font-size: 1rem;
   font-weight: bold;
   cursor: pointer;
@@ -149,16 +152,26 @@
 /* ===== PILIHAN PERAN ===== */
 .peran {
   border: none;
-  display: flex;
-  gap: 0.75rem;
-  margin-bottom: 1.1rem;
+  padding: 0;
+  margin-bottom: 1.25rem;
 }
 
 .peran legend {
   font-size: 0.9rem;
   font-weight: bold;
   color: var(--teks-gelap);
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.2rem;
+}
+
+.peran-petunjuk {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin: 0 0 0.75rem 0;
+}
+
+.peran-grid {
+  display: flex;
+  gap: 0.75rem;
 }
 
 .peran-opsi {
@@ -175,59 +188,91 @@
   height: 0;
 }
 
-.peran-opsi span {
+/* KONDISI NORMAL (TIDAK DIPILIH) -> Card Netral Terang */
+.peran-card {
   display: block;
-  padding: 0.7rem 0.9rem;
-  border: 1px solid var(--cream);
-  border-radius: 6px;
-  background: var(--forest);
+  height: 100%;
+  padding: 0.85rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  transition: all 0.2s ease;
 }
 
-.peran-opsi strong {
-  display: block;
-  color: var(--cream);
+.peran-opsi:hover .peran-card {
+  border-color: var(--forest);
+  background: #f8fafc;
+  transform: translateY(-2px);
 }
 
-.peran-opsi h4 {
-  display: block;
-  color: var(--forest);
+.peran-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.3rem;
 }
 
-.peran-opsi small {
+.peran-card strong {
+  color: var(--teks-gelap);
+  font-size: 0.95rem;
+}
+
+/* Lingkaran Radio Buatan */
+.radio-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #94a3b8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.peran-card small {
+  display: block;
   color: #6b7280;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
+  line-height: 1.35;
 }
 
-.peran-opsi input:checked + span {
-  border-color: var(--dusty-olive);
+/* KONDISI DIPILIH (:checked) -> Card Menonjol & Lingkaran Terisi */
+.peran-opsi input:checked + .peran-card {
+  border-color: var(--forest);
   background: var(--frosted-mint);
   box-shadow: 0 0 0 3px var(--tea-green);
 }
 
-.peran-opsi input:focus-visible + span {
+.peran-opsi input:checked + .peran-card strong {
+  color: var(--forest);
+}
+
+.peran-opsi input:checked + .peran-card small {
+  color: #374151;
+}
+
+.peran-opsi input:checked + .peran-card .radio-dot {
+  border-color: var(--forest);
+  background: var(--forest);
+}
+
+.peran-opsi input:checked + .peran-card .radio-dot::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--frosted-mint);
+}
+
+/* Fokus keyboard */
+.peran-opsi input:focus-visible + .peran-card {
   outline: 2px solid var(--dusty-olive);
   outline-offset: 2px;
 }
 
-.petunjuk {
-  font-size: 0.8rem;
-  color: #6b7280;
-  margin-top: 0.35rem;
-}
-
-.kolom input[type="file"] {
-  padding: 0.65rem 0.8rem;
-  border: 1px dashed var(--muted-olive-2);
-  background: var(--frosted-mint);
-  font-size: 0.9rem;
-  cursor: pointer;
-}
-.kolom input[type="file"]:focus {
-  border-color: var(--dusty-olive);
-}
-
 @media (max-width: 480px) {
-  .peran { flex-direction: column; }
+  .peran-grid { flex-direction: column; }
 }
 
 @media (max-width: 700px) {
