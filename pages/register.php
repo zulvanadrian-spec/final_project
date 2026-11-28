@@ -27,34 +27,45 @@ unset($_SESSION['error']);
                     tempat.</p>
             </div>
 
-            <form class="login-form" id="form-daftar" action="../proses/proses_register.php" method="post" enctype="multipart/form-data">
+            <form class="login-form" id="form-daftar" action="../proses/proses_register.php" method="post"
+                enctype="multipart/form-data">
                 <h1>Daftar</h1>
                 <p class="sub">Isi data dirimu dengan benar.</p>
 
                 <?php if ($error): ?>
-                    <div style="background: #fee2e2; color: #b91c1c; padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 14px;">
+                    <div
+                        style="background: #fee2e2; color: #b91c1c; padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 14px;">
                         <?= htmlspecialchars($error) ?>
                     </div>
                 <?php endif; ?>
 
                 <fieldset class="peran">
-                    <legend>Daftar sebagai</legend>
+                    <legend>Pilih Peran Akun</legend>
+                    <p class="peran-petunjuk">Klik salah satu kartu di bawah sesuai tujuan pendaftaranmu.</p>
 
-                    <label class="peran-opsi">
-                        <input type="radio" name="peran" value="mahasiswa" checked>
-                        <span>
-                            <h4>Mahasiswa</h4>
-                            <small>Mendaftar ke kepanitiaan</small>
-                        </span>
-                    </label>
+                    <div class="peran-grid">
+                        <label class="peran-opsi">
+                            <input type="radio" name="peran" value="mahasiswa" checked>
+                            <span class="peran-card">
+                                <span class="peran-header">
+                                    <strong>Mahasiswa</strong>
+                                    <span class="radio-dot"></span>
+                                </span>
+                                <small>Untuk mendaftar sebagai anggota/panitia kegiatan</small>
+                            </span>
+                        </label>
 
-                    <label class="peran-opsi">
-                        <input type="radio" name="peran" value="rekruter">
-                        <span>
-                            <strong>Rekruter</strong>
-                            <small>Perlu kode dari admin</small>
-                        </span>
-                    </label>
+                        <label class="peran-opsi">
+                            <input type="radio" name="peran" value="rekruter">
+                            <span class="peran-card">
+                                <span class="peran-header">
+                                    <strong>Rekruter</strong>
+                                    <span class="radio-dot"></span>
+                                </span>
+                                <small>Untuk membuat event sekaligus membuka rekruitmen kepanitiaan (butuh ACC admin)</small>
+                            </span>
+                        </label>
+                    </div>
                 </fieldset>
 
                 <div class="kolom">
@@ -97,7 +108,7 @@ unset($_SESSION['error']);
                 <div class="kolom" id="kolom-berkas" hidden>
                     <label for="berkas">Bukti verifikasi rekruter</label>
                     <input type="file" id="berkas" name="berkas" accept="image/png,image/jpeg,application/pdf">
-                    <p class="petunjuk">Unggah SK kepanitiaan atau surat tugas (PNG, JPG, atau PDF, maksimal 2 MB).
+                    <p class="petunjuk" style="font-size: xx-small">Unggah SK kepanitiaan atau surat tugas (PNG, JPG, atau PDF, maksimal 2 MB).
                         Akunmu aktif setelah admin memeriksanya.</p>
                     <p class="pesan-error" id="error-berkas" hidden></p>
                 </div>

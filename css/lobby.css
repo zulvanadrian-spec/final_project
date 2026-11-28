@@ -50,20 +50,20 @@
   padding: 0.5rem 1rem;
   border-radius: 50px;
   font-size: 0.95rem;
-  background-color: var(--gold);
+  background-color: var(--gold-terang);
 }
 
 .btn-login {
   border-radius: 50px;
-  color: var(--forest);
-  border: 1px solid var(--gold);
+  color: black;
+  border: 1px solid var(--gold-terang);
   display: inline-block;
   cursor: pointer;
   will-change: transform;
   transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .btn-login:hover {
-  background: var(--gold-terang);
+  background: var(--gold);
   transform: translateY(-2px);
   filter: drop-shadow(0 4px 10px rgba(15, 12, 34, 0.599));
   transform: scale(1.07);
@@ -74,15 +74,15 @@
   display: inline-block;
   cursor: pointer;
   border-radius: 50px;
-  background-color: var(--gold);
-  color: var(--forest);
-  border: 1px solid var(--gold);
+  background-color: var(--gold-terang);
+  color: black;
+  border: 1px solid var(--gold-terang);
   will-change: transform;
   transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .btn-daftar:hover {
-  background: var(--gold-terang);
+  background: var(--gold);
   transform: scale(1.07);;
   filter: drop-shadow(0 4px 10px rgba(15, 12, 34, 0.599));
 }
@@ -122,7 +122,7 @@
 .btn-hero {
   display: inline-block;
   padding: 1rem 2rem;
-  background: var(--gold);
+  background: var(--gold-terang);
   color: var(--forest);
   text-decoration: none;
   border-radius: 150px;
@@ -133,7 +133,7 @@
   opacity 0.45s ease;
 }
 .btn-hero:hover {
-  background: var(--gold-terang);
+  background: var(--gold);
   transform: scale(1.06) translateY(-1px);
   opacity: 0.92;
 }
