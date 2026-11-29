@@ -27,7 +27,10 @@ if (isset($_SESSION['role']) && isset($tujuan[$_SESSION['role']])) {
     <link
         href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Manrope:wght@400;500;600&display=swap"
         rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
 
 <body>
     <header class="navbar">
@@ -127,8 +130,100 @@ if (isset($_SESSION['role']) && isset($tujuan[$_SESSION['role']])) {
                 </div>
             </div>
         </section>
-
     </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // 1. Scroll Reveal yang lebih terasa
+            const targetElemen = document.querySelectorAll(
+                ".tentang-judul, .tentang-isi, .divisi-header, .divisi-card"
+            );
+
+            targetElemen.forEach((el) => {
+                el.classList.add("reveal-item");
+                if (el.classList.contains("divisi-card")) {
+                    const urutanKartu = Array.from(document.querySelectorAll(".divisi-card")).indexOf(el);
+                    el.style.transitionDelay = `${urutanKartu * 0.18}s`;
+                }
+            });
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("sudah-muncul");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            targetElemen.forEach((el) => observer.observe(el));
+
+            // 2. Efek Parallax & Bayangan Navbar saat di-scroll
+            const navbar = document.querySelector(".navbar");
+            const heroIsi = document.querySelector(".hero-isi");
+
+            window.addEventListener("scroll", () => {
+                const scrollY = window.scrollY;
+
+                // Navbar shadow
+                if (scrollY > 30) {
+                    navbar.style.boxShadow = "0 6px 24px rgba(4, 0, 53, 0.2)";
+                } else {
+                    navbar.style.boxShadow = "none";
+                }
+
+                // Hero text bergerak perlahan saat di-scroll ke bawah (parallax)
+                if (heroIsi && scrollY < 600) {
+                    heroIsi.style.transform = `translateY(${scrollY * 0.22}px)`;
+                    heroIsi.style.opacity = `${1 - scrollY / 550}`;
+                }
+
+                card.addEventListener("mouseleave", () => {
+                    card.style.transform = "";
+                });
+            });
+
+            // 4. Interaksi Mobile: Auto-Highlight kartu saat di-scroll ke tengah layar & Touch Tilt
+            const isMobile = window.matchMedia("(max-width: 768px)").matches;
+
+            if (isMobile) {
+                // Observer khusus untuk menyalakan kartu yang sedang berada di tengah layar HP
+                const mobileCardObserver = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("kartu-aktif-mobile");
+                        } else {
+                            entry.target.classList.remove("kartu-aktif-mobile");
+                        }
+                    });
+                }, {
+                    rootMargin: "-25% 0px -25% 0px", // Fokus aktif di area 50% tengah layar
+                    threshold: 0.3
+                });
+
+                cards.forEach((card) => {
+                    mobileCardObserver.observe(card);
+
+                    // Efek 3D tilt ringan mengikuti geseran jari di atas kartu
+                    card.addEventListener("touchmove", (e) => {
+                        const touch = e.touches[0];
+                        const rect = card.getBoundingClientRect();
+                        const x = touch.clientX - rect.left;
+                        const y = touch.clientY - rect.top;
+                        const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -5;
+                        const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 5;
+
+                        card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+                    }, { passive: true });
+
+                    card.addEventListener("touchend", () => {
+                        card.style.transform = "";
+                    });
+                });
+            }
+
+        });
+    </script>
 </body>
 
 </html>
