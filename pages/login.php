@@ -31,13 +31,15 @@ unset($_SESSION['error'], $_SESSION['sukses']);
                 <p class="sub">Masukkan akun yang sudah kamu daftarkan.</p>
 
                 <?php if ($error): ?>
-                    <div style="background: #fee2e2; color: #b91c1c; padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 14px;">
+                    <div class="alert-getar"
+                        style="background: #fee2e2; color: #b91c1c; padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 14px;">
                         <?= htmlspecialchars($error) ?>
                     </div>
                 <?php endif; ?>
 
                 <?php if ($sukses): ?>
-                    <div style="background: #dcfce7; color: #15803d; padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 14px;">
+                    <div
+                        style="background: #dcfce7; color: #15803d; padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 14px;">
                         <?= htmlspecialchars($sukses) ?>
                     </div>
                 <?php endif; ?>
@@ -64,13 +66,27 @@ unset($_SESSION['error'], $_SESSION['sukses']);
     </main>
 
     <script>
-        const input = document.getElementById("password");
-        const tombol = document.getElementById("lihat");
+        document.addEventListener("DOMContentLoaded", () => {
+            const inputPassword = document.getElementById("password");
+            const tombolLihat = document.getElementById("lihat");
+            const formLogin = document.querySelector(".login-form");
+            const tombolSubmit = document.querySelector(".btn-submit");
+            const panelSisi = document.querySelector(".login-sisi");
+            const kartuLogin = document.querySelector(".login-kartu");
 
-        tombol.addEventListener("click", () => {
-            const tersembunyi = input.type === "password";
-            input.type = tersembunyi ? "text" : "password";
-            tombol.textContent = tersembunyi ? "Sembunyi" : "Lihat";
+            // 1. Toggle Lihat / Sembunyikan Password
+            tombolLihat.addEventListener("click", () => {
+                const tersembunyi = inputPassword.type === "password";
+                inputPassword.type = tersembunyi ? "text" : "password";
+                tombolLihat.textContent = tersembunyi ? "Sembunyi" : "Lihat";
+                inputPassword.focus();
+            });
+
+            // 2. Loading Spinner saat Form Login Dikirim (mencegah double-submit)
+            formLogin.addEventListener("submit", () => {
+                tombolSubmit.disabled = true;
+                tombolSubmit.innerHTML = `<span class="spinner-btn"></span> Memproses...`;
+            });
         });
     </script>
 </body>
