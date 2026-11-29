@@ -190,3 +190,159 @@
   .halaman-event .filter-baris { flex-direction: column; }
   .halaman-event .event { padding: 1.4rem; }
 }
+/* =========================================
+   PENYELARASAN PALET & INTERAKSI HALAMAN EVENT
+   ========================================= */
+@keyframes kartuEventMasuk {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.halaman-event {
+  background-color: #FAF8F5;
+  min-height: calc(100vh - 68px);
+}
+
+/* Filter & Pencarian */
+.halaman-event .filter-baris {
+  opacity: 0;
+  animation: kartuEventMasuk 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.halaman-event .filter-baris input,
+.halaman-event .filter-baris select {
+  border: 1.5px solid #e2e8f0;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.halaman-event .filter-baris input:focus,
+.halaman-event .filter-baris select:focus {
+  border-color: #121a41;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25);
+}
+
+/* Kartu Event */
+.halaman-event .event {
+  border: 1.5px solid transparent;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s ease,
+              border-color 0.35s ease;
+  opacity: 0;
+  animation: kartuEventMasuk 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Staggered delay untuk 6 kartu pertama */
+.halaman-event .event:nth-child(1) { animation-delay: 0.08s; }
+.halaman-event .event:nth-child(2) { animation-delay: 0.16s; }
+.halaman-event .event:nth-child(3) { animation-delay: 0.24s; }
+.halaman-event .event:nth-child(4) { animation-delay: 0.32s; }
+.halaman-event .event:nth-child(5) { animation-delay: 0.40s; }
+.halaman-event .event:nth-child(6) { animation-delay: 0.48s; }
+
+/* Hover Desktop (hanya untuk event yang buka) */
+.halaman-event .event:not(.tutup):hover {
+  transform: translateY(-6px);
+  border-color: #D4AF37;
+  box-shadow: 0 16px 32px rgba(18, 26, 65, 0.12);
+}
+
+/* Efek Sentuh & Scroll Spotlight di Mobile */
+.halaman-event .event:not(.tutup):active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 800px) {
+  .halaman-event .event:not(.tutup).kartu-aktif-mobile {
+    transform: translateY(-5px);
+    border-color: #D4AF37;
+    box-shadow: 0 14px 28px rgba(18, 26, 65, 0.12);
+  }
+  .halaman-event .event:not(.tutup).kartu-aktif-mobile .logo-pen {
+    background-color: #121a41;
+    color: #D4AF37;
+    transform: scale(1.08) rotate(-5deg);
+  }
+}
+
+/* Badge Inisial Logo Event */
+.halaman-event .logo-pen {
+  border: 1.5px solid #D4AF37;
+  background-color: #FAF8F5;
+  color: #121a41;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+              background-color 0.3s ease,
+              color 0.3s ease;
+}
+
+.halaman-event .event:not(.tutup):hover .logo-pen {
+  background-color: #121a41;
+  color: #D4AF37;
+  transform: scale(1.08) rotate(-5deg);
+}
+
+/* Status & Kapsul Divisi */
+.halaman-event .penyelenggara {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.halaman-event .kapsul {
+  background-color: #f1f5f9;
+  color: #121a41;
+  border: 1px solid #e2e8f0;
+  font-weight: 500;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.halaman-event .event:not(.tutup):hover .kapsul {
+  background-color: #FAF8F5;
+  border-color: rgba(212, 175, 55, 0.5);
+}
+
+/* Garis Bawah & Tombol Daftar Sekarang */
+.halaman-event .event-bawah {
+  border-top: 1px solid #eef2f6;
+}
+
+.halaman-event .btn-daftar-event {
+  padding: 0.7rem 1.35rem;
+  border-radius: 50px;
+  background-color: #121a41;
+  color: #D4AF37;
+  border: 1.5px solid #121a41;
+  font-weight: 700;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.3s ease,
+              color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.halaman-event .btn-daftar-event:hover {
+  background-color: #D4AF37;
+  color: #121a41;
+  border-color: #D4AF37;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(212, 175, 55, 0.35);
+}
+
+.halaman-event .btn-daftar-event:active {
+  transform: scale(0.95);
+}
+
+.halaman-event .btn-daftar-event.nonaktif {
+  border-radius: 50px;
+  background-color: #e2e8f0;
+  border-color: #e2e8f0;
+  color: #64748b;
+  cursor: not-allowed;
+}

@@ -77,8 +77,6 @@ unset($_SESSION['error'], $_SESSION['sukses']);
         <section class="isi-dashboard">
             <div class="form-wadah">
 
-                <a href="events.php" class="kembali">&larr; Kembali ke daftar event</a>
-
                 <div class="info-event">
                     <h1><?= htmlspecialchars($event->getNamaEvent()) ?></h1>
                     <p>Pelaksanaan <?= htmlspecialchars($event->getTanggalEvent()) ?> &bull; Status: <?= htmlspecialchars($event->getStatusEvent()) ?></p>
@@ -168,6 +166,8 @@ unset($_SESSION['error'], $_SESSION['sukses']);
 
             </div>
         </section>
+        <a href="events.php" class="kembali">&larr; Kembali ke daftar event</a>
+    </main>
     </main>
 
     <script src="../js/dashboard.js"></script>
