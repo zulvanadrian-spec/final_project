@@ -41,6 +41,11 @@ unset($_SESSION['error'], $_SESSION['sukses']);
 
     <main class="halaman-pendaftaran halaman-pendaftar">
         <section class="isi-dashboard">
+            
+            <div class="kepala-halaman">
+                <h1>Daftar Pendaftar</h1>
+                <p>Periksa dan kelola seluruh mahasiswa yang mendaftar ke event kamu.</p>
+            </div>
 
             <?php if ($sukses): ?>
                 <div style="background: #dcfce7; color: #15803d; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 14px;">

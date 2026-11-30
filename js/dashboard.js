@@ -1,4 +1,25 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // 0. Toggle Menu Hamburger Navbar (Responsif)
+  const toggleBtn = document.querySelector(".navbar__toggle");
+  const navbarMenu = document.getElementById("navbar-menu");
+
+  if (toggleBtn && navbarMenu) {
+    toggleBtn.addEventListener("click", () => {
+      const isOpen = navbarMenu.classList.toggle("is-open");
+      toggleBtn.classList.toggle("is-open", isOpen);
+      toggleBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    // Tutup menu otomatis jika klik di luar navbar
+    document.addEventListener("click", (e) => {
+      if (!toggleBtn.contains(e.target) && !navbarMenu.contains(e.target)) {
+        navbarMenu.classList.remove("is-open");
+        toggleBtn.classList.remove("is-open");
+        toggleBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
   // 1. Animasi Counter Angka pada 4 Kotak Ringkasan (0 -> angka asli)
   const angkaRingkasan = document.querySelectorAll(".ringkas-item strong");
 

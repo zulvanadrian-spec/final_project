@@ -2,6 +2,35 @@
    NAVBAR UTAMA (MOBILE & DESKTOP)
    ========================================= */
 
+/* ===== KUNCI LOGO NAVBAR GLOBAL (BERLAKU DI SEMUA HALAMAN) ===== */
+.navbar__brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+  text-decoration: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.navbar__logo {
+  height: 120 !important;
+  width: auto !important;
+  max-height: 120 !important;
+  max-width: 120px !important;
+  object-fit: contain !important;
+  display: block !important;
+  margin: 0 !important;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.28s ease !important;
+}
+
+.navbar__brand:hover .navbar__logo {
+  transform: scale(1.12) translateY(-2px) !important;
+  filter: drop-shadow(0 6px 12px rgba(212, 175, 55, 0.45)) !important;
+}
+
+.navbar__brand:active .navbar__logo {
+  transform: scale(0.96) !important;
+}
    /* Import Google Font: Plus Jakarta Sans */
 /* Import Kombinasi Font Berkelas: Playfair Display (Judul) + Outfit (UI & Angka) */
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap');
@@ -58,7 +87,7 @@ button {
 .kepala-pendaftaran h1,
 .profil-ringkas h1,
 .halaman-event .event h3 {
-  font-family: 'Playfair Display', Georgia, serif !important;
+  font-family: var(--font-judul) !important;
   letter-spacing: -0.01em;
 }
 
