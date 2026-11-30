@@ -1,77 +1,311 @@
-.halaman-dash-admin .isi-dashboard { padding-top: 2rem; }
+/* =========================================
+   DASHBOARD ADMIN — TEMA SYLVARA
+   ========================================= */
+@keyframes dashAdminMasuk {
+  0% { opacity: 0; transform: translateY(18px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
 
-.halaman-dash-admin .sapaan { margin-bottom: 1.25rem; }
+.navbar__logo {
+  height: 120px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.28s ease;
+}
+
+.navbar__brand:hover .navbar__logo {
+  transform: scale(1.12) translateY(-2px);
+  filter: drop-shadow(0 6px 12px rgba(212, 175, 55, 0.45));
+}
+
+.navbar__brand:active .navbar__logo {
+  transform: scale(0.96);
+}
+
+.halaman-dash-admin {
+  background: transparent !important;
+  min-height: calc(100vh - 68px);
+}
+
+.halaman-dash-admin .isi-dashboard {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2.25rem 1.5rem 3.5rem;
+  opacity: 0;
+  animation: dashAdminMasuk 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ===== SAPAAN ATAS ===== */
+.halaman-dash-admin .sapaan {
+  margin-bottom: 1.75rem;
+}
+
 .halaman-dash-admin .sapaan h1 {
-  font-size: 1.6rem;
-  color: var(--teks-gelap);
-}
-.halaman-dash-admin .sapaan p {
-  margin-top: 0.25rem;
-  font-size: 0.95rem;
-  color: #6b7280;
+  font-size: 1.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.35rem;
 }
 
-/* bagian yang butuh tindakan admin */
+.halaman-dash-admin .sapaan p {
+  font-size: 0.95rem;
+  color: rgba(250, 248, 245, 0.85);
+  margin: 0;
+}
+
+/* ===== BANNER PERLU TINDAKAN (VERIFIKASI) ===== */
 .halaman-dash-admin .perlu-tindakan {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  padding: 1.1rem 1.4rem;
-  background: #fff;
-  border-left: 4px solid #b7791f;
-  border-radius: 12px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  flex-wrap: wrap;
+  padding: 1.15rem 1.45rem;
+  margin-bottom: 1.75rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid #D4AF37;
+  box-shadow: 0 12px 28px rgba(4, 0, 53, 0.16);
 }
+
 .halaman-dash-admin .perlu-tindakan strong {
   display: block;
-  color: var(--teks-gelap);
+  font-size: 0.96rem;
+  color: #121a41;
+  margin-bottom: 0.2rem;
 }
+
 .halaman-dash-admin .perlu-tindakan small {
   display: block;
-  margin-top: 0.2rem;
-  font-size: 0.85rem;
-  color: #6b7280;
+  font-size: 0.84rem;
+  color: #475569;
 }
-.halaman-dash-admin .perlu-tindakan .btn-mini { white-space: nowrap; }
 
-/* angka ringkasan di dalam bagian */
-.halaman-dash-admin .bagian-dash .ringkasan { margin-top: 0; }
+.halaman-dash-admin .btn-mini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.3rem;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #D4AF37 0%, #f3d778 100%);
+  color: #121a41;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(212, 175, 55, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
 
-.halaman-dash-admin .warna-nonaktif { color: #6b7280; }
+.halaman-dash-admin .btn-mini:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(212, 175, 55, 0.5);
+}
+
+/* ===== BAGIAN & KEPALA SEKSI ===== */
+.halaman-dash-admin .bagian-dash {
+  margin-bottom: 2rem;
+}
+
+.halaman-dash-admin .bagian-kepala {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.halaman-dash-admin .bagian-kepala h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.halaman-dash-admin .bagian-kepala a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1.15rem;
+  border-radius: 50px;
+  background: rgba(18, 26, 65, 0.78);
+  color: #D4AF37;
+  border: 1.5px solid rgba(212, 175, 55, 0.5);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.halaman-dash-admin .bagian-kepala a:hover {
+  background: #D4AF37;
+  color: #121a41;
+  border-color: #D4AF37;
+  transform: translateY(-1px);
+}
 
 .halaman-dash-admin .hanya-baca {
-  font-size: 0.8rem;
-  color: #9ca3af;
+  display: inline-block;
+  padding: 0.38rem 0.95rem;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(250, 248, 245, 0.88);
+  font-size: 0.78rem;
+  font-weight: 600;
 }
 
-/* badge peran */
+/* ===== KARTU RINGKASAN ANGKA ===== */
+.halaman-dash-admin .ringkasan {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.halaman-dash-admin .ringkas-item {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 1.4rem 1.65rem;
+  border: 1px solid #eef2f6;
+  box-shadow: 0 12px 30px rgba(4, 0, 53, 0.1);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.halaman-dash-admin .ringkas-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(4, 0, 53, 0.15);
+}
+
+.halaman-dash-admin .ringkas-item strong {
+  display: block;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #121a41;
+  line-height: 1.15;
+  margin-bottom: 0.35rem;
+}
+
+.halaman-dash-admin .ringkas-item span {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #475569;
+}
+
+.halaman-dash-admin .warna-diterima {
+  color: #15803d !important;
+}
+
+.halaman-dash-admin .warna-menunggu {
+  color: #b45309 !important;
+}
+
+.halaman-dash-admin .warna-nonaktif {
+  color: #64748b !important;
+}
+
+/* ===== PANEL & TABEL MINI DI DASHBOARD ===== */
+.halaman-dash-admin .panel-dash {
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid #eef2f6;
+  box-shadow: 0 14px 36px rgba(4, 0, 53, 0.12);
+  overflow-x: auto;
+}
+
+.halaman-dash-admin .tabel-mini {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+}
+
+.halaman-dash-admin .tabel-event {
+  min-width: 720px;
+}
+
+.halaman-dash-admin .tabel-mini thead th {
+  background: #FAF8F5;
+  color: #121a41;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: left;
+  padding: 0.95rem 1.25rem;
+  border-bottom: 1.5px solid #e2e8f0;
+}
+
+.halaman-dash-admin .tabel-mini tbody td {
+  padding: 0.95rem 1.25rem;
+  font-size: 0.9rem;
+  color: #334155;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.halaman-dash-admin .tabel-mini tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.halaman-dash-admin .tabel-mini tbody tr:hover {
+  background: #FAF8F5;
+}
+
+.halaman-dash-admin .utama {
+  display: block;
+  font-weight: 700;
+  color: #121a41;
+}
+
+.halaman-dash-admin .sub {
+  display: block;
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-top: 0.15rem;
+}
+
+/* Badge Peran & Status Mini */
 .halaman-dash-admin .peran-badge {
   display: inline-block;
-  padding: 0.25rem 0.75rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: bold;
+  padding: 0.28rem 0.78rem;
+  border-radius: 50px;
+  font-size: 0.76rem;
+  font-weight: 700;
 }
-.halaman-dash-admin .peran-mahasiswa {
-  background: var(--frosted-mint);
-  color: var(--teks-gelap);
-  border: 1px solid var(--tea-green);
-}
-.halaman-dash-admin .peran-panitia {
-  background: var(--tea-green);
-  color: var(--teks-gelap);
-}
+
 .halaman-dash-admin .peran-admin {
-  background: var(--dusty-olive);
-  color: #fff;
+  background: #121a41;
+  color: #D4AF37;
 }
 
-.halaman-dash-admin .tabel-event { min-width: 640px; }
+.halaman-dash-admin .peran-panitia {
+  background: #fef3c7;
+  color: #b45309;
+}
 
-@media (max-width: 700px) {
-  .halaman-dash-admin .perlu-tindakan {
-    flex-direction: column;
-    align-items: flex-start;
+.halaman-dash-admin .peran-mahasiswa {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.halaman-dash-admin .status-mini {
+  display: inline-block;
+  padding: 0.26rem 0.75rem;
+  border-radius: 50px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: #f1f5f9;
+}
+
+.halaman-dash-admin .status-mini.warna-diterima {
+  background: #dcfce7;
+}
+
+@media (max-width: 720px) {
+  .halaman-dash-admin .isi-dashboard {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .halaman-dash-admin .ringkasan {
+    grid-template-columns: 1fr;
   }
 }

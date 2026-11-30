@@ -57,6 +57,10 @@ unset($_SESSION['error'], $_SESSION['sukses']);
                     </div>
                 </div>
 
+                <div style="text-align: right; margin: 12px 0 22px;">
+                    <a href="lupa_password.php" style="font-size: 13.5px; font-weight: 600; color: #121a41; text-decoration: none;">Lupa password?</a>
+                </div>
+
                 <button type="submit" class="btn-submit">Masuk</button>
 
                 <p class="pindah">Belum punya akun? <a href="register.php">Daftar di sini</a></p>

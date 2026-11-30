@@ -1,168 +1,266 @@
-.halaman-periksa .isi-dashboard { padding-top: 1.5rem; }
+/* =========================================
+   HALAMAN PERIKSA PENDAFTARAN — TEMA SYLVARA
+   ========================================= */
+@keyframes periksaMasuk {
+  0% { opacity: 0; transform: translateY(18px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.halaman-periksa {
+  background: transparent !important;
+  min-height: calc(100vh - 68px);
+}
+
+.halaman-periksa .isi-dashboard {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2.25rem 1.5rem 3.5rem;
+  opacity: 0;
+  animation: periksaMasuk 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
 
 .halaman-periksa .periksa-wadah {
-  max-width: 720px;
-  margin: 0 auto;
+  width: 100%;
 }
 
-.halaman-periksa .kembali {
-  display: inline-block;
-  margin-bottom: 0.75rem;
-  font-size: 0.9rem;
-  color: var(--dusty-olive);
-  text-decoration: none;
-}
-.halaman-periksa .kembali:hover { text-decoration: underline; }
-
-.halaman-periksa h1 {
-  font-size: 1.6rem;
-  color: var(--teks-gelap);
-  margin-bottom: 1.25rem;
+/* ===== KEPALA HALAMAN ===== */
+.halaman-periksa .kepala-halaman {
+  color: var(--cream);
+  margin-bottom: 1.75rem;
 }
 
+.halaman-periksa .kepala-halaman h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.35rem;
+}
+
+.halaman-periksa .kepala-halaman p {
+  font-size: 0.94rem;
+  color: rgba(250, 248, 245, 0.85);
+  margin: 0;
+}
+
+/* ===== KARTU PANEL PUTIH ===== */
 .halaman-periksa .panel {
-  background: #fff;
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid #eef2f6;
   padding: 1.75rem 2rem;
-  border-radius: 14px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 14px 36px rgba(4, 0, 53, 0.12);
 }
 
 .halaman-periksa .panel h2 {
-  font-size: 1.05rem;
-  color: var(--teks-gelap);
-  margin-bottom: 1.25rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #121a41;
+  margin: 0 0 1.35rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1.5px solid #f1f5f9;
 }
 
-/* data baca saja */
-.halaman-periksa .data {
+/* ===== GRID DATA PENDAFTARAN ===== */
+.halaman-periksa dl.data {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.1rem 1.5rem;
+  gap: 1.25rem 2rem;
 }
-.halaman-periksa .data .penuh { grid-column: 1 / -1; }
 
-.halaman-periksa .data dt {
+.halaman-periksa dl.data > div {
+  min-width: 0;
+}
+
+.halaman-periksa dl.data > div.penuh {
+  grid-column: 1 / -1;
+}
+
+.halaman-periksa dl.data dt {
   font-size: 0.78rem;
-  color: #6b7280;
-  margin-bottom: 0.25rem;
-}
-.halaman-periksa .data dd {
-  margin: 0;
-  color: var(--teks-gelap);
-  line-height: 1.5;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  margin-bottom: 0.35rem;
 }
 
-/* pilihan keputusan */
+.halaman-periksa dl.data dd {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #121a41;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ===== PILIHAN RADIO KEPUTUSAN ===== */
 .halaman-periksa .pilihan-keputusan {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.halaman-periksa label.keputusan {
   display: flex;
+  align-items: center;
   gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: 14px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #121a41;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.halaman-periksa label.keputusan input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #121a41;
+  cursor: pointer;
+}
+
+.halaman-periksa label.keputusan.terima:hover,
+.halaman-periksa label.keputusan.terima:has(input:checked) {
+  border-color: #16a34a;
+  background: #ecfdf5;
+  color: #15803d;
+}
+
+.halaman-periksa label.keputusan.terima:has(input:checked) input[type="radio"] {
+  accent-color: #16a34a;
+}
+
+.halaman-periksa label.keputusan.tolak:hover,
+.halaman-periksa label.keputusan.tolak:has(input:checked) {
+  border-color: #dc2626;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.halaman-periksa label.keputusan.tolak:has(input:checked) input[type="radio"] {
+  accent-color: #dc2626;
+}
+
+/* ===== KOLOM CATATAN ===== */
+.halaman-periksa .kolom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
   margin-bottom: 1.25rem;
 }
 
-.halaman-periksa .keputusan {
-  flex: 1;
-  position: relative;
-  cursor: pointer;
-}
-.halaman-periksa .keputusan input {
-  position: absolute;
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-.halaman-periksa .keputusan span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 50px;
-  border: 1px solid var(--tea-green);
-  border-radius: 10px;
-  font-weight: bold;
-  color: var(--teks-gelap);
-}
-.halaman-periksa .keputusan:hover span { background: #f6faef; }
-
-.halaman-periksa .keputusan.terima input:checked + span {
-  border-color: #2f855a;
-  background: #f0fbf4;
-  color: #2f855a;
-  box-shadow: 0 0 0 3px #c6efd6;
-}
-.halaman-periksa .keputusan.tolak input:checked + span {
-  border-color: #c53030;
-  background: #fdf1f0;
-  color: #c53030;
-  box-shadow: 0 0 0 3px #f6c9c6;
-}
-.halaman-periksa .keputusan input:focus-visible + span {
-  outline: 2px solid var(--dusty-olive);
-  outline-offset: 2px;
-}
-
-/* catatan */
 .halaman-periksa .kolom label {
-  display: block;
   font-size: 0.85rem;
-  font-weight: bold;
-  color: var(--teks-gelap);
-  margin-bottom: 0.4rem;
+  font-weight: 700;
+  color: #121a41;
 }
-.halaman-periksa textarea {
+
+.halaman-periksa .kolom textarea {
   width: 100%;
-  padding: 0.8rem 1rem;
-  border: 1px solid var(--tea-green);
-  border-radius: 10px;
-  font-family: inherit;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: var(--teks-gelap);
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #121a41;
+  font-size: 0.92rem;
+  line-height: 1.55;
   resize: vertical;
-}
-.halaman-periksa textarea:focus {
   outline: none;
-  border-color: var(--dusty-olive);
-  box-shadow: 0 0 0 3px var(--tea-green);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
+
+.halaman-periksa .kolom textarea::placeholder {
+  color: #94a3b8;
+}
+
+.halaman-periksa .kolom textarea:focus {
+  border-color: #D4AF37;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+}
+
 .halaman-periksa .kolom small {
-  display: block;
-  margin-top: 0.4rem;
   font-size: 0.8rem;
-  color: #6b7280;
+  color: #64748b;
+  line-height: 1.45;
 }
 
-.halaman-periksa .pesan-error {
-  margin-top: 1rem;
-  font-size: 0.9rem;
-  color: #c53030;
+/* ===== TOMBOL SIMPAN KEPUTUSAN ===== */
+.halaman-periksa .aksi-form {
+  display: flex;
+  justify-content: flex-end;
 }
 
-/* tombol */
 .halaman-periksa .btn-simpan {
-  display: block;
-  width: 100%;
-  height: 50px;
-  margin-top: 1.25rem;
-  background: var(--dusty-olive);
-  color: #fff;
+  padding: 0.8rem 1.6rem;
+  border-radius: 50px;
   border: none;
-  border-radius: 10px;
-  font-family: inherit;
-  font-size: 1rem;
-  font-weight: bold;
-  line-height: 50px;
-  text-align: center;
-  text-decoration: none;
+  background: linear-gradient(135deg, #D4AF37 0%, #f3d778 100%);
+  color: #121a41;
+  font-size: 0.9rem;
+  font-weight: 700;
   cursor: pointer;
-}
-.halaman-periksa .btn-simpan:hover { background: var(--palm-leaf); }
-
-.halaman-periksa .konfirmasi p {
-  line-height: 1.6;
-  color: var(--teks-gelap);
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-@media (max-width: 600px) {
-  .halaman-periksa .panel { padding: 1.4rem 1.2rem; }
-  .halaman-periksa .data { grid-template-columns: 1fr; }
+.halaman-periksa .btn-simpan:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(212, 175, 55, 0.5);
+}
+
+/* ===== TOMBOL KEMBALI DI POJOK KANAN BAWAH ===== */
+.halaman-periksa .baris-kembali-bawah {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+}
+
+.halaman-periksa .kembali {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.7rem 1.35rem;
+  border-radius: 50px;
+  background: #121a41;
+  color: #D4AF37;
+  border: 1.5px solid rgba(212, 175, 55, 0.45);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(4, 0, 53, 0.18);
+  transition: all 0.2s ease;
+}
+
+.halaman-periksa .kembali:hover {
+  background: #D4AF37;
+  color: #121a41;
+  border-color: #D4AF37;
+  transform: translateY(-2px);
+}
+
+/* ===== RESPONSIF MOBILE & SPLIT-SCREEN ===== */
+@media (max-width: 720px) {
+  .halaman-periksa .isi-dashboard {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .halaman-periksa .panel {
+    padding: 1.4rem 1.25rem;
+  }
+
+  .halaman-periksa dl.data,
+  .halaman-periksa .pilihan-keputusan {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .halaman-periksa .btn-simpan {
+    width: 100%;
+  }
 }

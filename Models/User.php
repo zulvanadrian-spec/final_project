@@ -61,5 +61,19 @@ class User {
 
     public static function hashPassword($plain) {
         return password_hash($plain, PASSWORD_DEFAULT);
-}
+    }
+
+    public static function cariByEmail($email) {
+        $db = Database::getConnection();
+        $stmt = $db->prepare("SELECT * FROM user WHERE email = ?");
+        $stmt->execute([$email]);
+        return $stmt->fetch(\PDO::FETCH_ASSOC) ?: null;
+    }
+
+    public static function ubahPassword($email, $passwordBaru) {
+        $db = Database::getConnection();
+        $hash = self::hashPassword($passwordBaru);
+        $stmt = $db->prepare("UPDATE user SET password = ? WHERE email = ?");
+        return $stmt->execute([$hash, $email]);
+    }
 }

@@ -33,11 +33,11 @@ unset($_SESSION['error'], $_SESSION['sukses']);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kelola Event - Rekruterin</title>
+    <title>Kelola Event - Sylvara</title>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/dashboard.css">
     <link rel="stylesheet" href="../css/pendaftaran.css">
-    <link rel="stylesheet" href="../css/kelola-event.css">
+    <link rel="stylesheet" href="../css/kelola-event.css?v=2">
 </head>
 
 <body>
@@ -55,13 +55,13 @@ unset($_SESSION['error'], $_SESSION['sukses']);
             </div>
 
             <?php if ($sukses): ?>
-                <div style="background: #dcfce7; color: #15803d; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 14px;">
+                <div style="background: #dcfce7; color: #15803d; padding: 12px 16px; border-radius: 12px; margin-bottom: 16px; font-size: 14px; font-weight: 600;">
                     <?= htmlspecialchars($sukses) ?>
                 </div>
             <?php endif; ?>
 
             <?php if ($error): ?>
-                <div style="background: #fee2e2; color: #b91c1c; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 14px;">
+                <div style="background: #fee2e2; color: #b91c1c; padding: 12px 16px; border-radius: 12px; margin-bottom: 16px; font-size: 14px; font-weight: 600;">
                     <?= htmlspecialchars($error) ?>
                 </div>
             <?php endif; ?>
@@ -91,7 +91,7 @@ unset($_SESSION['error'], $_SESSION['sukses']);
                         <?php if (empty($daftarEvent)): ?>
                             <tr>
                                 <td colspan="6" style="text-align: center; padding: 24px; color: #64748b;">
-                                    Belum ada event. Tambahkan event baru lewat formulir di bawah.
+                                    Belum ada event. Tambahkan event baru lewat tombol "+ Tambah Event".
                                 </td>
                             </tr>
                         <?php else: ?>
@@ -132,11 +132,11 @@ unset($_SESSION['error'], $_SESSION['sukses']);
 
             <!-- MODAL TAMBAH EVENT -->
             <div class="modal-overlay" id="modalTambahEvent">
-                <form class="panel-form" action="../proses/proses_event.php" method="POST">
+                <form class="panel-form" id="formTambahEvent" action="../proses/proses_event.php" method="POST">
                     <input type="hidden" name="aksi" value="tambah">
                     <div class="modal-kepala">
                         <h2>Tambah Event Baru</h2>
-                        <button type="button" class="btn-tutup-modal" id="btnTutupModal">&times;</button>
+                        <button type="button" class="btn-tutup-modal" id="btnTutupModal" aria-label="Tutup">&times;</button>
                     </div>
 
                     <div class="kolom">
@@ -159,6 +159,22 @@ unset($_SESSION['error'], $_SESSION['sukses']);
                         </div>
                     </div>
 
+                    <!-- BAGIAN DIVISI YANG DIBUTUHKAN -->
+                    <div class="bagian-divisi-form">
+                        <div class="divisi-form-kepala">
+                            <label>Divisi yang Dibutuhkan</label>
+                            <button type="button" class="btn-tambah-divisi" id="btnTambahBarisDivisi">+ Tambah Divisi</button>
+                        </div>
+
+                        <div class="daftar-input-divisi" id="daftarInputDivisi">
+                            <div class="baris-input-divisi">
+                                <input type="text" name="nama_divisi[]" placeholder="Nama divisi (misal: Acara)" required>
+                                <input type="number" name="kuota[]" min="1" value="5" placeholder="Kuota" title="Jumlah kuota" required>
+                                <button type="button" class="btn-hapus-baris" title="Hapus divisi" disabled>&times;</button>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="aksi-form">
                         <button type="button" class="btn-batal" id="btnBatalModal">Batal</button>
                         <button type="submit" class="btn-simpan">Simpan Event</button>
@@ -175,6 +191,8 @@ unset($_SESSION['error'], $_SESSION['sukses']);
         const btnBuka = document.getElementById('btnBukaModal');
         const btnTutup = document.getElementById('btnTutupModal');
         const btnBatal = document.getElementById('btnBatalModal');
+        const daftarDivisi = document.getElementById('daftarInputDivisi');
+        const btnTambahDivisi = document.getElementById('btnTambahBarisDivisi');
 
         const tutupModal = () => modal.classList.remove('is-open');
 
@@ -183,6 +201,34 @@ unset($_SESSION['error'], $_SESSION['sukses']);
         btnBatal.addEventListener('click', tutupModal);
         modal.addEventListener('click', (e) => {
             if (e.target === modal) tutupModal();
+        });
+
+        const perbaruiTombolHapus = () => {
+            const semuaBaris = daftarDivisi.querySelectorAll('.baris-input-divisi');
+            semuaBaris.forEach((baris) => {
+                const btnHapus = baris.querySelector('.btn-hapus-baris');
+                btnHapus.disabled = semuaBaris.length === 1;
+            });
+        };
+
+        btnTambahDivisi.addEventListener('click', () => {
+            const baris = document.createElement('div');
+            baris.className = 'baris-input-divisi';
+            baris.innerHTML = `
+                <input type="text" name="nama_divisi[]" placeholder="Nama divisi (misal: Publikasi)" required>
+                <input type="number" name="kuota[]" min="1" value="5" placeholder="Kuota" title="Jumlah kuota" required>
+                <button type="button" class="btn-hapus-baris" title="Hapus divisi">&times;</button>
+            `;
+            daftarDivisi.appendChild(baris);
+            baris.querySelector('input[type="text"]').focus();
+            perbaruiTombolHapus();
+        });
+
+        daftarDivisi.addEventListener('click', (e) => {
+            const btnHapus = e.target.closest('.btn-hapus-baris');
+            if (!btnHapus || btnHapus.disabled) return;
+            btnHapus.closest('.baris-input-divisi').remove();
+            perbaruiTombolHapus();
         });
     </script>
 </body>
