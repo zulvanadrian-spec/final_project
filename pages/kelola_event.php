@@ -38,58 +38,6 @@ unset($_SESSION['error'], $_SESSION['sukses']);
     <link rel="stylesheet" href="../css/dashboard.css">
     <link rel="stylesheet" href="../css/pendaftaran.css">
     <link rel="stylesheet" href="../css/kelola-event.css">
-    <style>
-        .panel-form {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 14px;
-            padding: 24px;
-            margin-top: 24px;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-        }
-        .panel-form h2 {
-            font-size: 18px;
-            margin-bottom: 16px;
-            color: #0f172a;
-        }
-        .panel-form .dua-kolom {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-        }
-        .panel-form .kolom {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            margin-bottom: 14px;
-        }
-        .panel-form label {
-            font-size: 13px;
-            font-weight: 600;
-            color: #334155;
-        }
-        .panel-form input,
-        .panel-form select {
-            padding: 10px 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 14px;
-            font-family: inherit;
-        }
-        .panel-form .btn-simpan {
-            background: #4f6f52;
-            color: #fff;
-            border: none;
-            padding: 10px 18px;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 14px;
-            cursor: pointer;
-        }
-        @media (max-width: 640px) {
-            .panel-form .dua-kolom { grid-template-columns: 1fr; }
-        }
-    </style>
 </head>
 
 <body>
@@ -100,9 +48,10 @@ unset($_SESSION['error'], $_SESSION['sukses']);
 
             <div class="kepala-halaman">
                 <div>
-                    <h1>Kelola event</h1>
+                    <h1>Kelola Event</h1>
                     <p>Event yang kamu kelola beserta divisi dan jumlah pendaftarnya.</p>
                 </div>
+                <button type="button" class="btn-tambah-event" id="btnBukaModal">+ Tambah Event</button>
             </div>
 
             <?php if ($sukses): ?>
@@ -181,38 +130,60 @@ unset($_SESSION['error'], $_SESSION['sukses']);
                 </table>
             </div>
 
-            <form class="panel-form" action="../proses/proses_event.php" method="POST" style="margin-top: 24px;">
-                <input type="hidden" name="aksi" value="tambah">
-                <h2>Tambah event baru</h2>
+            <!-- MODAL TAMBAH EVENT -->
+            <div class="modal-overlay" id="modalTambahEvent">
+                <form class="panel-form" action="../proses/proses_event.php" method="POST">
+                    <input type="hidden" name="aksi" value="tambah">
+                    <div class="modal-kepala">
+                        <h2>Tambah Event Baru</h2>
+                        <button type="button" class="btn-tutup-modal" id="btnTutupModal">&times;</button>
+                    </div>
 
-                <div class="dua-kolom">
                     <div class="kolom">
-                        <label for="nama_event">Nama event</label>
+                        <label for="nama_event">Nama Event</label>
                         <input type="text" id="nama_event" name="nama_event" placeholder="Contoh: Seminar Nasional Teknologi" required>
                     </div>
-                    <div class="kolom">
-                        <label for="tanggal_event">Tanggal event</label>
-                        <input type="date" id="tanggal_event" name="tanggal_event" required>
+
+                    <div class="dua-kolom">
+                        <div class="kolom">
+                            <label for="tanggal_event">Tanggal Event</label>
+                            <input type="date" id="tanggal_event" name="tanggal_event" required>
+                        </div>
+                        <div class="kolom">
+                            <label for="status_event">Status Awal</label>
+                            <select id="status_event" name="status_event">
+                                <option value="direncanakan">Direncanakan</option>
+                                <option value="open_recruitment">Open Recruitment</option>
+                                <option value="selesai">Selesai</option>
+                            </select>
+                        </div>
                     </div>
-                </div>
 
-                <div class="kolom">
-                    <label for="status_event">Status awal</label>
-                    <select id="status_event" name="status_event">
-                        <option value="direncanakan">Direncanakan</option>
-                        <option value="open_recruitment">Open Recruitment</option>
-                        <option value="selesai">Selesai</option>
-                    </select>
-                </div>
-
-                <div class="aksi-form">
-                    <button type="submit" class="btn-simpan">Simpan event</button>
-                </div>
-            </form>
+                    <div class="aksi-form">
+                        <button type="button" class="btn-batal" id="btnBatalModal">Batal</button>
+                        <button type="submit" class="btn-simpan">Simpan Event</button>
+                    </div>
+                </form>
+            </div>
 
         </section>
     </main>
 
     <script src="../js/dashboard.js"></script>
+    <script>
+        const modal = document.getElementById('modalTambahEvent');
+        const btnBuka = document.getElementById('btnBukaModal');
+        const btnTutup = document.getElementById('btnTutupModal');
+        const btnBatal = document.getElementById('btnBatalModal');
+
+        const tutupModal = () => modal.classList.remove('is-open');
+
+        btnBuka.addEventListener('click', () => modal.classList.add('is-open'));
+        btnTutup.addEventListener('click', tutupModal);
+        btnBatal.addEventListener('click', tutupModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) tutupModal();
+        });
+    </script>
 </body>
 </html>
