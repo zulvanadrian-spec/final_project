@@ -1,7 +1,7 @@
 <header class="navbar">
     <div class="navbar__inner">
         <a href="dashboard_admin.php" class="navbar__brand">
-            <span>Sylvara</span>
+            <img src="../images/logo_sylvara.png" alt="Logo Sylvara" class="navbar__logo">
         </a>
 
         <button class="navbar__toggle" type="button" aria-label="Buka menu" aria-expanded="false"
@@ -36,3 +36,47 @@
         </div>
     </div>
 </header>
+<div class="navbar__backdrop" id="navbar-backdrop"></div>
+
+<script>
+(function () {
+  const toggle = document.querySelector('.navbar__toggle');
+  const menu = document.getElementById('navbar-menu');
+  const backdrop = document.getElementById('navbar-backdrop');
+  if (!toggle || !menu) return;
+
+  function setOpen(open) {
+    menu.classList.toggle('is-open', open);
+    if (backdrop) backdrop.classList.toggle('is-open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+  }
+
+  toggle.addEventListener('click', function (e) {
+    e.stopPropagation();
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  if (backdrop) {
+    backdrop.addEventListener('click', function () {
+      setOpen(false);
+    });
+  }
+
+  menu.addEventListener('click', function (e) {
+    if (e.target.closest('a')) setOpen(false);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  window.matchMedia('(min-width: 900px)').addEventListener('change', function (e) {
+    if (e.matches) setOpen(false);
+  });
+})();
+</script>

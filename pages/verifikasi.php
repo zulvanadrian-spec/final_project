@@ -37,12 +37,13 @@ unset($_SESSION['error'], $_SESSION['sukses']);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Verifikasi Panitia - Rekruterin</title>
+    <title>Verifikasi Panitia - Sylvara</title>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/dashboard.css">
     <link rel="stylesheet" href="../css/pendaftaran.css">
     <link rel="stylesheet" href="../css/kelola-event.css">
-    <link rel="stylesheet" href="../css/kelola-akun.css">
-    <link rel="stylesheet" href="../css/verifikasi.css">
+    <link rel="stylesheet" href="../css/kelola-akun.css?v=2">
+    <link rel="stylesheet" href="../css/verifikasi.css?v=2">
 </head>
 <body>
     <?php include __DIR__ . '/../includes/navbar-admin.php'; ?>
@@ -157,6 +158,12 @@ unset($_SESSION['error'], $_SESSION['sukses']);
             </div>
 
             <p class="kosong" id="kosong" hidden>Tidak ada permohonan yang cocok.</p>
+
+            <div class="baris-kembali-bawah">
+                <a href="dashboard_admin.php" class="kembali">&larr; Kembali ke Dashboard</a>
+            </div>
+
+        </section>
 
         </section>
     </main>

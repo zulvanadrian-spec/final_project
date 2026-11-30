@@ -43,12 +43,12 @@ unset($_SESSION['error'], $_SESSION['sukses']);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kelola Divisi - Rekruterin</title>
+    <title>Kelola Divisi - Sylvara</title>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/dashboard.css">
     <link rel="stylesheet" href="../css/pendaftaran.css">
     <link rel="stylesheet" href="../css/kelola-event.css">
-    <link rel="stylesheet" href="../css/kelola-divisi.css">
+    <link rel="stylesheet" href="../css/kelola-divisi.css?v=2">
 </head>
 <body>
     <?php include __DIR__ . '/../includes/navbar-rekruter.php'; ?>
@@ -56,23 +56,21 @@ unset($_SESSION['error'], $_SESSION['sukses']);
     <main class="halaman-pendaftaran halaman-kelola halaman-divisi">
         <section class="isi-dashboard">
 
-            <a href="kelola_event.php" class="kembali">&larr; Kembali ke kelola event</a>
-
             <div class="kepala-halaman">
                 <div>
-                    <h1>Divisi</h1>
+                    <h1>Kelola Divisi</h1>
                     <p><?= htmlspecialchars($event->getNamaEvent()) ?></p>
                 </div>
             </div>
 
             <?php if ($sukses): ?>
-                <div style="background: #dcfce7; color: #15803d; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 14px;">
+                <div class="info-sukses">
                     <?= htmlspecialchars($sukses) ?>
                 </div>
             <?php endif; ?>
 
             <?php if ($error): ?>
-                <div style="background: #fee2e2; color: #b91c1c; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 14px;">
+                <div class="info-galat">
                     <?= htmlspecialchars($error) ?>
                 </div>
             <?php endif; ?>
@@ -90,30 +88,32 @@ unset($_SESSION['error'], $_SESSION['sukses']);
                     <tbody>
                         <?php if (empty($daftarDivisi)): ?>
                             <tr>
-                                <td colspan="4" style="text-align: center; padding: 24px; color: #64748b;">
+                                <td colspan="4" class="kosong">
                                     Belum ada divisi untuk event ini. Tambahkan lewat formulir di bawah.
                                 </td>
                             </tr>
                         <?php else: ?>
                             <?php foreach ($daftarDivisi as $d): ?>
                                 <?php
-                                    $idDiv   = (int) $d->getIdDivisi();
-                                    $kuota   = (int) $d->getKuota();
-                                    $terisi  = (int) ($terisiPerDivisi[$idDiv] ?? 0);
+                                    $idDiv  = (int) $d->getIdDivisi();
+                                    $kuota  = (int) $d->getKuota();
+                                    $terisi = (int) ($terisiPerDivisi[$idDiv] ?? 0);
                                 ?>
                                 <tr>
                                     <form action="../proses/proses_divisi.php" method="POST">
                                         <input type="hidden" name="aksi" value="ubah">
                                         <input type="hidden" name="id_event" value="<?= $id_event ?>">
                                         <input type="hidden" name="id_divisi" value="<?= $idDiv ?>">
-                                        <td>
-                                            <input type="text" name="nama_divisi" value="<?= htmlspecialchars($d->getNamaDivisi()) ?>" required style="padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; width: 100%;">
+                                        <td data-label="Nama Divisi">
+                                            <input type="text" class="input-tabel input-tabel-nama" name="nama_divisi" value="<?= htmlspecialchars($d->getNamaDivisi()) ?>" required>
                                         </td>
-                                        <td>
-                                            <input type="number" name="kuota" min="1" value="<?= $kuota ?>" required style="padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; width: 90px;">
+                                        <td data-label="Kuota">
+                                            <input type="number" class="input-tabel input-tabel-kuota" name="kuota" min="1" value="<?= $kuota ?>" required>
                                         </td>
-                                        <td><?= $terisi ?> dari <?= $kuota ?></td>
-                                        <td class="sel-aksi">
+                                        <td data-label="Terisi">
+                                            <span class="badge-terisi"><?= $terisi ?> dari <?= $kuota ?></span>
+                                        </td>
+                                        <td class="sel-aksi" data-label="Aksi">
                                             <button type="submit" class="aksi aksi-detail">Simpan</button>
                                         </td>
                                     </form>
@@ -124,14 +124,14 @@ unset($_SESSION['error'], $_SESSION['sukses']);
                 </table>
             </div>
 
-            <form class="panel-form" action="../proses/proses_divisi.php" method="POST" style="margin-top: 24px;">
+            <form class="panel-form" action="../proses/proses_divisi.php" method="POST">
                 <input type="hidden" name="aksi" value="tambah">
                 <input type="hidden" name="id_event" value="<?= $id_event ?>">
-                <h2>Tambah divisi</h2>
+                <h2>Tambah Divisi Baru</h2>
 
                 <div class="dua-kolom">
                     <div class="kolom">
-                        <label for="nama_divisi">Nama divisi</label>
+                        <label for="nama_divisi">Nama Divisi</label>
                         <input type="text" id="nama_divisi" name="nama_divisi" placeholder="Contoh: Acara / Humas" required>
                     </div>
                     <div class="kolom">
@@ -141,9 +141,13 @@ unset($_SESSION['error'], $_SESSION['sukses']);
                 </div>
 
                 <div class="aksi-form">
-                    <button type="submit" class="btn-simpan">Tambah divisi</button>
+                    <button type="submit" class="btn-simpan">+ Tambah Divisi</button>
                 </div>
             </form>
+
+            <div class="baris-kembali-bawah">
+                <a href="kelola_event.php" class="kembali">&larr; Kembali</a>
+            </div>
 
         </section>
     </main>

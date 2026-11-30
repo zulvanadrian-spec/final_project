@@ -1,150 +1,238 @@
-.halaman-verifikasi .isi-dashboard { padding-top: 2rem; }
-
-.halaman-verifikasi .info-sukses {
-  margin-bottom: 1rem;
-  padding: 0.8rem 1rem;
-  border-radius: 10px;
-  background: #f0fbf4;
-  color: #2f855a;
-  font-size: 0.92rem;
-}
-
-/* baris tab dan pencarian */
+/* =========================================
+   HALAMAN VERIFIKASI PANITIA — TEMA SYLVARA
+   ========================================= */
 .halaman-verifikasi .baris-filter {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
 }
 
 .halaman-verifikasi .tab-status {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  cursor: default;
 }
 
 .halaman-verifikasi .tab {
-  padding: 0.55rem 1rem;
-  border: 1px solid var(--tea-green);
-  border-radius: 999px;
-  background: #fff;
-  color: var(--teks-gelap);
-  font-family: inherit;
-  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.58rem 1.1rem;
+  border-radius: 50px;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.92);
+  color: #121a41;
+  font-size: 0.85rem;
+  font-weight: 700;
   cursor: pointer;
-}
-.halaman-verifikasi .tab:hover { background: var(--frosted-mint); }
-.halaman-verifikasi .tab[aria-pressed="true"] {
-  background: var(--dusty-olive);
-  border-color: var(--dusty-olive);
-  color: #fff;
-  font-weight: bold;
+  transition: all 0.2s ease;
 }
 
-.halaman-verifikasi .hitung {
-  margin-left: 0.3rem;
-  padding: 0.05rem 0.5rem;
-  border-radius: 999px;
-  background: var(--tea-green);
-  color: var(--teks-gelap);
-  font-size: 0.78rem;
-  font-weight: bold;
+.halaman-verifikasi .tab .hitung {
+  padding: 0.12rem 0.5rem;
+  border-radius: 50px;
+  background: #e2e8f0;
+  color: #121a41;
+  font-size: 0.75rem;
+  font-weight: 700;
 }
+
+.halaman-verifikasi .tab:hover {
+  background: #ffffff;
+  border-color: #D4AF37;
+}
+
+.halaman-verifikasi .tab[aria-pressed="true"] {
+  background: #121a41;
+  border-color: #D4AF37;
+  color: #D4AF37;
+  box-shadow: 0 6px 16px rgba(4, 0, 53, 0.2);
+}
+
 .halaman-verifikasi .tab[aria-pressed="true"] .hitung {
-  background: rgba(255, 255, 255, 0.25);
-  color: #fff;
+  background: #D4AF37;
+  color: #121a41;
 }
 
 .halaman-verifikasi #cari {
-  flex: 1;
-  min-width: 220px;
-  max-width: 340px;
-  height: 44px;
-  padding: 0 1rem;
-  border: 1px solid var(--tea-green);
-  border-radius: 10px;
-  background: #fff;
-  color: var(--teks-gelap);
-  font-family: inherit;
-  font-size: 0.92rem;
-}
-.halaman-verifikasi #cari:focus {
+  min-width: 240px;
+  padding: 0.68rem 1.15rem;
+  border-radius: 50px;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.95);
+  color: #121a41;
+  font-size: 0.88rem;
   outline: none;
-  border-color: var(--dusty-olive);
-  box-shadow: 0 0 0 3px var(--tea-green);
+  box-shadow: 0 6px 18px rgba(4, 0, 53, 0.12);
 }
 
-.halaman-verifikasi tr[hidden] { display: none; }
-.halaman-verifikasi .keterangan { max-width: 260px; line-height: 1.45; }
-
-/* tombol aksi */
-.halaman-verifikasi .aksi-setuju {
-  background: var(--dusty-olive);
-  color: #fff;
+.halaman-verifikasi #cari:focus {
+  border-color: #D4AF37;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25);
 }
-.halaman-verifikasi .aksi-setuju:hover { background: var(--palm-leaf); }
-.halaman-verifikasi .aksi-tolak {
-  background: none;
-  color: #c53030;
-}
-.halaman-verifikasi .aksi-tolak:hover { background: #fdf1f0; }
-.halaman-verifikasi .sel-aksi .aksi { margin-right: 0.25rem; }
 
-/* pratinjau berkas */
-.dialog-akun .pratinjau {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.3rem;
-  min-height: 200px;
-  padding: 1.5rem;
-  border: 1px dashed var(--muted-olive-2);
-  border-radius: 10px;
-  background: var(--frosted-mint);
-  text-align: center;
-}
-.dialog-akun .pratinjau span { font-size: 0.88rem; color: #6b7280; }
-.dialog-akun .pratinjau small { margin-top: 0.75rem; font-size: 0.8rem; color: #9ca3af; }
-
-/* dialog tolak */
-.dialog-akun .label-alasan {
+.halaman-verifikasi .keterangan {
   display: block;
-  margin-bottom: 0.4rem;
+  max-width: 240px;
   font-size: 0.85rem;
-  font-weight: bold;
+  color: #475569;
+  line-height: 1.45;
 }
-.dialog-akun textarea {
+
+/* Tombol Setujui & Tolak */
+.halaman-verifikasi .aksi-setuju {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.halaman-verifikasi .aksi-setuju:hover {
+  background: #16a34a;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.halaman-verifikasi .aksi-tolak {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.halaman-verifikasi .aksi-tolak:hover {
+  background: #dc2626;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* ===== DIALOG KEPUTUSAN VERIFIKASI ===== */
+dialog.dialog-akun {
+  margin: auto;
+  width: min(92vw, 480px);
+  border: 1.5px solid rgba(212, 175, 55, 0.45);
+  border-radius: 22px;
+  padding: 1.75rem 2rem;
+  background: #ffffff;
+  color: #121a41;
+  box-shadow: 0 24px 54px rgba(4, 0, 53, 0.35);
+}
+
+dialog.dialog-akun::backdrop {
+  background: rgba(4, 0, 53, 0.65);
+  backdrop-filter: blur(6px);
+}
+
+dialog.dialog-akun h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #121a41;
+  margin: 0 0 0.35rem;
+}
+
+dialog.dialog-akun .dialog-nama {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #475569;
+  padding-bottom: 0.9rem;
+  margin-bottom: 1rem;
+  border-bottom: 1.5px solid #f1f5f9;
+}
+
+dialog.dialog-akun .label-alasan {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #121a41;
+  margin-bottom: 0.45rem;
+}
+
+dialog.dialog-akun textarea {
   width: 100%;
   padding: 0.8rem 1rem;
-  border: 1px solid var(--tea-green);
-  border-radius: 10px;
-  font-family: inherit;
-  font-size: 0.93rem;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #121a41;
+  font-size: 0.9rem;
   line-height: 1.5;
-  color: var(--teks-gelap);
   resize: vertical;
-}
-.dialog-akun textarea:focus {
   outline: none;
-  border-color: var(--dusty-olive);
-  box-shadow: 0 0 0 3px var(--tea-green);
+  margin-bottom: 0.4rem;
 }
-.dialog-akun .petunjuk {
-  display: block;
-  margin-top: 0.4rem;
-  font-size: 0.8rem;
-  color: #6b7280;
-}
-.dialog-akun .btn-tolak {
-  background: #c53030;
-  color: #fff;
-}
-.dialog-akun .btn-tolak:hover { background: #9b2424; }
 
-@media (max-width: 700px) {
-  .halaman-verifikasi .baris-filter { flex-direction: column; align-items: stretch; }
-  .halaman-verifikasi #cari { max-width: none; }
+dialog.dialog-akun textarea:focus {
+  border-color: #D4AF37;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+}
+
+dialog.dialog-akun .petunjuk {
+  display: block;
+  font-size: 0.8rem;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+dialog.dialog-akun .pesan-error {
+  margin-top: 0.6rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #b91c1c;
+}
+
+dialog.dialog-akun .dialog-aksi {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  margin-top: 1.35rem;
+}
+dialog.dialog-akun .btn-batal {
+  padding: 0.78rem 1.35rem;
+  border-radius: 50px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+dialog.dialog-akun .btn-batal:hover {
+  background: #f1f5f9;
+  color: #121a41;
+}
+
+dialog.dialog-akun .btn-ya {
+  padding: 0.78rem 1.4rem;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg, #D4AF37 0%, #f3d778 100%);
+  color: #121a41;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+dialog.dialog-akun .btn-tolak {
+  padding: 0.78rem 1.4rem;
+  border-radius: 50px;
+  border: none;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .halaman-verifikasi #cari {
+    width: 100%;
+    min-width: 0;
+  }
 }

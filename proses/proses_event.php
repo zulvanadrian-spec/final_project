@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../autoload.php';
 
+use pbo_FP\Core\Database;
 use pbo_FP\Models\Event;
 
 session_start();
@@ -19,7 +20,6 @@ function validasiEvent($nama, $tanggal, $status) {
     if (!in_array($status, ['direncanakan', 'open_recruitment', 'selesai'], true)) return 'Status tidak valid.';
 
     return null;
-    
 }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST'
@@ -36,22 +36,63 @@ if ($aksi === 'tambah') {
     $tanggal = $_POST['tanggal_event'] ?? '';
     $status  = $_POST['status_event'] ?? '';
 
-    $tgl = DateTime::createFromFormat('Y-m-d', $tanggal);
-
-    if ($nama === '' || strlen($nama) > 150) {
-        kembali('error', 'Nama event wajib diisi (maksimal 150 karakter).');
-    }
-    if (!$tgl || $tgl->format('Y-m-d') !== $tanggal) {
-        kembali('error', 'Tanggal tidak valid.');
-    }
-    if (!in_array($status, ['direncanakan', 'open_recruitment', 'selesai'], true)) {
-        kembali('error', 'Status tidak valid.');
+    $pesan = validasiEvent($nama, $tanggal, $status);
+    if ($pesan) {
+        kembali('error', $pesan);
     }
 
-    if (Event::tambahEvent($_SESSION['id_user'], $nama, $tanggal, $status)) {
-        kembali('sukses', 'Event berhasil ditambahkan.');
+    // Kumpulkan daftar divisi yang valid dari form
+    $rawNamaDivisi = $_POST['nama_divisi'] ?? [];
+    $rawKuota      = $_POST['kuota'] ?? [];
+    $daftarDivisi  = [];
+
+    foreach ($rawNamaDivisi as $i => $namaDiv) {
+        $namaDiv = trim($namaDiv);
+        $kuota   = (int) ($rawKuota[$i] ?? 0);
+
+        if ($namaDiv === '') continue;
+        if (strlen($namaDiv) > 100) {
+            kembali('error', 'Nama divisi maksimal 100 karakter.');
+        }
+        if ($kuota < 1) {
+            kembali('error', 'Kuota setiap divisi minimal 1 orang.');
+        }
+
+        $daftarDivisi[] = [
+            'nama'  => $namaDiv,
+            'kuota' => $kuota,
+        ];
     }
-    kembali('error', 'Gagal menyimpan event.');
+
+    if (empty($daftarDivisi)) {
+        kembali('error', 'Minimal masukkan 1 divisi yang dibutuhkan.');
+    }
+
+    $db = Database::getConnection();
+
+    try {
+        $db->beginTransaction();
+
+        if (!Event::tambahEvent($_SESSION['id_user'], $nama, $tanggal, $status)) {
+            $db->rollBack();
+            kembali('error', 'Gagal menyimpan event.');
+        }
+
+        $idEventBaru = (int) $db->lastInsertId();
+        $stmtDivisi  = $db->prepare("INSERT INTO divisi (id_event, nama_divisi, kuota) VALUES (?, ?, ?)");
+
+        foreach ($daftarDivisi as $div) {
+            $stmtDivisi->execute([$idEventBaru, $div['nama'], $div['kuota']]);
+        }
+
+        $db->commit();
+        kembali('sukses', 'Event beserta ' . count($daftarDivisi) . ' divisi berhasil ditambahkan.');
+    } catch (\Throwable $e) {
+        if ($db->inTransaction()) {
+            $db->rollBack();
+        }
+        kembali('error', 'Terjadi kesalahan saat menyimpan event dan divisi.');
+    }
 }
 
 if ($aksi === 'ubah') {
@@ -86,4 +127,5 @@ if ($aksi === 'hapus') {
         throw $e;
     }
 }
+
 kembali('error', 'Aksi tidak dikenal.');

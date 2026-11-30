@@ -53,11 +53,11 @@ $daftarEventSistem = $db->query("
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Admin - Rekruterin</title>
+    <title>Dashboard Admin - Sylvara</title>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/dashboard.css">
     <link rel="stylesheet" href="../css/pendaftaran.css">
-    <link rel="stylesheet" href="../css/dashboard-admin.css">
+    <link rel="stylesheet" href="../css/dashboard-admin.css?v=2">
 </head>
 <body>
     <?php include __DIR__ . '/../includes/navbar-admin.php'; ?>

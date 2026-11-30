@@ -18,12 +18,12 @@ $semuaAkun = Admin::semuaAkun();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kelola Akun - Rekruterin</title>
+    <title>Kelola Akun - Sylvara</title>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/dashboard.css">
     <link rel="stylesheet" href="../css/pendaftaran.css">
     <link rel="stylesheet" href="../css/kelola-event.css">
-    <link rel="stylesheet" href="../css/kelola-akun.css">
+    <link rel="stylesheet" href="../css/kelola-akun.css?v=2">
 </head>
 <body>
     <?php include __DIR__ . '/../includes/navbar-admin.php'; ?>
@@ -119,6 +119,12 @@ $semuaAkun = Admin::semuaAkun();
             </div>
 
             <p class="kosong" id="kosong" hidden>Tidak ada akun yang cocok.</p>
+
+            <div class="baris-kembali-bawah">
+                <a href="dashboard_admin.php" class="kembali">&larr; Kembali ke Dashboard</a>
+            </div>
+
+        </section>
 
         </section>
     </main>

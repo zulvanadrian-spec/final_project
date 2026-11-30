@@ -1,127 +1,258 @@
-.halaman-divisi .isi-dashboard { padding-top: 1.5rem; }
+/* =========================================
+   HALAMAN KELOLA DIVISI & UBAH EVENT — SYLVARA
+   ========================================= */
+.halaman-divisi .isi-dashboard {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2.25rem 1.5rem 3.5rem;
+}
 
-.halaman-divisi .kembali {
-  display: inline-block;
-  margin-bottom: 0.75rem;
+/* ===== PEMBERITAHUAN ===== */
+.halaman-divisi .info-sukses,
+.halaman-divisi .info-galat {
+  margin-bottom: 1.15rem;
+  padding: 0.85rem 1.15rem;
+  border-radius: 12px;
   font-size: 0.9rem;
-  color: var(--dusty-olive);
-  text-decoration: none;
+  font-weight: 600;
 }
-.halaman-divisi .kembali:hover { text-decoration: underline; }
 
-/* tabel */
-.halaman-divisi .aksi-hapus:disabled {
-  color: #b0b5a8;
-  cursor: not-allowed;
+.halaman-divisi .info-sukses {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
 }
-.halaman-divisi .aksi-hapus:disabled:hover { background: none; }
 
+.halaman-divisi .info-galat {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+/* ===== INPUT DI DALAM TABEL DIVISI ===== */
 .halaman-divisi .tabel-wrap .kosong {
-  padding: 1.5rem;
+  text-align: center;
+  padding: 1.75rem;
+  color: #64748b;
   margin: 0;
 }
 
-/* pemberitahuan */
-.halaman-divisi .info-sukses,
-.halaman-divisi .info-galat {
-  margin-bottom: 1rem;
-  padding: 0.8rem 1rem;
+.halaman-divisi .input-tabel {
+  padding: 0.58rem 0.85rem;
+  border: 1.5px solid #cbd5e1;
   border-radius: 10px;
-  font-size: 0.92rem;
+  background: #f8fafc;
+  color: #121a41;
+  font-size: 0.9rem;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
-.halaman-divisi .info-sukses { background: #f0fbf4; color: #2f855a; }
-.halaman-divisi .info-galat  { background: #fdf1f0; color: #c53030; }
 
-/* formulir tambah dan ubah */
-.halaman-divisi .panel-form {
-  margin-top: 1.75rem;
-  max-width: 720px;
-  background: #fff;
-  padding: 1.75rem 2rem;
-  border-radius: 14px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+.halaman-divisi .input-tabel-nama {
+  width: 100%;
+  min-width: 180px;
 }
+
+.halaman-divisi .input-tabel-kuota {
+  width: 96px;
+}
+
+.halaman-divisi .input-tabel:focus {
+  border-color: #D4AF37;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+}
+
+.halaman-divisi .badge-terisi {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border-radius: 50px;
+  background: #FAF8F5;
+  border: 1px solid #e2e8f0;
+  color: #121a41;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ===== KARTU FORM (TAMBAH DIVISI & UBAH EVENT) ===== */
+.halaman-divisi .panel-form {
+  margin-top: 1.5rem;
+  width: 100%;
+  background: #ffffff;
+  padding: 1.75rem 2rem;
+  border-radius: 20px;
+  border: 1px solid #eef2f6;
+  box-shadow: 0 14px 36px rgba(4, 0, 53, 0.12);
+}
+
 .halaman-divisi .panel-form h2 {
-  font-size: 1.1rem;
-  color: var(--teks-gelap);
-  margin-bottom: 1.25rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #121a41;
+  margin: 0 0 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1.5px solid #f1f5f9;
 }
 
 .halaman-divisi .dua-kolom {
   display: grid;
   grid-template-columns: 2fr 1fr;
-  gap: 0 1.25rem;
+  gap: 1.15rem;
 }
-.halaman-divisi .kolom { margin-bottom: 1.1rem; }
+
+.halaman-divisi .kolom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1.1rem;
+}
 
 .halaman-divisi .kolom label {
   display: block;
-  font-size: 0.82rem;
-  color: #6b7280;
-  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #121a41;
 }
 
 .halaman-divisi .kolom input,
+.halaman-divisi .kolom select,
 .halaman-divisi .kolom textarea {
   width: 100%;
-  padding: 0 1rem;
-  border: 1px solid var(--tea-green);
-  border-radius: 10px;
-  background: #fff;
-  color: var(--teks-gelap);
-  font-family: inherit;
-  font-size: 0.95rem;
-}
-.halaman-divisi .kolom input { height: 48px; }
-.halaman-divisi .kolom textarea {
-  padding: 0.8rem 1rem;
-  line-height: 1.5;
-  resize: vertical;
-}
-.halaman-divisi .kolom input:focus,
-.halaman-divisi .kolom textarea:focus {
+  padding: 0.75rem 1rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+  color: #121a41;
+  font-size: 0.92rem;
   outline: none;
-  border-color: var(--dusty-olive);
-  box-shadow: 0 0 0 3px var(--tea-green);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.halaman-divisi .pesan-error {
-  margin-top: 0.4rem;
-  font-size: 0.85rem;
-  color: #c53030;
+.halaman-divisi .kolom input,
+.halaman-divisi .kolom select {
+  height: 46px;
 }
 
+.halaman-divisi .kolom input::placeholder {
+  color: #94a3b8;
+}
+
+.halaman-divisi .kolom input:focus,
+.halaman-divisi .kolom select:focus,
+.halaman-divisi .kolom textarea:focus {
+  border-color: #D4AF37;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+}
+
+/* ===== TOMBOL AKSI FORM ===== */
 .halaman-divisi .aksi-form {
   display: flex;
+  justify-content: flex-end;
   align-items: center;
   gap: 0.75rem;
   margin-top: 0.5rem;
 }
-.halaman-divisi .btn-simpan {
-  height: 48px;
-  padding: 0 1.6rem;
-  background: var(--dusty-olive);
-  color: #fff;
-  border: none;
-  border-radius: 10px;
-  font-family: inherit;
-  font-size: 0.95rem;
-  font-weight: bold;
-  cursor: pointer;
-}
-.halaman-divisi .btn-simpan:hover { background: var(--palm-leaf); }
 
 .halaman-divisi .btn-batal-form {
-  background: none;
-  border: none;
-  font-family: inherit;
-  font-size: 0.92rem;
-  color: #6b7280;
-  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.35rem;
+  border-radius: 50px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
-.halaman-divisi .btn-batal-form:hover { text-decoration: underline; }
 
-@media (max-width: 700px) {
-  .halaman-divisi .panel-form { padding: 1.4rem 1.2rem; }
-  .halaman-divisi .dua-kolom { grid-template-columns: 1fr; }
+.halaman-divisi .btn-batal-form:hover {
+  background: #f1f5f9;
+  color: #121a41;
+}
+
+.halaman-divisi .btn-simpan {
+  padding: 0.78rem 1.55rem;
+  background: linear-gradient(135deg, #D4AF37 0%, #f3d778 100%);
+  color: #121a41;
+  border: none;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.halaman-divisi .btn-simpan:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(212, 175, 55, 0.5);
+}
+
+/* ===== TOMBOL KEMBALI DI POJOK KANAN BAWAH ===== */
+.halaman-divisi .baris-kembali-bawah {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+}
+
+.halaman-divisi .kembali {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.7rem 1.35rem;
+  border-radius: 50px;
+  background: #121a41;
+  color: #D4AF37;
+  border: 1.5px solid rgba(212, 175, 55, 0.45);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(4, 0, 53, 0.18);
+  transition: all 0.2s ease;
+}
+
+.halaman-divisi .kembali:hover {
+  background: #D4AF37;
+  color: #121a41;
+  border-color: #D4AF37;
+  transform: translateY(-2px);
+}
+
+/* ===== RESPONSIF MOBILE & SPLIT-SCREEN ===== */
+@media (max-width: 820px) {
+  .halaman-divisi .isi-dashboard {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .halaman-divisi .panel-form {
+    padding: 1.4rem 1.25rem;
+  }
+
+  .halaman-divisi .dua-kolom {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .halaman-divisi .input-tabel-nama,
+  .halaman-divisi .input-tabel-kuota {
+    width: 100%;
+    max-width: 210px;
+  }
+
+  .halaman-divisi .aksi-form {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .halaman-divisi .btn-simpan,
+  .halaman-divisi .btn-batal-form {
+    width: 100%;
+    text-align: center;
+  }
 }

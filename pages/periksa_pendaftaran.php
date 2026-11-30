@@ -66,11 +66,11 @@ $halaman = 'pendaftar';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Periksa Pendaftaran - Rekruterin</title>
+    <title>Periksa Pendaftaran - Sylvara</title>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/dashboard.css">
     <link rel="stylesheet" href="../css/pendaftaran.css">
-    <link rel="stylesheet" href="../css/periksa-pendaftaran.css">
+    <link rel="stylesheet" href="../css/periksa-pendaftaran.css?v=2">
 </head>
 <body>
     <?php include __DIR__ . '/../includes/navbar-rekruter.php'; ?>
@@ -79,15 +79,19 @@ $halaman = 'pendaftar';
         <section class="isi-dashboard">
             <div class="periksa-wadah">
 
-                <a href="pendaftar.php" class="kembali">&larr; Kembali ke daftar pendaftar</a>
-                <h1>Periksa pendaftaran</h1>
+                <div class="kepala-halaman">
+                    <div>
+                        <h1>Periksa Pendaftaran</h1>
+                        <p>Tinjau detail data mahasiswa dan tentukan status kelulusan divisi.</p>
+                    </div>
+                </div>
 
                 <div class="panel">
-                    <h2>Data pendaftaran</h2>
+                    <h2>Data Pendaftaran</h2>
 
                     <dl class="data">
                         <div>
-                            <dt>Nama mahasiswa</dt>
+                            <dt>Nama Mahasiswa</dt>
                             <dd><?= htmlspecialchars($data['nama_user']) ?></dd>
                         </div>
                         <div>
@@ -96,10 +100,10 @@ $halaman = 'pendaftar';
                         </div>
                         <div>
                             <dt>Email</dt>
-                            <dd><?= htmlspecialchars($data['email']) ?></dd>
+                            <dd class="teks-email"><?= htmlspecialchars($data['email']) ?></dd>
                         </div>
                         <div>
-                            <dt>Tanggal daftar</dt>
+                            <dt>Tanggal Daftar</dt>
                             <dd><?= htmlspecialchars($data['tanggal_pendaftaran'] ?? '-') ?></dd>
                         </div>
                         <div>
@@ -107,19 +111,19 @@ $halaman = 'pendaftar';
                             <dd><?= htmlspecialchars($data['nama_event']) ?></dd>
                         </div>
                         <div>
-                            <dt>Tanggal pelaksanaan</dt>
+                            <dt>Tanggal Pelaksanaan</dt>
                             <dd><?= htmlspecialchars($data['tanggal_event']) ?></dd>
                         </div>
                         <div>
-                            <dt>Divisi dipilih</dt>
-                            <dd><?= htmlspecialchars($data['nama_divisi']) ?></dd>
+                            <dt>Divisi Dipilih</dt>
+                            <dd><span class="badge-divisi"><?= htmlspecialchars($data['nama_divisi']) ?></span></dd>
                         </div>
                         <div>
-                            <dt>Kuota divisi</dt>
-                            <dd><?= $kuota ?> orang, diterima <?= $terisi ?>, sisa <?= $sisa ?></dd>
+                            <dt>Kuota Divisi</dt>
+                            <dd><?= $kuota ?> orang (diterima <?= $terisi ?>, sisa <?= $sisa ?>)</dd>
                         </div>
                         <div>
-                            <dt>Status saat ini</dt>
+                            <dt>Status Saat Ini</dt>
                             <dd>
                                 <span class="status <?= htmlspecialchars($data['status_pendaftaran']) ?>">
                                     <?= ucfirst(htmlspecialchars($data['status_pendaftaran'])) ?>
@@ -134,7 +138,7 @@ $halaman = 'pendaftar';
                 <form class="panel" action="../proses/proses_review.php" method="POST">
                     <input type="hidden" name="id_pendaftaran" value="<?= $id_pendaftaran ?>">
 
-                    <h2>Keputusan</h2>
+                    <h2>Keputusan Seleksi</h2>
 
                     <div class="pilihan-keputusan">
                         <label class="keputusan terima">
@@ -148,19 +152,21 @@ $halaman = 'pendaftar';
                     </div>
 
                     <div class="kolom">
-                        <label for="catatan">Catatan untuk mahasiswa</label>
+                        <label for="catatan">Catatan untuk Mahasiswa</label>
                         <textarea id="catatan" name="catatan" rows="4"
                             placeholder="Contoh: Selamat bergabung, info rapat pertama dikirim lewat email."></textarea>
                         <small>Disarankan diisi, terutama jika pendaftaran ditolak agar mahasiswa mengetahui alasannya.</small>
                     </div>
 
-                    <button type="submit" class="btn-simpan">Simpan keputusan</button>
+                    <div class="aksi-form">
+                        <button type="submit" class="btn-simpan">Simpan Keputusan</button>
+                    </div>
                 </form>
 
                 <?php else: ?>
 
                 <div class="panel">
-                    <h2>Hasil pemeriksaan</h2>
+                    <h2>Hasil Pemeriksaan</h2>
 
                     <dl class="data">
                         <div>
@@ -172,21 +178,25 @@ $halaman = 'pendaftar';
                             </dd>
                         </div>
                         <div>
-                            <dt>Diperiksa oleh</dt>
+                            <dt>Diperiksa Oleh</dt>
                             <dd><?= htmlspecialchars($hasilReview['nama_rekruter'] ?? $_SESSION['nama_user']) ?></dd>
                         </div>
                         <div>
-                            <dt>Waktu pemeriksaan</dt>
+                            <dt>Waktu Pemeriksaan</dt>
                             <dd><?= htmlspecialchars($hasilReview['waktu_review'] ?? '-') ?></dd>
                         </div>
                         <div class="penuh">
                             <dt>Catatan</dt>
-                            <dd><?= htmlspecialchars(($hasilReview['catatan'] ?? '') !== '' ? $hasilReview['catatan'] : '-') ?></dd>
+                            <dd><?= nl2br(htmlspecialchars(($hasilReview['catatan'] ?? '') !== '' ? $hasilReview['catatan'] : '-')) ?></dd>
                         </div>
                     </dl>
                 </div>
 
                 <?php endif; ?>
+
+                <div class="baris-kembali-bawah">
+                    <a href="pendaftar.php" class="kembali">&larr; Kembali ke Data Pendaftar</a>
+                </div>
 
             </div>
         </section>
