@@ -1,7 +1,7 @@
 <header class="navbar">
     <div class="navbar__inner">
         <a href="dashboard_admin.php" class="navbar__brand">
-            <img src="../images/logo_sylvara.png" alt="Logo Sylvara" class="navbar__logo">
+            <img src="../assets/images/logo_sylvara.png" alt="Logo Sylvara" class="navbar__logo">
         </a>
 
         <button class="navbar__toggle" type="button" aria-label="Buka menu" aria-expanded="false"

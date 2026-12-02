@@ -23,18 +23,20 @@ class Admin extends User
         $db = Database::getConnection();
         $stmt = $db->query(
             "SELECT u.id_user, u.nama_user, u.email,
-                    CASE WHEN a.id_admin IS NOT NULL THEN 'admin'
-                        WHEN p.id_rekruter IS NOT NULL THEN 'rekruter'
-                        WHEN m.id_mahasiswa IS NOT NULL THEN 'mahasiswa'
-                        WHEN pp.status_pengajuan = 'menunggu' THEN 'calon_rekruter'
-                        ELSE '-' END AS role,
-                    pp.status_pengajuan
-            FROM user u
-            LEFT JOIN admin a ON a.id_user = u.id_user
-            LEFT JOIN rekruter p ON p.id_user = u.id_user
-            LEFT JOIN mahasiswa m ON m.id_user = u.id_user
-            LEFT JOIN pengajuan_rekruter pp ON pp.id_user = u.id_user
-            ORDER BY u.id_user DESC"
+                CASE WHEN a.id_admin IS NOT NULL THEN 'admin'
+                    WHEN p.id_rekruter IS NOT NULL THEN 'rekruter'
+                    WHEN m.id_mahasiswa IS NOT NULL THEN 'mahasiswa'
+                    WHEN pp.status_pengajuan = 'menunggu' THEN 'calon_rekruter'
+                    ELSE '-' END AS role,
+                (m.id_mahasiswa IS NOT NULL) AS is_mahasiswa,
+                (p.id_rekruter IS NOT NULL) AS is_rekruter,
+                pp.status_pengajuan
+        FROM user u
+        LEFT JOIN admin a ON a.id_user = u.id_user
+        LEFT JOIN rekruter p ON p.id_user = u.id_user
+        LEFT JOIN mahasiswa m ON m.id_user = u.id_user
+        LEFT JOIN pengajuan_rekruter pp ON pp.id_user = u.id_user
+        ORDER BY u.id_user DESC"
         );
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }

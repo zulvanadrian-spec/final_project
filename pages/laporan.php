@@ -108,10 +108,10 @@ if ($selectedEvent) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Laporan - Rekruterin</title>
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/dashboard.css">
-    <link rel="stylesheet" href="../css/pendaftaran.css">
-    <link rel="stylesheet" href="../css/laporan.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/pendaftaran.css">
+    <link rel="stylesheet" href="../assets/css/laporan.css">
 </head>
 
 <body>
@@ -291,7 +291,7 @@ if ($selectedEvent) {
         </section>
     </main>
 
-    <script src="../js/dashboard.js"></script>
+    <script src="../assets/js/dashboard.js"></script>
     <script>
         // Export daftar pendaftar event terpilih ke file CSV (Excel)
         document.getElementById('unduh-csv')?.addEventListener('click', function () {

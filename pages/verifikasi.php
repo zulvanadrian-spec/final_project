@@ -38,12 +38,12 @@ unset($_SESSION['error'], $_SESSION['sukses']);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Verifikasi Panitia - Rekruterin</title>
     <title>Verifikasi Panitia - Sylvara</title>
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/dashboard.css">
-    <link rel="stylesheet" href="../css/pendaftaran.css">
-    <link rel="stylesheet" href="../css/kelola-event.css">
-    <link rel="stylesheet" href="../css/kelola-akun.css?v=2">
-    <link rel="stylesheet" href="../css/verifikasi.css?v=2">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/pendaftaran.css">
+    <link rel="stylesheet" href="../assets/css/kelola-event.css">
+    <link rel="stylesheet" href="../assets/css/kelola-akun.css?v=2">
+    <link rel="stylesheet" href="../assets/css/verifikasi.css?v=2">
 </head>
 <body>
     <?php include __DIR__ . '/../includes/navbar-admin.php'; ?>
@@ -190,7 +190,7 @@ unset($_SESSION['error'], $_SESSION['sukses']);
         </form>
     </dialog>
 
-    <script src="../js/dashboard.js"></script>
+    <script src="../assets/js/dashboard.js"></script>
     <script>
         const tabs = document.querySelectorAll('.tab');
         const cari = document.getElementById('cari');
