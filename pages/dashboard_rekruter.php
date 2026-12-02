@@ -61,10 +61,10 @@ $jumlahPendaftarPerEvent = $stmtPend->fetchAll(\PDO::FETCH_KEY_PAIR);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Rekruter - Rekruterin</title>
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/dashboard.css">
-    <link rel="stylesheet" href="../css/pendaftaran.css">
-    <link rel="stylesheet" href="../css/dashboard-rekruter.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/pendaftaran.css">
+    <link rel="stylesheet" href="../assets/css/dashboard-rekruter.css">
 </head>
 <body>
     <?php include __DIR__ . '/../includes/navbar-rekruter.php'; ?>
@@ -174,6 +174,6 @@ $jumlahPendaftarPerEvent = $stmtPend->fetchAll(\PDO::FETCH_KEY_PAIR);
         </section>
     </main>
 
-    <script src="../js/dashboard.js"></script>
+    <script src="../assets/js/dashboard.js"></script>
 </body>
 </html>

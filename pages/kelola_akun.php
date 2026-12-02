@@ -19,11 +19,11 @@ $semuaAkun = Admin::semuaAkun();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kelola Akun - Sylvara</title>
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/dashboard.css">
-    <link rel="stylesheet" href="../css/pendaftaran.css">
-    <link rel="stylesheet" href="../css/kelola-event.css">
-    <link rel="stylesheet" href="../css/kelola-akun.css?v=2">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/pendaftaran.css">
+    <link rel="stylesheet" href="../assets/css/kelola-event.css">
+    <link rel="stylesheet" href="../assets/css/kelola-akun.css?v=2">
 </head>
 <body>
     <?php include __DIR__ . '/../includes/navbar-admin.php'; ?>
@@ -129,7 +129,7 @@ $semuaAkun = Admin::semuaAkun();
         </section>
     </main>
 
-    <script src="../js/dashboard.js"></script>
+    <script src="../assets/js/dashboard.js"></script>
     <script>
         const cari = document.getElementById('cari');
         const fPeran = document.getElementById('f-peran');

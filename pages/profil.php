@@ -36,9 +36,9 @@ unset($_SESSION['error'], $_SESSION['sukses']);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profil - Sylvara</title>
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/dashboard.css">
-    <link rel="stylesheet" href="../css/profil.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/profil.css">
 </head>
 <body>
     <?php include __DIR__ . '/../includes/navbar.php'; ?>

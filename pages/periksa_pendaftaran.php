@@ -67,10 +67,10 @@ $halaman = 'pendaftar';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Periksa Pendaftaran - Sylvara</title>
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/dashboard.css">
-    <link rel="stylesheet" href="../css/pendaftaran.css">
-    <link rel="stylesheet" href="../css/periksa-pendaftaran.css?v=2">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/pendaftaran.css">
+    <link rel="stylesheet" href="../assets/css/periksa-pendaftaran.css?v=2">
 </head>
 <body>
     <?php include __DIR__ . '/../includes/navbar-rekruter.php'; ?>
@@ -202,6 +202,6 @@ $halaman = 'pendaftar';
         </section>
     </main>
 
-    <script src="../js/dashboard.js"></script>
+    <script src="../assets/js/dashboard.js"></script>
 </body>
 </html>

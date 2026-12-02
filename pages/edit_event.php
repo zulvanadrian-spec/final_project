@@ -31,11 +31,11 @@ unset($_SESSION['error'], $_SESSION['sukses']);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ubah Event - Sylvara</title>
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/dashboard.css">
-    <link rel="stylesheet" href="../css/pendaftaran.css">
-    <link rel="stylesheet" href="../css/kelola-event.css">
-    <link rel="stylesheet" href="../css/kelola-divisi.css?v=3">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/pendaftaran.css">
+    <link rel="stylesheet" href="../assets/css/kelola-event.css">
+    <link rel="stylesheet" href="../assets/css/kelola-divisi.css?v=3">
 </head>
 <body>
     <?php include __DIR__ . '/../includes/navbar-rekruter.php'; ?>
@@ -100,6 +100,6 @@ unset($_SESSION['error'], $_SESSION['sukses']);
         </section>
     </main>
 
-    <script src="../js/dashboard.js"></script>
+    <script src="../assets/js/dashboard.js"></script>
 </body>
 </html>
