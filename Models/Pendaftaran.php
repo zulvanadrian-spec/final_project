@@ -43,7 +43,7 @@ class Pendaftaran {
         $db = Database::getConnection();
         $stmt = $db->prepare(
             "SELECT p.id_pendaftaran, p.tanggal_pendaftaran, p.status_pendaftaran,
-                    u.nama_user, m.nim, d.nama_divisi, e.nama_event
+                    u.nama_user, m.nim, m.no_hp, d.nama_divisi, e.nama_event
             FROM pendaftaran p
             JOIN mahasiswa m ON m.id_mahasiswa = p.id_mahasiswa
             JOIN user u ON u.id_user = m.id_user

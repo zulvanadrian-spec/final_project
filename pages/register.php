@@ -84,6 +84,11 @@ unset($_SESSION['error']);
                     </div>
                 </div>
 
+                <div class="kolom" id="kolom-no-hp">
+                    <label for="no_hp">Nomor HP / WhatsApp</label>
+                    <input type="tel" id="no_hp" name="no_hp" placeholder="Contoh: 081234567890" required>
+                </div>
+
                 <div class="kolom">
                     <label for="email">Email</label>
                     <input type="email" id="email" name="email" placeholder="nama@email.com" required>
@@ -121,7 +126,24 @@ unset($_SESSION['error']);
         </div>
     </main>
     <script src="../assets/js/script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const radioPeran = document.querySelectorAll('input[name="peran"]');
+            const kolomNoHp = document.getElementById("kolom-no-hp");
+            const inputNoHp = document.getElementById("no_hp");
 
+            function aturKolomNoHp() {
+                const terpilih = document.querySelector('input[name="peran"]:checked');
+                const isMahasiswa = !terpilih || terpilih.value === "mahasiswa";
+                kolomNoHp.hidden = !isMahasiswa;
+                inputNoHp.required = isMahasiswa;
+                if (!isMahasiswa) inputNoHp.value = "";
+            }
+
+            radioPeran.forEach((r) => r.addEventListener("change", aturKolomNoHp));
+            aturKolomNoHp();
+        });
+    </script>
 </body>
 
 </html>

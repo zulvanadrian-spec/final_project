@@ -20,6 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $nama_user  = trim($_POST['nama'] ?? '');
 $email      = trim($_POST['email'] ?? '');
 $nim        = trim($_POST['nim'] ?? '');
+$no_hp      = preg_replace('/[^0-9+]/', '', trim($_POST['no_hp'] ?? ''));
 $password   = $_POST['password'] ?? '';
 $konfirmasi = $_POST['konfirmasi'] ?? '';
 $role       = $_POST['peran'] ?? 'mahasiswa';
@@ -28,8 +29,12 @@ if (!in_array($role, ['mahasiswa', 'rekruter'], true)) {
     kembali('register.php', 'error', 'Pilihan peran tidak valid.');
 }
 
-if ($nama_user === '' || $email === '' || $password === '' || ($role === 'mahasiswa' && $nim === '')) {
+if ($nama_user === '' || $email === '' || $password === '' || ($role === 'mahasiswa' && ($nim === '' || $no_hp === ''))) {
     kembali('register.php', 'error', 'Semua field wajib diisi.');
+}
+
+if ($role === 'mahasiswa' && (strlen($no_hp) < 10 || strlen($no_hp) > 15)) {
+    kembali('register.php', 'error', 'Nomor HP harus terdiri dari 10 sampai 15 digit angka.');
 }
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -97,8 +102,8 @@ try {
     $id_user = $db->lastInsertId();
 
     if ($role === 'mahasiswa') {
-        $stmt = $db->prepare("INSERT INTO mahasiswa (id_user, nim) VALUES (?, ?)");
-        $stmt->execute([$id_user, $nim]);
+        $stmt = $db->prepare("INSERT INTO mahasiswa (id_user, nim, no_hp) VALUES (?, ?, ?)");
+        $stmt->execute([$id_user, $nim, $no_hp]);
     } else {
         $stmt = $db->prepare("INSERT INTO pengajuan_rekruter (id_user, berkas) VALUES (?, ?)");
         $stmt->execute([$id_user, $namaFileBerkas]);
