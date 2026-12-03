@@ -17,7 +17,7 @@ $db = Database::getConnection();
 $stmt = $db->prepare("
     SELECT 
         p.id_pendaftaran, p.tanggal_pendaftaran, p.status_pendaftaran,
-        u.nama_user, u.email, m.nim,
+        u.nama_user, u.email, m.nim, m.no_hp,
         d.id_divisi, d.nama_divisi, d.kuota,
         e.nama_event, e.tanggal_event
     FROM pendaftaran p
@@ -36,12 +36,24 @@ if (!$data) {
     exit;
 }
 
+$noHp = trim($data['no_hp'] ?? '');
+$msg = rawurlencode("Halo {$data['nama_user']}, kami dari kepanitiaan event {$data['nama_event']} terkait pendaftaranmu di divisi {$data['nama_divisi']}.");
+$waLink = $noHp !== '' ? 'https://wa.me/' . preg_replace('/^0/', '62', ltrim($noHp, '+')) . '?text=' . $msg : '';
+
+function fmtTgl($dt, $jam = false)
+{
+    if (!$dt || !($ts = strtotime($dt)))
+        return '-';
+    $bln = [1 => 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    return date('d', $ts) . ' ' . $bln[(int) date('n', $ts)] . ' ' . date('Y', $ts) . ($jam ? ' · ' . date('H:i', $ts) . ' WIB' : '');
+}
+
 // Hitung jumlah pendaftar yang diterima di divisi ini
 $stmtTerisi = $db->prepare("SELECT COUNT(*) FROM pendaftaran WHERE id_divisi = ? AND status_pendaftaran = 'diterima'");
 $stmtTerisi->execute([$data['id_divisi']]);
 $terisi = (int) $stmtTerisi->fetchColumn();
-$kuota  = (int) $data['kuota'];
-$sisa   = max(0, $kuota - $terisi);
+$kuota = (int) $data['kuota'];
+$sisa = max(0, $kuota - $terisi);
 
 // Cek riwayat review jika sudah diputuskan
 $sudah_diputuskan = ($data['status_pendaftaran'] !== 'menunggu');
@@ -63,6 +75,7 @@ $halaman = 'pendaftar';
 ?>
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -72,6 +85,7 @@ $halaman = 'pendaftar';
     <link rel="stylesheet" href="../assets/css/pendaftaran.css">
     <link rel="stylesheet" href="../assets/css/periksa-pendaftaran.css?v=2">
 </head>
+
 <body>
     <?php include __DIR__ . '/../includes/navbar-rekruter.php'; ?>
 
@@ -103,8 +117,21 @@ $halaman = 'pendaftar';
                             <dd class="teks-email"><?= htmlspecialchars($data['email']) ?></dd>
                         </div>
                         <div>
+                            <dt>No. HP / WhatsApp</dt>
+                            <dd>
+                                <?php if ($noHp !== ''): ?>
+                                    <a href="<?= htmlspecialchars($waLink) ?>" target="_blank" rel="noopener noreferrer"
+                                        style="display:inline-block; padding:3px 10px; border-radius:99px; background:#ecfdf5; border:1px solid #bbf7d0; color:#15803d; font-weight:600; font-size:13px; text-decoration:none;">
+                                        <?= htmlspecialchars($noHp) ?> &middot; Chat WA &nearr;
+                                    </a>
+                                <?php else: ?>
+                                    -
+                                <?php endif; ?>
+                            </dd>
+                        </div>
+                        <div>
                             <dt>Tanggal Daftar</dt>
-                            <dd><?= htmlspecialchars($data['tanggal_pendaftaran'] ?? '-') ?></dd>
+                            <dd><?= fmtTgl($data['tanggal_pendaftaran'] ?? null, true) ?></dd>
                         </div>
                         <div>
                             <dt>Event</dt>
@@ -112,7 +139,7 @@ $halaman = 'pendaftar';
                         </div>
                         <div>
                             <dt>Tanggal Pelaksanaan</dt>
-                            <dd><?= htmlspecialchars($data['tanggal_event']) ?></dd>
+                            <dd><?= fmtTgl($data['tanggal_event'] ?? null) ?></dd>
                         </div>
                         <div>
                             <dt>Divisi Dipilih</dt>
@@ -120,7 +147,12 @@ $halaman = 'pendaftar';
                         </div>
                         <div>
                             <dt>Kuota Divisi</dt>
-                            <dd><?= $kuota ?> orang (diterima <?= $terisi ?>, sisa <?= $sisa ?>)</dd>
+                            <dd>
+                                <?= $terisi ?> / <?= $kuota ?> terisi
+                                <strong style="color: <?= $sisa > 0 ? '#15803d' : '#b91c1c' ?>;">
+                                    (<?= $sisa > 0 ? "sisa $sisa" : 'Penuh' ?>)
+                                </strong>
+                            </dd>
                         </div>
                         <div>
                             <dt>Status Saat Ini</dt>
@@ -135,62 +167,78 @@ $halaman = 'pendaftar';
 
                 <?php if (!$sudah_diputuskan): ?>
 
-                <form class="panel" action="../proses/proses_review.php" method="POST">
-                    <input type="hidden" name="id_pendaftaran" value="<?= $id_pendaftaran ?>">
+                    <form class="panel" action="../proses/proses_review.php" method="POST">
+                        <input type="hidden" name="id_pendaftaran" value="<?= $id_pendaftaran ?>">
 
-                    <h2>Keputusan Seleksi</h2>
+                        <h2>Keputusan Seleksi</h2>
 
-                    <div class="pilihan-keputusan">
-                        <label class="keputusan terima">
-                            <input type="radio" name="keputusan" value="diterima" required>
-                            <span>Diterima</span>
-                        </label>
-                        <label class="keputusan tolak">
-                            <input type="radio" name="keputusan" value="ditolak" required>
-                            <span>Ditolak</span>
-                        </label>
-                    </div>
+                        <div class="pilihan-keputusan">
+                            <label class="keputusan terima">
+                                <input type="radio" name="keputusan" value="diterima" required>
+                                <span>Diterima</span>
+                            </label>
+                            <label class="keputusan tolak">
+                                <input type="radio" name="keputusan" value="ditolak" required>
+                                <span>Ditolak</span>
+                            </label>
+                        </div>
 
-                    <div class="kolom">
-                        <label for="catatan">Catatan untuk Mahasiswa</label>
-                        <textarea id="catatan" name="catatan" rows="4"
-                            placeholder="Contoh: Selamat bergabung, info rapat pertama dikirim lewat email."></textarea>
-                        <small>Disarankan diisi, terutama jika pendaftaran ditolak agar mahasiswa mengetahui alasannya.</small>
-                    </div>
+                        <div class="kolom">
+                            <label for="catatan">Catatan untuk Mahasiswa</label>
+                            <textarea id="catatan" name="catatan" rows="4"
+                                placeholder="Contoh: Selamat bergabung, info rapat pertama dikirim lewat email."></textarea>
+                            <small>Disarankan diisi, terutama jika pendaftaran ditolak agar mahasiswa mengetahui
+                                alasannya.</small>
+                        </div>
 
-                    <div class="aksi-form">
-                        <button type="submit" class="btn-simpan">Simpan Keputusan</button>
-                    </div>
-                </form>
+                        <div style="display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 8px;">
+                            <?php foreach ([
+                                'Lolos + Grup WA' => 'Selamat diterima! Info grup kepanitiaan akan dikirim via WhatsApp.',
+                                'Kuota Penuh' => 'Mohon maaf, kuota divisi ini sudah terpenuhi.',
+                                'Belum Sesuai' => 'Mohon maaf, profil belum sesuai kebutuhan divisi saat ini.'
+                            ] as $label => $isi): ?>
+                                <button type="button" data-t="<?= htmlspecialchars($isi) ?>"
+                                    onclick="document.getElementById('catatan').value=this.dataset.t"
+                                    style="font-size:12px; padding:4px 10px; border-radius:99px; border:1px solid #cbd5e1; background:#f8fafc; color:#121a41; cursor:pointer;">
+                                    + <?= $label ?>
+                                </button>
+                            <?php endforeach; ?>
+                        </div>
+
+                        <div class="aksi-form">
+                            <button type="submit" class="btn-simpan">Simpan Keputusan</button>
+                        </div>
+                    </form>
 
                 <?php else: ?>
 
-                <div class="panel">
-                    <h2>Hasil Pemeriksaan</h2>
+                    <div class="panel">
+                        <h2>Hasil Pemeriksaan</h2>
 
-                    <dl class="data">
-                        <div>
-                            <dt>Keputusan</dt>
-                            <dd>
-                                <span class="status <?= htmlspecialchars($data['status_pendaftaran']) ?>">
-                                    <?= ucfirst(htmlspecialchars($data['status_pendaftaran'])) ?>
-                                </span>
-                            </dd>
-                        </div>
-                        <div>
-                            <dt>Diperiksa Oleh</dt>
-                            <dd><?= htmlspecialchars($hasilReview['nama_rekruter'] ?? $_SESSION['nama_user']) ?></dd>
-                        </div>
-                        <div>
-                            <dt>Waktu Pemeriksaan</dt>
-                            <dd><?= htmlspecialchars($hasilReview['waktu_review'] ?? '-') ?></dd>
-                        </div>
-                        <div class="penuh">
-                            <dt>Catatan</dt>
-                            <dd><?= nl2br(htmlspecialchars(($hasilReview['catatan'] ?? '') !== '' ? $hasilReview['catatan'] : '-')) ?></dd>
-                        </div>
-                    </dl>
-                </div>
+                        <dl class="data">
+                            <div>
+                                <dt>Keputusan</dt>
+                                <dd>
+                                    <span class="status <?= htmlspecialchars($data['status_pendaftaran']) ?>">
+                                        <?= ucfirst(htmlspecialchars($data['status_pendaftaran'])) ?>
+                                    </span>
+                                </dd>
+                            </div>
+                            <div>
+                                <dt>Diperiksa Oleh</dt>
+                                <dd><?= htmlspecialchars($hasilReview['nama_rekruter'] ?? $_SESSION['nama_user']) ?></dd>
+                            </div>
+                            <div>
+                                <dt>Waktu Pemeriksaan</dt>
+                                <dd><?= fmtTgl($hasilReview['waktu_review'] ?? null, true) ?></dd>
+                            </div>
+                            <div class="penuh">
+                                <dt>Catatan</dt>
+                                <dd><?= nl2br(htmlspecialchars(($hasilReview['catatan'] ?? '') !== '' ? $hasilReview['catatan'] : '-')) ?>
+                                </dd>
+                            </div>
+                        </dl>
+                    </div>
 
                 <?php endif; ?>
 
@@ -204,4 +252,5 @@ $halaman = 'pendaftar';
 
     <script src="../assets/js/dashboard.js"></script>
 </body>
+
 </html>

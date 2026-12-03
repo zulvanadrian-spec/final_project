@@ -4,32 +4,35 @@ namespace pbo_FP\Models;
 
 use pbo_FP\Core\Database;
 
-class Mahasiswa extends User { // artinya Mahasiswa sama seperti User punya semua yg dimiliki User
+class Mahasiswa extends User {
     private $id_mahasiswa;
     private $nim;
+    private $no_hp;
 
-    public function __construct($id_user, $nama_user, $email, $password, $id_mahasiswa, $nim) {
+    public function __construct($id_user, $nama_user, $email, $password, $id_mahasiswa, $nim, $no_hp = null) {
         parent::__construct($id_user, $nama_user, $email, $password);
 
         $this->id_mahasiswa = $id_mahasiswa;
         $this->nim = $nim;
+        $this->no_hp = $no_hp;
     }
 
-    // akses nim 'private'
-    public function getNim(){
+    public function getNim() {
         return $this->nim;
     }
 
-    // akses id_mahasiswa 'private'
-    public function getIdMahasiswa(){
+    public function getIdMahasiswa() {
         return $this->id_mahasiswa;
     }
 
-    // <-- 2. Tambahkan method static pencarian ini di sebelum kurung tutup class -->
+    public function getNoHp() {
+        return $this->no_hp;
+    }
+
     public static function cari($keyword) {
         $db = Database::getConnection();
         $stmt = $db->prepare(
-            "SELECT u.nama_user, u.email, m.nim 
+            "SELECT u.nama_user, u.email, m.nim, m.no_hp 
              FROM mahasiswa m 
              JOIN user u ON m.id_user = u.id_user 
              WHERE u.nama_user LIKE ? OR m.nim LIKE ?"
@@ -37,5 +40,4 @@ class Mahasiswa extends User { // artinya Mahasiswa sama seperti User punya semu
         $stmt->execute(["%$keyword%", "%$keyword%"]);
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
-
 }
