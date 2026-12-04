@@ -6,14 +6,20 @@ use pbo_FP\Core\Database;
 class User {
     protected $id_user;
     protected $nama_user;
+    protected $role;
     protected $email;
     protected $password;
 
-    public function __construct($id_user, $nama_user, $email, $password){
+    public function __construct($id_user, $nama_user, $role, $email, $password){
         $this->id_user   = $id_user;
         $this->nama_user = $nama_user;
+        $this->role      = $role;
         $this->email     = $email;
         $this->password  = $password;
+    }
+
+    public function getRole() {
+        return $this->role;
     }
 
     public function login(){
@@ -54,7 +60,7 @@ class User {
         return null;
     }
 
-    $user = new User($row['id_user'], $row['nama_user'], $row['email'], $row['password']);
+    $user = new User($row['id_user'], $row['nama_user'], $row['role'], $row['email'], $row['password']);
 
     return $user->verifyPassword($password) ? $user : null;
     }

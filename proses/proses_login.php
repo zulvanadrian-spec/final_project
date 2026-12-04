@@ -43,6 +43,7 @@ if (!$userData) {
 $user = new User(
     $userData['id_user'], 
     $userData['nama_user'], 
+    $userData['role'],
     $userData['email'], 
     $userData['password']
 );
@@ -52,7 +53,31 @@ if (!$user->verifyPassword($password)) {
 }
 
 // 6. Cek Role (Mahasiswa, Admin, atau Rekruter) dengan ngecek ke tabel masing-masing
-$role = '';
+// 6. Ambil role dari tabel user, khusus rekruter tetap cek status ACC
+$role = $userData['role'];
+
+if ($role === 'rekruter') {
+    $stmtRekruter = $db->prepare("SELECT id_rekruter FROM rekruter WHERE id_user = ?");
+    $stmtRekruter->execute([$userData['id_user']]);
+
+    // Kalau belum ada di tabel rekruter, cek status pengajuannya
+    if (!$stmtRekruter->fetch()) {
+        $stmtPengajuan = $db->prepare("SELECT status_pengajuan, catatan FROM pengajuan_rekruter WHERE id_user = ?");
+        $stmtPengajuan->execute([$userData['id_user']]);
+        $pengajuan = $stmtPengajuan->fetch(\PDO::FETCH_ASSOC);
+
+        if ($pengajuan && $pengajuan['status_pengajuan'] === 'menunggu') {
+            kembali('login.php', 'error', 'Akun rekruter kamu masih menunggu persetujuan admin.');
+        }
+
+        $alasan = trim($pengajuan['catatan'] ?? '');
+        $pesanTolak = 'Pengajuan akun rekruter kamu ditolak.';
+        if ($alasan !== '') {
+            $pesanTolak .= ' Alasan: ' . $alasan;
+        }
+        kembali('login.php', 'error', $pesanTolak);
+    }
+}
 
 // Cek di tabel mahasiswa
 $stmtMhs = $db->prepare("SELECT id_mahasiswa FROM mahasiswa WHERE id_user = ?");

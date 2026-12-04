@@ -17,19 +17,22 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-$nama_user  = trim($_POST['nama'] ?? '');
-$email      = trim($_POST['email'] ?? '');
-$nim        = trim($_POST['nim'] ?? '');
-$no_hp      = preg_replace('/[^0-9+]/', '', trim($_POST['no_hp'] ?? ''));
-$password   = $_POST['password'] ?? '';
-$konfirmasi = $_POST['konfirmasi'] ?? '';
-$role       = $_POST['peran'] ?? 'mahasiswa';
+$nama_user     = trim($_POST['nama'] ?? '');
+$email         = trim($_POST['email'] ?? '');
+$nim           = trim($_POST['nim'] ?? '');
+$no_hp         = preg_replace('/[^0-9+]/', '', trim($_POST['no_hp'] ?? ''));
+$program_studi = trim($_POST['program_studi'] ?? $_POST['prodi'] ?? '');
+$password      = $_POST['password'] ?? '';
+$konfirmasi    = $_POST['konfirmasi'] ?? '';
+$role          = $_POST['peran'] ?? 'mahasiswa';
 
 if (!in_array($role, ['mahasiswa', 'rekruter'], true)) {
     kembali('register.php', 'error', 'Pilihan peran tidak valid.');
 }
 
-if ($nama_user === '' || $email === '' || $password === '' || ($role === 'mahasiswa' && ($nim === '' || $no_hp === ''))) {
+if ($nama_user === '' || $email === '' || $password === '' 
+    || ($role === 'mahasiswa' && ($nim === '' || $no_hp === ''))
+    || ($role === 'rekruter' && $program_studi === '')) {
     kembali('register.php', 'error', 'Semua field wajib diisi.');
 }
 
@@ -97,16 +100,16 @@ if ($stmt->fetch()) {
 try {
     $db->beginTransaction();
 
-    $stmt = $db->prepare("INSERT INTO user (nama_user, email, password) VALUES (?, ?, ?)");
-    $stmt->execute([$nama_user, $email, User::hashPassword($password)]);
+    $stmt = $db->prepare("INSERT INTO user (nama_user, email, role, password) VALUES (?, ?, ?, ?)");
+    $stmt->execute([$nama_user, $email, $role, User::hashPassword($password)]);
     $id_user = $db->lastInsertId();
 
     if ($role === 'mahasiswa') {
-        $stmt = $db->prepare("INSERT INTO mahasiswa (id_user, nim, no_hp) VALUES (?, ?, ?)");
-        $stmt->execute([$id_user, $nim, $no_hp]);
+        $stmt = $db->prepare("INSERT INTO mahasiswa (id_user, nim, nama_mahasiswa, no_hp) VALUES (?, ?, ?, ?)");
+        $stmt->execute([$id_user, $nim, $nama_user, $no_hp]);
     } else {
-        $stmt = $db->prepare("INSERT INTO pengajuan_rekruter (id_user, berkas) VALUES (?, ?)");
-        $stmt->execute([$id_user, $namaFileBerkas]);
+        $stmt = $db->prepare("INSERT INTO pengajuan_rekruter (id_user, program_studi, berkas) VALUES (?, ?, ?)");
+        $stmt->execute([$id_user, $program_studi, $namaFileBerkas]);
     }
 
     $db->commit();
