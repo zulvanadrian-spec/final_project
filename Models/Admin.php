@@ -9,7 +9,7 @@ class Admin extends User
 
     public function __construct($id_user, $nama_user, $email, $password, $id_admin)
     {
-        parent::__construct($id_user, $nama_user, $email, $password);
+        parent::__construct($id_user, $nama_user, 'admin', $email, $password);
         $this->id_admin = $id_admin;
     }
 
@@ -45,7 +45,7 @@ class Admin extends User
     {
         $db = Database::getConnection();
         $stmt = $db->query(
-            "SELECT pp.id_pengajuan, pp.tanggal_pengajuan, pp.berkas, u.nama_user, u.email
+            "SELECT pp.id_pengajuan, pp.program_studi, pp.tanggal_pengajuan, pp.berkas, u.nama_user, u.email
             FROM pengajuan_rekruter pp
             JOIN user u ON u.id_user = pp.id_user
             WHERE pp.status_pengajuan = 'menunggu'
@@ -61,7 +61,7 @@ class Admin extends User
         try {
             $db->beginTransaction();
             $stmt = $db->prepare(
-                "SELECT pp.id_user, u.email, u.nama_user
+                "SELECT pp.id_user, pp.program_studi, pp.berkas, u.email, u.nama_user
                 FROM pengajuan_rekruter pp
                 JOIN user u ON u.id_user = pp.id_user
                 WHERE pp.id_pengajuan = ? AND pp.status_pengajuan = 'menunggu' FOR UPDATE"
@@ -81,16 +81,35 @@ class Admin extends User
             $stmt = $db->prepare("UPDATE pengajuan_rekruter SET status_pengajuan = ?, catatan = ? WHERE id_pengajuan = ?");
             $stmt->execute([$keputusan, $catatan, $id_pengajuan]);
 
-            // Jika disetujui, daftarkan user ke tabel rekruter agar bisa login
+            // Jika disetujui, daftarkan user ke tabel rekruter lengkap dengan program_studi
             if ($keputusan === 'disetujui') {
                 $stmt = $db->prepare(
-                    "INSERT INTO rekruter (id_user)
-                     SELECT ? WHERE NOT EXISTS (SELECT 1 FROM rekruter WHERE id_user = ?)"
+                    "INSERT INTO rekruter (id_user, nama_rekruter, program_studi, email_rekruter)
+                    SELECT ?, ?, ?, ?
+                    WHERE NOT EXISTS (SELECT 1 FROM rekruter WHERE id_user = ?)"
                 );
-                $stmt->execute([$id_user, $id_user]);
+                $stmt->execute([
+                    $id_user,
+                    $calon['nama_user'],
+                    $calon['program_studi'],
+                    $calon['email'],
+                    $id_user
+                ]);
+
+                $stmtRole = $db->prepare("UPDATE user SET role = 'rekruter' WHERE id_user = ?");
+                $stmtRole->execute([$id_user]);
             }
 
             $db->commit();
+
+            // Hapus file SK fisik dari folder uploads setelah keputusan tersimpan
+            if (!empty($calon['berkas'])) {
+                $pathBerkas = __DIR__ . '/../uploads/' . basename($calon['berkas']);
+                if (file_exists($pathBerkas)) {
+                    unlink($pathBerkas);
+                }
+            }
+
             return $calon;
         } catch (\PDOException $e) {
             $db->rollBack();

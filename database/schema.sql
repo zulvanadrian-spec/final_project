@@ -70,7 +70,13 @@ CREATE TABLE `event` (
 CREATE TABLE `mahasiswa` (
   `id_mahasiswa` int(11) NOT NULL,
   `id_user` int(11) NOT NULL,
-  `nim` varchar(20) NOT NULL
+  `nama_mahasiswa` varchar(100) NOT NULL,
+  `nim` varchar(20) NOT NULL,
+  `tanggal_lahir` date DEFAULT NULL,
+  `jenis_kelamin` varchar(20) DEFAULT NULL,
+  `no_hp` varchar(20) DEFAULT NULL,
+  `prodi` varchar(100) DEFAULT NULL,
+  `angkatan` varchar(10) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -81,7 +87,9 @@ CREATE TABLE `mahasiswa` (
 
 CREATE TABLE `rekruter` (
   `id_rekruter` int(11) NOT NULL,
-  `id_user` int(11) NOT NULL
+  `id_user` int(11) NOT NULL,
+  `program_studi` varchar(100) NOT NULL,
+  `email_rekruter` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -121,6 +129,7 @@ CREATE TABLE `review` (
 
 CREATE TABLE `user` (
   `id_user` int(11) NOT NULL,
+  `role` varchar(30) NOT NULL,
   `nama_user` varchar(100) NOT NULL,
   `email` varchar(100) NOT NULL,
   `password` varchar(255) NOT NULL
@@ -300,6 +309,7 @@ COMMIT;
 CREATE TABLE `pengajuan_rekruter` (
   `id_pengajuan` INT AUTO_INCREMENT PRIMARY KEY,
   `id_user` INT NOT NULL UNIQUE,
+  `program_studi` VARCHAR(100) NULL,
   `berkas` VARCHAR(255) NULL,
   `status_pengajuan` VARCHAR(30) NOT NULL DEFAULT 'menunggu',
   `catatan` TEXT NULL,
