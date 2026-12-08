@@ -170,6 +170,7 @@ html, body {
   height: auto;
   display: block;
   object-fit: contain;
+  border-radius: 50px;
 }
 
 .tentang {

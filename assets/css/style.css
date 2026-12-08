@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 
 :root {
   --forest: #242d58;
@@ -17,8 +17,8 @@
   --biru-tua: #0F172A;
   --biru-indigo: #1E2952;
   --gold-terang: rgb(255, 247, 0);
-  --font-judul: 'Montserrat', sans-serif;
-  --font-isi: 'Montserrat', sans-serif;
+  --font-judul: 'Poppins', sans-serif;
+  --font-isi: 'Poppins', sans-serif;
 }
 
 * {
