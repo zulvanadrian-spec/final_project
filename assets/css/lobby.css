@@ -1,16 +1,22 @@
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 .navbar {
   background-color: #070c27;
   display: flex;
   justify-content: space-between;
   align-items: center;
   height: 64px;
-  padding: 0 2rem  0 0;
+  padding: 0 2rem 0 0;
   position: sticky;
   top: 0;
   z-index: 100;
-  overflow: visible; /* pastikan shadow tidak terpotong */
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); /* angka 0.25 dinaikkan biar langsung kelihatan jelas */
+  overflow: visible;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
 }
+
 .logo {
   display: inline-block;
   cursor: pointer;
@@ -20,8 +26,8 @@
   font-weight: bold;
   font-size: 1.1rem;
   will-change: transform;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), 
-  opacity 0.45s ease;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.45s ease;
 }
 
 .logo img {
@@ -40,8 +46,8 @@
 }
 
 .logo:hover {
-    transform: scale(1.06) translateY(-1px);
-    opacity: 0.92;
+  transform: scale(1.06) translateY(-1px);
+  opacity: 0.92;
 }
 
 .btn-login,
@@ -62,12 +68,11 @@
   will-change: transform;
   transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
+
 .btn-login:hover {
   background: var(--gold-terang);
-  transform: translateY(-2px);
   filter: drop-shadow(0 4px 10px rgba(15, 12, 34, 0.599));
-  transform: scale(1.07);
-
+  transform: translateY(-2px) scale(1.07);
 }
 
 .btn-daftar {
@@ -83,23 +88,27 @@
 
 .btn-daftar:hover {
   background: var(--gold-terang);
-  transform: scale(1.07);;
+  transform: scale(1.07);
   filter: drop-shadow(0 4px 10px rgba(15, 12, 34, 0.599));
 }
 
 .hero {
+  position: relative;
+  overflow: hidden;
   width: 100%;
-  min-height: 80vh;
+  min-height: 85vh;
   background-size: cover;
   background-position: center;
   display: flex;
-  align-items: center;          /* tengah secara vertikal */
-  justify-content: flex-start;  /* isi menempel ke kiri */
-  padding: 0 8%;                /* jarak dari tepi kiri layar */
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 8%;
 }
 
 .hero-isi {
-  max-width: 650px;             /* batas lebar teks */
+  position: relative;
+  z-index: 2;
+  max-width: 580px;
   text-align: left;
   color: var(--putih-tulang);
 }
@@ -130,23 +139,38 @@
   text-decoration: none;
   border-radius: 50px;
   box-shadow: 0 4px 15px rgba(255, 213, 0, 0.25);
-
-  /* Animasi masuk awal */
   opacity: 0;
   animation: masukHeroDramatis 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards !important;
-
-  /* Transisi hover yang lebih pelan dan halus */
-  transition: transform 0.60s cubic-bezier(0.22, 1, 0.36, 1),
-  box-shadow 0.55s ease,
-  background-color 0.4s ease !important;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.3s ease,
+              background-color 0.4s ease !important;
 }
 
 .btn-hero:hover {
   background-color: #ffe033;
-  transform: translateY(-4px) scale(1.02) !important;
-  box-shadow: 0 12px 26px rgba(255, 213, 0, 0.45) !important;
+  transform: translateY(-5px) scale(1.04) !important;
+  box-shadow: 0 14px 28px rgba(212, 175, 55, 0.45) !important;
 }
 
+.hero-gambar {
+  position: absolute;
+  right: 2%;
+  bottom: 0;
+  z-index: 1;
+  width: 52%;
+  max-width: 680px;
+  pointer-events: none;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+.hero-gambar img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
 
 .tentang {
   background: var(--frosted-mint);
@@ -161,7 +185,9 @@
   align-items: flex-start;
 }
 
-.tentang-judul { flex: 1; }
+.tentang-judul {
+  flex: 1;
+}
 
 .label {
   display: block;
@@ -190,117 +216,135 @@
   color: var(--cream);
   margin-bottom: 1rem;
 }
-.tentang-isi p:last-child { margin-bottom: 0; }
+
+.tentang-isi p:last-child {
+  margin-bottom: 0;
+}
+
+/* Gambar nyeret.png di bawah section Tentang */
+.img-nyeret {
+  display: block;
+  margin: 24px auto;
+  width: 750px;
+  max-width: 90%;
+  height: auto;
+  animation: melayangTerasa 3.8s ease-in-out infinite !important;
+  will-change: transform;
+}
 
 .section-divisi {
-    padding: 80px 24px;
-    background-color: #FAF9F6; /* Putih tulang lembut */
-    font-family: 'Plus Jakarta Sans', sans-serif;
+  padding: 80px 24px;
+  background-color: #FAF9F6;
+  font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
 .divisi-header {
-    max-width: 680px;
-    margin: 0 auto 48px auto;
-    text-align: center;
+  max-width: 680px;
+  margin: 0 auto 48px auto;
+  text-align: center;
 }
 
 .divisi-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #5C529C; /* Ungu lembut seperti di gambar */
-    margin-bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5C529C;
+  margin-bottom: 14px;
 }
 
 .divisi-eyebrow::before {
-    content: "";
-    display: inline-block;
-    width: 28px;
-    height: 1.5px;
-    background-color: #8C82C8;
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 1.5px;
+  background-color: #8C82C8;
 }
 
 .divisi-title {
-    font-family: 'Newsreader', Georgia, serif;
-    font-size: clamp(2rem, 4vw, 2.85rem);
-    font-weight: 500;
-    line-height: 1.15;
-    color: #161822;
-    margin: 0 0 16px 0;
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: #161822;
+  margin: 0 0 16px 0;
 }
 
 .divisi-subtitle {
-    font-size: 0.98rem;
-    line-height: 1.6;
-    color: #6B7280;
-    margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: #6B7280;
+  margin: 0;
 }
 
-/* Grid Kartu: 3 kolom di desktop, otomatis turun ke 1 kolom di HP */
 .divisi-grid {
-    max-width: 1040px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 20px;
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 20px;
 }
 
 .divisi-card {
-    background-color: #F6F5EE; /* Putih tulang kartu yang kontras halus */
-    border: 1px solid #E5E3D8;
-    border-radius: 18px;
-    padding: 28px;
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  position: relative;
+  background-color: #F6F5EE;
+  border: 1px solid #E5E3D8;
+  border-radius: 18px;
+  padding: 28px;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.4s ease,
+              border-color 0.4s ease,
+              background-color 0.4s ease !important;
 }
 
 .divisi-card:hover {
-    transform: translateY(-4px);
-    border-color: #C7C2E6;
-    box-shadow: 0 12px 28px rgba(45, 42, 74, 0.06);
+  transform: translateY(-12px) scale(1.02) !important;
+  border-color: #D4AF37 !important;
+  box-shadow: 0 20px 40px rgba(4, 0, 53, 0.16) !important;
 }
 
 .divisi-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background-color: #EAE7F8; /* Lingkaran ungu pastel */
-    color: #5C529C;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #EAE7F8;
+  color: #5C529C;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+              background-color 0.3s ease,
+              color 0.3s ease !important;
+}
+
+.divisi-card:hover .divisi-icon {
+  transform: scale(1.18) rotate(10deg) !important;
+  background-color: #121a41 !important;
+  color: #D4AF37 !important;
 }
 
 .divisi-card h3 {
-    font-family: 'Newsreader', Georgia, serif;
-    font-size: 1.38rem;
-    font-weight: 600;
-    color: #161822;
-    margin: 0 0 8px 0;
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.38rem;
+  font-weight: 600;
+  color: #161822;
+  margin: 0 0 8px 0;
 }
 
 .divisi-card p {
-    font-size: 0.9rem;
-    line-height: 1.6;
-    color: #6B7280;
-    margin: 0;
-}
-
-@media (max-width: 768px) {
-  .tentang { padding: 3rem 1.5rem; }
-  .tentang-wadah { flex-direction: column; gap: 1.5rem; }
-  .tentang-judul h2 { font-size: 1.7rem; }
-}
-@media (max-width: 600px) {
-  .hero-isi h1 { font-size: 2.2rem; }
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #6B7280;
+  margin: 0;
 }
 
 /* =========================================
-   1. ANIMASI HERO (LEBIH TERASA & BERKARAKTER)
+   ANIMASI HERO & ILUSTRASI
    ========================================= */
 @keyframes masukHeroDramatis {
   0% {
@@ -325,63 +369,13 @@
   animation: masukHeroDramatis 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards !important;
 }
 
-.btn-hero {
-  display: inline-block;
-  opacity: 0;
-  animation: masukHeroDramatis 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards !important;
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease !important;
-}
-
-.btn-hero:hover {
-  transform: translateY(-5px) scale(1.04) !important;
-  box-shadow: 0 14px 28px rgba(212, 175, 55, 0.45) !important;
-}
-
-/* =========================================
-   2. ILUSTRASI GROUP LOBBY MENGAPUNG LEBIH JELAS
-   ========================================= */
 @keyframes melayangTerasa {
   0%, 100% { transform: translateY(0px) rotate(0deg); }
   50% { transform: translateY(-16px) rotate(0.6deg); }
 }
 
-main > img[src*="group_lobby.png"] {
-  animation: melayangTerasa 3.8s ease-in-out infinite !important;
-  will-change: transform;
-}
-
 /* =========================================
-   3. KARTU DIVISI INTERAKTIF (EFEK NAIK + GLOW EMAS)
-   ========================================= */
-.divisi-card {
-  position: relative;
-  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
-              box-shadow 0.4s ease,
-              border-color 0.4s ease,
-              background-color 0.4s ease !important;
-  cursor: pointer;
-}
-
-.divisi-card:hover {
-  transform: translateY(-12px) scale(1.02) !important;
-  border-color: #D4AF37 !important;
-  box-shadow: 0 20px 40px rgba(4, 0, 53, 0.16) !important;
-}
-
-.divisi-icon {
-  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
-              background-color 0.3s ease,
-              color 0.3s ease !important;
-}
-
-.divisi-card:hover .divisi-icon {
-  transform: scale(1.18) rotate(10deg) !important;
-  background-color: #121a41 !important;
-  color: #D4AF37 !important;
-}
-
-/* =========================================
-   4. SCROLL REVEAL (MUNCUL LEBIH JELAS SAAT SCROLL)
+   SCROLL REVEAL
    ========================================= */
 .reveal-item {
   opacity: 0;
@@ -392,4 +386,61 @@ main > img[src*="group_lobby.png"] {
 .reveal-item.sudah-muncul {
   opacity: 1 !important;
   transform: translateY(0) scale(1) !important;
+}
+
+/* =========================================
+   RESPONSIVE TABLET & MOBILE
+   ========================================= */
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    min-height: auto;
+    padding: 3.5rem 6% 0 6%;
+  }
+
+  .hero-isi {
+    max-width: 100%;
+  }
+
+  .hero-gambar {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    max-width: 440px;
+    margin: 24px auto 0;
+    justify-content: center;
+  }
+
+  .img-nyeret {
+    width: 92%;
+    margin: 16px auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .tentang {
+    padding: 3rem 1.5rem;
+  }
+
+  .tentang-wadah {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .tentang-judul h2 {
+    font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 0 1rem 0 0;
+  }
+
+  .hero-isi h1 {
+    font-size: 2.2rem;
+  }
 }

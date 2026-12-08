@@ -28,9 +28,9 @@ foreach ($daftarStatus as $s) {
     elseif ($s['status_pendaftaran'] === 'ditolak') $jumlahDitolak++;
 }
 
-// Ambil maksimal 3 pendaftaran terbaru & 3 event terbaru untuk ditampilkan di dashboard
-$pendaftaranTerbaru = array_slice($daftarStatus, 0, 3);
-$eventTerbaru       = array_slice($semuaEvent, 0, 3);
+// Ambil maksimal 6 pendaftaran terbaru & 4 event terbaru
+$pendaftaranTerbaru = array_slice($daftarStatus, 0, 6);
+$eventTerbaru       = array_slice($semuaEvent, 0, 4);
 
 // Helper format tanggal Indonesia ringkas
 function formatTanggalSingkat(string $tanggal): string {
@@ -52,346 +52,501 @@ function formatTanggalSingkat(string $tanggal): string {
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/dashboard.css">
     <style>
-        /* Override khusus konsep baru Dashboard Mahasiswa */
+        /* =========================================================
+           EDITORIAL SPLIT LAYOUT + GRADASI BIRU KE CREAM SYLVARA
+           ========================================================= */
         body {
-            background-color: #f4f6fb !important;
-            color: #0f172a;
+            background-color: #FAF8F5 !important;
+            background-image:
+                radial-gradient(2px 2px at 12% 14%, rgba(255, 255, 255, 0.85), transparent),
+                radial-gradient(1.5px 1.5px at 28% 8%, rgba(212, 175, 55, 0.9), transparent),
+                radial-gradient(2px 2px at 45% 18%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(1.5px 1.5px at 67% 10%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(2px 2px at 84% 16%, rgba(212, 175, 55, 0.85), transparent),
+                radial-gradient(1.5px 1.5px at 92% 7%, rgba(255, 255, 255, 0.75), transparent),
+                linear-gradient(
+                    180deg,
+                    #040035 0%,
+                    #121a41 28%,
+                    #3b4876 52%,
+                    #b9c2d8 74%,
+                    #FAF8F5 92%
+                ) !important;
+            background-repeat: no-repeat !important;
+            min-height: 100vh;
+            overflow-x: hidden;
         }
 
+        /* Ambient Spotlight yang Mengikuti Kursor */
+        .cursor-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 480px;
+            height: 480px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Header / Navbar (Wadah kapsul mengikuti dashboard.css) */
+        .navbar {
+            background: rgba(6, 10, 38, 0.84) !important;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+            box-shadow: none !important;
+        }
+
+        /* Wadah Utama */
         .halaman-dashboard {
-            background: transparent !important;
-            padding: 28px 20px 56px !important;
-        }
-
-        .isi-dashboard {
-            max-width: 1200px !important;
-            margin: 0 auto !important;
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-        }
-
-        /* 1. HERO BANNER FULL-WIDTH */
-        .hero-mahasiswa {
             position: relative;
-            overflow: hidden;
-            background: linear-gradient(135deg, #121a41 0%, #1c2863 65%, #24337a 100%);
-            border-radius: 20px;
-            padding: 32px 36px;
+            z-index: 1;
+            background: transparent !important;
+            padding: 28px 24px 72px !important;
+        }
+
+        .editorial-shell {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        /* Breadcrumb & Status Aktif */
+        .editorial-topbar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 24px;
-            color: #ffffff;
-            box-shadow: 0 14px 30px -12px rgba(18, 26, 65, 0.35);
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 26px;
         }
 
-        .hero-mahasiswa::after {
-            content: "";
-            position: absolute;
-            right: -60px;
-            top: -60px;
-            width: 260px;
-            height: 260px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(212, 175, 55, 0.22) 0%, transparent 70%);
-            pointer-events: none;
+        .editorial-breadcrumb {
+            font-size: 12.5px;
+            color: rgba(203, 213, 225, 0.72);
+            letter-spacing: 0.02em;
         }
 
-        .hero-konten {
-            max-width: 620px;
-            position: relative;
-            z-index: 1;
+        .editorial-breadcrumb span {
+            color: #f3d266;
+            font-weight: 600;
         }
 
-        .hero-badge {
-            display: inline-block;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: #D4AF37;
-            background: rgba(212, 175, 55, 0.14);
-            border: 1px solid rgba(212, 175, 55, 0.35);
+        .live-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: rgba(250, 248, 245, 0.85);
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             padding: 5px 12px;
             border-radius: 999px;
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #4ade80;
+            box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6);
+            animation: pulseRing 2s infinite;
+        }
+
+        @keyframes pulseRing {
+            0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.65); }
+            70% { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+        }
+
+        /* =========================================================
+           GRID UTAMA 2 KOLOM
+           ========================================================= */
+        .editorial-grid {
+            display: grid;
+            grid-template-columns: 0.92fr 1.18fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        /* --- KOLOM KIRI: SAPAAN DI ATAS LANGIT BIRU NAVY --- */
+        .kolom-ringkasan {
+            position: sticky;
+            top: 96px;
+            display: flex;
+            flex-direction: column;
+            color: #FAF8F5;
+        }
+
+        .editorial-eyebrow {
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #D4AF37;
             margin-bottom: 12px;
         }
 
-        .hero-konten h1 {
-            margin: 0 0 8px;
-            font-size: 28px;
+        .editorial-title {
+            font-family: 'Playfair Display', Georgia, serif !important;
+            font-size: 42px;
             font-weight: 700;
-            line-height: 1.25;
+            line-height: 1.15;
             color: #ffffff;
+            margin: 0 0 14px;
+            text-shadow: 0 2px 14px rgba(4, 0, 53, 0.35);
         }
 
-        .hero-konten h1 span {
+        .editorial-title span {
             color: #f3d266;
         }
 
-        .hero-konten p {
-            margin: 0 0 22px;
-            font-size: 14.5px;
-            line-height: 1.6;
-            color: #cbd5e1;
+        .editorial-desc {
+            font-size: 15px;
+            line-height: 1.65;
+            color: rgba(241, 245, 249, 0.88);
+            margin: 0 0 26px;
         }
 
-        .hero-aksi {
+        .editorial-cta-row {
             display: flex;
             flex-wrap: wrap;
+            align-items: center;
             gap: 12px;
+            padding-bottom: 26px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
         }
 
-        .btn-hero-gold {
+        .btn-editorial-primary {
             display: inline-flex;
             align-items: center;
             gap: 8px;
             background: #D4AF37;
-            color: #121a41;
+            color: #0b102b;
             font-weight: 700;
             font-size: 14px;
-            padding: 11px 20px;
+            padding: 12px 22px;
             border-radius: 999px;
             text-decoration: none;
-            transition: transform 0.18s ease, background 0.18s ease;
+            box-shadow: 0 8px 20px rgba(4, 0, 53, 0.25);
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
         }
 
-        .btn-hero-gold:hover {
-            background: #e3bf46;
-            transform: translateY(-1px);
+        .btn-editorial-primary:hover {
+            background: #e6c149;
+            transform: translateY(-2px) scale(1.02);
         }
 
-        .btn-hero-outline {
+        .btn-editorial-secondary {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(255, 255, 255, 0.08);
-            color: #ffffff;
+            background: rgba(11, 16, 43, 0.32);
+            color: #FAF8F5;
             font-weight: 600;
             font-size: 14px;
             padding: 11px 20px;
             border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.32);
             text-decoration: none;
-            transition: background 0.18s ease, border-color 0.18s ease;
+            transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
         }
 
-        .btn-hero-outline:hover {
-            background: rgba(255, 255, 255, 0.16);
-            border-color: rgba(255, 255, 255, 0.45);
+        .btn-editorial-secondary:hover {
+            border-color: #D4AF37;
+            background: rgba(11, 16, 43, 0.52);
+            transform: translateY(-2px);
         }
 
-        .hero-ilustrasi {
-            position: relative;
-            z-index: 1;
-            flex-shrink: 0;
-            padding-right: 16px;
-        }
-
-        .hero-ilustrasi img {
-            width: 115px;
-            height: auto;
-            filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.25));
-        }
-
-        /* 2. EMPAT KARTU KPI MANDIRI */
-        .kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
-        }
-
-        .kpi-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 16px;
-            padding: 18px 20px;
+        /* KPI Strip Interaktif */
+        .kpi-hint {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 14px;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-            transition: transform 0.18s ease, box-shadow 0.18s ease;
+            font-size: 11.5px;
+            color: rgba(241, 245, 249, 0.78);
+            margin-bottom: 10px;
         }
 
-        .kpi-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px -10px rgba(15, 23, 42, 0.12);
+        .kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
         }
 
-        .kpi-card.total { border-top: 3px solid #121a41; }
-        .kpi-card.menunggu { border-top: 3px solid #d97706; }
-        .kpi-card.diterima { border-top: 3px solid #16a34a; }
-        .kpi-card.ditolak { border-top: 3px solid #dc2626; }
+        .kpi-mini {
+            background: rgba(11, 16, 43, 0.56);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 12px;
+            padding: 14px 10px;
+            text-align: center;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        border-color 0.2s ease,
+                        background 0.2s ease;
+        }
 
-        .kpi-info span {
+        .kpi-mini:hover {
+            transform: translateY(-3px);
+            background: rgba(11, 16, 43, 0.75);
+            border-color: rgba(212, 175, 55, 0.6);
+        }
+
+        .kpi-mini:active {
+            transform: scale(0.96);
+        }
+
+        .kpi-mini.is-selected {
+            background: rgba(11, 16, 43, 0.85);
+            border-color: #D4AF37;
+            box-shadow: 0 8px 20px rgba(4, 0, 53, 0.25);
+        }
+
+        .kpi-mini strong {
             display: block;
-            font-size: 12.5px;
-            font-weight: 600;
-            color: #64748b;
+            font-size: 22px;
+            font-weight: 800;
+            line-height: 1.15;
+            color: #ffffff;
             margin-bottom: 4px;
         }
 
-        .kpi-info strong {
+        .kpi-mini.menunggu strong { color: #fbbf24; }
+        .kpi-mini.diterima strong { color: #4ade80; }
+        .kpi-mini.ditolak strong  { color: #f87171; }
+
+        .kpi-mini span {
             display: block;
-            font-size: 28px;
-            font-weight: 800;
-            line-height: 1.1;
-            color: #0f172a;
+            font-size: 11px;
+            font-weight: 500;
+            color: rgba(226, 232, 240, 0.88);
         }
 
-        .kpi-card.menunggu .kpi-info strong { color: #b45309; }
-        .kpi-card.diterima .kpi-info strong { color: #15803d; }
-        .kpi-card.ditolak .kpi-info strong { color: #b91c1c; }
-
-        .kpi-ikon {
-            width: 44px;
-            height: 44px;
+        /* Journey Progress Bar */
+        .journey-meter {
+            margin-top: 16px;
+            padding: 14px 16px;
             border-radius: 12px;
+            background: rgba(11, 16, 43, 0.56);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .journey-meter-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: rgba(241, 245, 249, 0.88);
+            margin-bottom: 8px;
+        }
+
+        .journey-meter-top strong {
+            color: #f3d266;
+            font-weight: 700;
+        }
+
+        .journey-track {
+            width: 100%;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.15);
+            overflow: hidden;
+            display: flex;
+        }
+
+        .journey-fill-diterima {
+            height: 100%;
+            background: #4ade80;
+            transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .journey-fill-menunggu {
+            height: 100%;
+            background: #fbbf24;
+            transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* --- KOLOM KANAN: KANVAS EDITORIAL CREAM YANG MENYATU DENGAN GRADASI BAWAH --- */
+        .kolom-editorial {
+            display: flex;
+            flex-direction: column;
+            background: rgba(250, 248, 245, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 22px;
+            padding: 30px 32px;
+            color: #121a41;
+            box-shadow: 0 22px 48px rgba(4, 0, 53, 0.16);
+        }
+
+        .editorial-block {
+            padding: 0 0 26px;
+            margin-bottom: 26px;
+            border-bottom: 1px solid rgba(18, 26, 65, 0.1);
+        }
+
+        .editorial-block:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .block-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .block-label {
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #64748b;
+        }
+
+        .block-link {
+            font-size: 13px;
+            font-weight: 700;
+            color: #b45309;
+            text-decoration: none;
+        }
+
+        .block-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Pill Filter Tab untuk Event */
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .filter-pill-btn {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #475569;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-pill-btn:hover {
+            border-color: #121a41;
+            color: #121a41;
+        }
+
+        .filter-pill-btn.active {
+            background: #121a41;
+            border-color: #121a41;
+            color: #f3d266;
+        }
+
+        /* DAFTAR EVENT BERGAYA BARIS EDITORIAL */
+        .event-rows {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .event-item-wrap {
+            border-bottom: 1px solid rgba(18, 26, 65, 0.08);
+            border-radius: 12px;
+            transition: background 0.2s ease;
+        }
+
+        .event-item-wrap:last-child {
+            border-bottom: none;
+        }
+
+        .event-item-wrap:hover,
+        .event-item-wrap.is-expanded {
+            background: rgba(18, 26, 65, 0.04);
+        }
+
+        .event-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 14px 10px;
+            cursor: pointer;
+        }
+
+        .event-row-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .event-code {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 1.5px solid #D4AF37;
+            color: #121a41;
+            font-size: 12px;
+            font-weight: 800;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+            transition: all 0.25s ease;
         }
 
-        .kpi-card.total .kpi-ikon { background: #eef2ff; color: #121a41; }
-        .kpi-card.menunggu .kpi-ikon { background: #fef3c7; color: #d97706; }
-        .kpi-card.diterima .kpi-ikon { background: #dcfce7; color: #16a34a; }
-        .kpi-card.ditolak .kpi-ikon { background: #fee2e2; color: #dc2626; }
-
-        /* 3. WORKSPACE UTAMA: KATALOG EVENT (KIRI) & TIMELINE RIWAYAT (KANAN) */
-        .workspace-grid {
-            display: grid;
-            grid-template-columns: 1.75fr 1fr;
-            gap: 24px;
-            align-items: start;
+        .event-item-wrap:hover .event-code,
+        .event-item-wrap.is-expanded .event-code {
+            background: #121a41;
+            color: #f3d266;
         }
 
-        .section-header {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 14px;
-        }
-
-        .section-header h2 {
-            margin: 0;
-            font-size: 18px;
+        .event-meta h3 {
+            margin: 0 0 4px;
+            font-size: 15.5px;
             font-weight: 700;
             color: #121a41;
-        }
-
-        .section-header p {
-            margin: 3px 0 0;
-            font-size: 13px;
-            color: #64748b;
-        }
-
-        .btn-semua-event {
-            font-size: 13px;
-            font-weight: 600;
-            color: #121a41;
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
-            padding: 7px 14px;
-            border-radius: 999px;
-            text-decoration: none;
-            white-space: nowrap;
-            transition: all 0.18s ease;
-        }
-
-        .btn-semua-event:hover {
-            background: #121a41;
-            color: #ffffff;
-            border-color: #121a41;
-        }
-
-        /* Grid 3 Kartu Vertikal untuk Event */
-        .event-cards-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-        }
-
-        .event-tile {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 16px;
-            padding: 18px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-        }
-
-        .event-tile:hover {
-            transform: translateY(-3px);
-            border-color: #cbd5e1;
-            box-shadow: 0 12px 24px -12px rgba(18, 26, 65, 0.18);
-        }
-
-        .event-tile-top {
+            text-transform: capitalize;
             display: flex;
             align-items: center;
-            justify-content: space-between;
             gap: 8px;
-            margin-bottom: 14px;
         }
 
-        .event-monogram {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            background: #121a41;
-            color: #D4AF37;
-            font-weight: 800;
-            font-size: 13px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            letter-spacing: 0.04em;
-        }
-
-        .pill-status-event {
+        .chevron-hint {
             font-size: 11px;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 999px;
+            color: #94a3b8;
+            transition: transform 0.25s ease;
         }
 
-        .pill-status-event.buka {
-            background: #dcfce7;
-            color: #15803d;
+        .event-item-wrap.is-expanded .chevron-hint {
+            transform: rotate(180deg);
+            color: #121a41;
         }
 
-        .pill-status-event.rencana {
-            background: #fef3c7;
-            color: #b45309;
-        }
-
-        .pill-status-event.lainnya {
-            background: #f1f5f9;
-            color: #475569;
-        }
-
-        .event-tile h3 {
-            margin: 0 0 10px;
-            font-size: 16px;
-            font-weight: 700;
-            color: #0f172a;
-            line-height: 1.35;
-        }
-
-        .event-tanggal-row {
+        .event-submeta {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
-            gap: 6px;
+            gap: 10px;
             font-size: 12.5px;
             color: #64748b;
-            margin-bottom: 18px;
         }
 
         .event-tanggal-row.mendesak {
@@ -399,386 +554,562 @@ function formatTanggalSingkat(string $tanggal): string {
             font-weight: 700;
         }
 
-        .btn-daftar-tile {
-            margin-top: auto;
-            display: block;
-            width: 100%;
-            text-align: center;
-            background: #f8fafc;
-            color: #121a41;
-            border: 1.5px solid #121a41;
-            font-weight: 700;
-            font-size: 13px;
-            padding: 9px 12px;
-            border-radius: 10px;
-            text-decoration: none;
-            transition: all 0.18s ease;
-        }
-
-        .event-tile:hover .btn-daftar-tile,
-        .btn-daftar-tile:hover {
-            background: #121a41;
-            color: #ffffff;
-        }
-
-        /* Panel Timeline Pendaftaran Terbaru (Kanan) */
-        .timeline-panel {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 18px;
-            padding: 20px 22px;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-        }
-
-        .timeline-header {
-            display: flex;
+        .status-dot-tag {
+            display: inline-flex;
             align-items: center;
-            justify-content: space-between;
-            margin-bottom: 18px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid #f1f5f9;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
         }
 
-        .timeline-header h3 {
-            margin: 0;
-            font-size: 16px;
-            font-weight: 700;
-            color: #121a41;
-        }
-
-        .timeline-header a {
-            font-size: 13px;
-            font-weight: 700;
-            color: #b45309;
-            text-decoration: none;
-        }
-
-        .timeline-header a:hover {
-            text-decoration: underline;
-        }
-
-        .timeline-list {
-            position: relative;
-            padding-left: 22px;
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-
-        .timeline-list::before {
+        .status-dot-tag::before {
             content: "";
-            position: absolute;
-            left: 5px;
-            top: 6px;
-            bottom: 6px;
-            width: 2px;
-            background: #e2e8f0;
-        }
-
-        .timeline-item {
-            position: relative;
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        .timeline-dot {
-            position: absolute;
-            left: -22px;
-            top: 5px;
-            width: 12px;
-            height: 12px;
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
-            border: 2px solid #ffffff;
-            box-shadow: 0 0 0 2px #cbd5e1;
             background: #94a3b8;
         }
 
-        .timeline-item.diterima .timeline-dot {
-            background: #16a34a;
-            box-shadow: 0 0 0 3px #dcfce7;
-        }
+        .status-dot-tag.buka { color: #15803d; }
+        .status-dot-tag.buka::before { background: #16a34a; }
 
-        .timeline-item.ditolak .timeline-dot {
-            background: #dc2626;
-            box-shadow: 0 0 0 3px #fee2e2;
-        }
+        .status-dot-tag.rencana { color: #b45309; }
+        .status-dot-tag.rencana::before { background: #d97706; }
 
-        .timeline-item.menunggu .timeline-dot {
-            background: #d97706;
-            box-shadow: 0 0 0 3px #fef3c7;
-        }
-
-        .timeline-info strong {
-            display: block;
-            font-size: 14px;
+        .btn-row-action {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1.5px solid #121a41;
+            color: #121a41;
+            font-size: 12.5px;
             font-weight: 700;
-            color: #0f172a;
-            margin-bottom: 2px;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: all 0.2s ease;
         }
 
-        .timeline-info span {
+        .btn-row-action:hover {
+            background: #121a41;
+            color: #f3d266;
+        }
+
+        /* Laci Pratinjau Event */
+        .event-drawer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1), padding 0.3s ease;
+            padding: 0 12px 0 62px;
+        }
+
+        .event-item-wrap.is-expanded .event-drawer {
+            max-height: 160px;
+            padding: 0 12px 14px 62px;
+        }
+
+        .event-drawer-box {
+            padding-top: 10px;
+            border-top: 1px dashed rgba(18, 26, 65, 0.14);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 13px;
+            color: #475569;
+        }
+
+        .countdown-chip {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #b45309;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        /* RIWAYAT PENDAFTARAN TERBARU + STEPPER INTERAKTIF */
+        .active-filter-tag {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #f3d266;
+            background: #121a41;
+            padding: 3px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+
+        .active-filter-tag.show {
+            display: inline-flex;
+        }
+
+        .riwayat-strip {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .riwayat-item-wrap {
+            border-radius: 10px;
+            padding: 8px 10px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .riwayat-item-wrap:hover,
+        .riwayat-item-wrap.is-expanded {
+            background: rgba(18, 26, 65, 0.04);
+        }
+
+        .riwayat-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .riwayat-kiri {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .riwayat-titik {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #94a3b8;
+            flex-shrink: 0;
+        }
+
+        .riwayat-item-wrap.diterima .riwayat-titik {
+            background: #16a34a;
+            box-shadow: 0 0 0 4px #dcfce7;
+        }
+
+        .riwayat-item-wrap.menunggu .riwayat-titik {
+            background: #d97706;
+            box-shadow: 0 0 0 4px #fef3c7;
+        }
+
+        .riwayat-item-wrap.ditolak .riwayat-titik {
+            background: #dc2626;
+            box-shadow: 0 0 0 4px #fee2e2;
+        }
+
+        .riwayat-teks strong {
             display: block;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: #121a41;
+        }
+
+        .riwayat-teks span {
             font-size: 12.5px;
             color: #64748b;
         }
 
-        .timeline-badge {
+        .riwayat-pill {
             font-size: 11.5px;
             font-weight: 700;
-            padding: 4px 10px;
+            padding: 5px 12px;
             border-radius: 999px;
+            border: 1px solid #cbd5e1;
+            color: #475569;
+            background: #ffffff;
             white-space: nowrap;
         }
 
-        .timeline-item.diterima .timeline-badge {
-            background: #dcfce7;
+        .riwayat-item-wrap.diterima .riwayat-pill {
             color: #15803d;
+            border-color: #bbf7d0;
+            background: #ecfdf5;
         }
 
-        .timeline-item.ditolak .timeline-badge {
-            background: #fee2e2;
-            color: #b91c1c;
-        }
-
-        .timeline-item.menunggu .timeline-badge {
-            background: #fef3c7;
+        .riwayat-item-wrap.menunggu .riwayat-pill {
             color: #b45309;
+            border-color: #fde68a;
+            background: #fffbeb;
         }
 
-        .kotak-kosong {
-            background: #ffffff;
-            border: 1px dashed #cbd5e1;
-            border-radius: 14px;
-            padding: 24px;
-            text-align: center;
+        .riwayat-item-wrap.ditolak .riwayat-pill {
+            color: #b91c1c;
+            border-color: #fecaca;
+            background: #fef2f2;
+        }
+
+        /* Stepper Progres 3 Tahap */
+        .riwayat-stepper {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.32s ease, margin-top 0.25s ease;
+            padding-left: 22px;
+        }
+
+        .riwayat-item-wrap.is-expanded .riwayat-stepper {
+            max-height: 90px;
+            margin-top: 10px;
+        }
+
+        .stepper-line {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            padding-top: 10px;
+            border-top: 1px dashed rgba(18, 26, 65, 0.14);
+            font-size: 11.5px;
+        }
+
+        .step-node {
+            color: #94a3b8;
+        }
+
+        .step-node.done {
+            color: #15803d;
+            font-weight: 700;
+        }
+
+        .step-node.active-wait {
+            color: #b45309;
+            font-weight: 700;
+        }
+
+        .step-node.rejected {
+            color: #b91c1c;
+            font-weight: 700;
+        }
+
+        .empty-inline {
             font-size: 13.5px;
             color: #64748b;
+            margin: 0;
+            padding: 8px 0;
         }
 
-        /* RESPONSIVE */
-        @media (max-width: 1024px) {
-            .workspace-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .hero-mahasiswa {
-                padding: 24px 22px;
-            }
-            .hero-ilustrasi {
+        /* =========================================================
+           RESPONSIVE TABLET & MOBILE
+           ========================================================= */
+        @media (max-width: 900px) {
+            .cursor-glow {
                 display: none;
             }
-            .kpi-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .event-cards-grid {
+
+            .editorial-grid {
                 grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .kolom-ringkasan {
+                position: static;
+            }
+
+            .editorial-title {
+                font-size: 32px;
+            }
+
+            .kolom-editorial {
+                padding: 24px 20px;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .halaman-dashboard {
+                padding: 20px 14px 48px !important;
+            }
+
+            .editorial-title {
+                font-size: 28px;
+            }
+
+            .editorial-cta-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn-editorial-primary,
+            .btn-editorial-secondary {
+                justify-content: center;
+            }
+
+            .event-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .event-drawer,
+            .event-item-wrap.is-expanded .event-drawer {
+                padding-left: 12px;
+            }
+
+            .btn-row-action {
+                align-self: flex-start;
             }
         }
     </style>
 </head>
 <body>
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
     <?php include __DIR__ . '/../includes/navbar.php'; ?>
 
     <main class="halaman-dashboard">
-        <section class="isi-dashboard">
+        <div class="editorial-shell">
 
-            <!-- 1. HERO BANNER -->
-            <div class="hero-mahasiswa">
-                <div class="hero-konten">
-                    <span class="hero-badge">PORTAL KEPANITIAAN KAMPUS</span>
-                    <h1>Halo, <span id="namaUser"><?= htmlspecialchars($_SESSION['nama_user']) ?></span>!</h1>
-                    <p>
-                        Siap berkontribusi di kepanitiaan kampus? Pantau progres seleksimu
-                        atau temukan divisi yang paling cocok untukmu hari ini.
+            <div class="editorial-topbar">
+                <div class="editorial-breadcrumb">
+                    Sylvara &nbsp;/&nbsp; <span>Dashboard Mahasiswa</span>
+                </div>
+                <div class="live-status-pill">
+                    <span class="pulse-dot" aria-hidden="true"></span>
+                    <span id="sapaanWaktu">Portal Aktif</span>
+                </div>
+            </div>
+
+            <div class="editorial-grid">
+
+                <!-- KOLOM KIRI: SAPAAN, AKSI & KPI INTERAKTIF -->
+                <aside class="kolom-ringkasan">
+                    <span class="editorial-eyebrow">PORTAL KEPANITIAAN KAMPUS</span>
+                    <h1 class="editorial-title">
+                        Halo, <span id="namaUser"><?= htmlspecialchars($_SESSION['nama_user']) ?></span>!
+                    </h1>
+                    <p class="editorial-desc">
+                        Siap berkontribusi di kepanitiaan kampus? Klik angka statistik di bawah
+                        untuk memfilter progres seleksimu secara langsung.
                     </p>
-                    <div class="hero-aksi">
-                        <a href="events.php" class="btn-hero-gold">Jelajahi Semua Event</a>
-                        <a href="pendaftaran.php" class="btn-hero-outline">Cek Status Seleksi</a>
-                    </div>
-                </div>
-                <div class="hero-ilustrasi">
-                    <img src="../assets/images/bintang.png" alt="Kegiatan kepanitiaan">
-                </div>
-            </div>
 
-            <!-- 2. EMPAT KARTU KPI MANDIRI -->
-            <div class="kpi-grid">
-                <div class="kpi-card total">
-                    <div class="kpi-info">
-                        <span>Total Daftar</span>
-                        <strong class="kpi-angka"><?= $totalPendaftaran ?></strong>
+                    <div class="editorial-cta-row">
+                        <a href="events.php" class="btn-editorial-primary">Jelajahi Semua Event &rarr;</a>
+                        <a href="pendaftaran.php" class="btn-editorial-secondary">Cek Status Seleksi</a>
                     </div>
-                    <div class="kpi-ikon" aria-hidden="true">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                            <polyline points="14 2 14 8 20 8"/>
-                            <line x1="16" y1="13" x2="8" y2="13"/>
-                            <line x1="16" y1="17" x2="8" y2="17"/>
-                        </svg>
-                    </div>
-                </div>
 
-                <div class="kpi-card menunggu">
-                    <div class="kpi-info">
-                        <span>Menunggu</span>
-                        <strong class="kpi-angka"><?= $jumlahMenunggu ?></strong>
+                    <div class="kpi-hint">
+                        <span>Ringkasan Pendaftaran</span>
+                        <span>Klik untuk filter &darr;</span>
                     </div>
-                    <div class="kpi-ikon" aria-hidden="true">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"/>
-                            <polyline points="12 6 12 12 16 14"/>
-                        </svg>
-                    </div>
-                </div>
 
-                <div class="kpi-card diterima">
-                    <div class="kpi-info">
-                        <span>Diterima</span>
-                        <strong class="kpi-angka"><?= $jumlahDiterima ?></strong>
-                    </div>
-                    <div class="kpi-ikon" aria-hidden="true">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                            <polyline points="22 4 12 14.01 9 11.01"/>
-                        </svg>
-                    </div>
-                </div>
-
-                <div class="kpi-card ditolak">
-                    <div class="kpi-info">
-                        <span>Ditolak</span>
-                        <strong class="kpi-angka"><?= $jumlahDitolak ?></strong>
-                    </div>
-                    <div class="kpi-ikon" aria-hidden="true">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"/>
-                            <line x1="15" y1="9" x2="9" y2="15"/>
-                            <line x1="9" y1="9" x2="15" y2="15"/>
-                        </svg>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 3. WORKSPACE UTAMA -->
-            <div class="workspace-grid">
-
-                <!-- KIRI: KATALOG EVENT 3 KOLOM -->
-                <div>
-                    <div class="section-header">
-                        <div>
-                            <h2>Event yang sedang buka</h2>
-                            <p>Pendaftaran kepanitiaan aktif yang bisa kamu ikuti</p>
+                    <div class="kpi-strip" id="kpiStrip">
+                        <div class="kpi-mini total is-selected" role="button" tabindex="0" data-filter="all">
+                            <strong class="kpi-angka"><?= $totalPendaftaran ?></strong>
+                            <span>Total</span>
                         </div>
-                        <a href="events.php" class="btn-semua-event">Semua event &rarr;</a>
+                        <div class="kpi-mini menunggu" role="button" tabindex="0" data-filter="menunggu">
+                            <strong class="kpi-angka"><?= $jumlahMenunggu ?></strong>
+                            <span>Menunggu</span>
+                        </div>
+                        <div class="kpi-mini diterima" role="button" tabindex="0" data-filter="diterima">
+                            <strong class="kpi-angka"><?= $jumlahDiterima ?></strong>
+                            <span>Diterima</span>
+                        </div>
+                        <div class="kpi-mini ditolak" role="button" tabindex="0" data-filter="ditolak">
+                            <strong class="kpi-angka"><?= $jumlahDitolak ?></strong>
+                            <span>Ditolak</span>
+                        </div>
                     </div>
 
-                    <?php if (empty($eventTerbaru)): ?>
-                        <div class="kotak-kosong">Belum ada event tersedia saat ini.</div>
-                    <?php else: ?>
-                        <div class="event-cards-grid">
-                            <?php foreach ($eventTerbaru as $e): ?>
-                                <?php
-                                    $namaEv = $e->getNamaEvent();
-                                    $inisial = strtoupper(substr($namaEv, 0, 2));
-                                    $rawStatus = strtolower($e->getStatusEvent());
-
-                                    if ($rawStatus === 'open_recruitment') {
-                                        $labelStatus = 'Open Recruitment';
-                                        $kelasStatus = 'buka';
-                                    } elseif ($rawStatus === 'direncanakan') {
-                                        $labelStatus = 'Direncanakan';
-                                        $kelasStatus = 'rencana';
-                                    } else {
-                                        $labelStatus = ucwords(str_replace('_', ' ', $rawStatus));
-                                        $kelasStatus = 'lainnya';
-                                    }
-
-                                    $tglMentah = $e->getTanggalEvent();
-                                ?>
-                                <article class="event-tile">
-                                    <div>
-                                        <div class="event-tile-top">
-                                            <div class="event-monogram"><?= htmlspecialchars($inisial) ?></div>
-                                            <span class="pill-status-event <?= $kelasStatus ?>">
-                                                <?= htmlspecialchars($labelStatus) ?>
-                                            </span>
-                                        </div>
-                                        <h3><?= htmlspecialchars($namaEv) ?></h3>
-                                        <div class="event-tanggal-row" data-tanggal="<?= htmlspecialchars($tglMentah) ?>">
-                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                                                <line x1="16" y1="2" x2="16" y2="6"/>
-                                                <line x1="8" y1="2" x2="8" y2="6"/>
-                                                <line x1="3" y1="10" x2="21" y2="10"/>
-                                            </svg>
-                                            <span><?= htmlspecialchars(formatTanggalSingkat($tglMentah)) ?></span>
-                                        </div>
-                                    </div>
-                                    <a href="detail_event.php?id=<?= (int) $e->getIdEvent() ?>" class="btn-daftar-tile">
-                                        Daftar &rarr;
-                                    </a>
-                                </article>
-                            <?php endforeach; ?>
+                    <?php
+                        $persenDiterima = $totalPendaftaran > 0 ? round(($jumlahDiterima / $totalPendaftaran) * 100) : 0;
+                        $persenMenunggu = $totalPendaftaran > 0 ? round(($jumlahMenunggu / $totalPendaftaran) * 100) : 0;
+                    ?>
+                    <div class="journey-meter">
+                        <div class="journey-meter-top">
+                            <span>Rasio Kelulusan Kepanitiaan</span>
+                            <strong><?= $persenDiterima ?>% Diterima</strong>
                         </div>
-                    <?php endif; ?>
-                </div>
-
-                <!-- KANAN: VERTICAL TIMELINE PENDAFTARAN TERBARU -->
-                <aside class="timeline-panel">
-                    <div class="timeline-header">
-                        <h3>Pendaftaran Terbaru</h3>
-                        <a href="pendaftaran.php">Riwayat</a>
+                        <div class="journey-track" title="Hijau: Diterima | Kuning: Menunggu">
+                            <div class="journey-fill-diterima" style="width: <?= $persenDiterima ?>%;"></div>
+                            <div class="journey-fill-menunggu" style="width: <?= $persenMenunggu ?>%;"></div>
+                        </div>
                     </div>
-
-                    <?php if (empty($pendaftaranTerbaru)): ?>
-                        <p class="teks-kosong" style="margin: 0; font-size: 13.5px; color: #64748b;">
-                            Kamu belum pernah mendaftar ke kepanitiaan mana pun.
-                        </p>
-                    <?php else: ?>
-                        <div class="timeline-list">
-                            <?php foreach ($pendaftaranTerbaru as $s): ?>
-                                <?php
-                                    $st = strtolower($s['status_pendaftaran']);
-                                ?>
-                                <div class="timeline-item <?= htmlspecialchars($st) ?>">
-                                    <span class="timeline-dot" aria-hidden="true"></span>
-                                    <div class="timeline-info">
-                                        <strong><?= htmlspecialchars($s['nama_event']) ?></strong>
-                                        <span>Divisi <?= htmlspecialchars($s['nama_divisi']) ?></span>
-                                    </div>
-                                    <span class="timeline-badge">
-                                        <?= htmlspecialchars(ucfirst($st)) ?>
-                                    </span>
-                                </div>
-                            <?php endforeach; ?>
-                        </div>
-                    <?php endif; ?>
                 </aside>
 
-            </div>
+                <!-- KOLOM KANAN: KANVAS EDITORIAL CREAM -->
+                <div class="kolom-editorial">
 
-        </section>
+                    <!-- BAGIAN 1: DAFTAR EVENT TERBUKA -->
+                    <section class="editorial-block">
+                        <div class="block-head">
+                            <span class="block-label">Event yang Sedang Buka</span>
+                            <a href="events.php" class="block-link">Semua event &rarr;</a>
+                        </div>
+
+                        <?php if (!empty($eventTerbaru)): ?>
+                            <div class="filter-pills" id="eventFilterPills">
+                                <button type="button" class="filter-pill-btn active" data-event-filter="all">Semua</button>
+                                <button type="button" class="filter-pill-btn" data-event-filter="open_recruitment">Open Recruitment</button>
+                                <button type="button" class="filter-pill-btn" data-event-filter="direncanakan">Direncanakan</button>
+                            </div>
+                        <?php endif; ?>
+
+                        <?php if (empty($eventTerbaru)): ?>
+                            <p class="empty-inline">Belum ada event tersedia saat ini.</p>
+                        <?php else: ?>
+                            <div class="event-rows" id="eventRowsList">
+                                <?php foreach ($eventTerbaru as $e): ?>
+                                    <?php
+                                        $namaEv = $e->getNamaEvent();
+                                        $inisial = strtoupper(substr($namaEv, 0, 2));
+                                        $rawStatus = strtolower($e->getStatusEvent());
+
+                                        if ($rawStatus === 'open_recruitment') {
+                                            $labelStatus = 'Open Recruitment';
+                                            $kelasStatus = 'buka';
+                                        } elseif ($rawStatus === 'direncanakan') {
+                                            $labelStatus = 'Direncanakan';
+                                            $kelasStatus = 'rencana';
+                                        } else {
+                                            $labelStatus = ucwords(str_replace('_', ' ', $rawStatus));
+                                            $kelasStatus = 'lainnya';
+                                        }
+
+                                        $tglMentah = $e->getTanggalEvent();
+                                        $deskripsiEv = method_exists($e, 'getDeskripsi') ? trim((string) $e->getDeskripsi()) : '';
+                                    ?>
+                                    <div class="event-item-wrap" data-event-status="<?= htmlspecialchars($rawStatus) ?>">
+                                        <div class="event-row">
+                                            <div class="event-row-left">
+                                                <div class="event-code"><?= htmlspecialchars($inisial) ?></div>
+                                                <div class="event-meta">
+                                                    <h3>
+                                                        <?= htmlspecialchars($namaEv) ?>
+                                                        <span class="chevron-hint" aria-hidden="true">&#9662;</span>
+                                                    </h3>
+                                                    <div class="event-submeta">
+                                                        <span class="status-dot-tag <?= $kelasStatus ?>">
+                                                            <?= htmlspecialchars($labelStatus) ?>
+                                                        </span>
+                                                        <span>&bull;</span>
+                                                        <span class="event-tanggal-row" data-tanggal="<?= htmlspecialchars($tglMentah) ?>">
+                                                            <?= htmlspecialchars(formatTanggalSingkat($tglMentah)) ?>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <a href="detail_event.php?id=<?= (int) $e->getIdEvent() ?>" class="btn-row-action" onclick="event.stopPropagation();">
+                                                Daftar &rarr;
+                                            </a>
+                                        </div>
+
+                                        <div class="event-drawer">
+                                            <div class="event-drawer-box">
+                                                <span>
+                                                    <?= $deskripsiEv !== ''
+                                                        ? htmlspecialchars(mb_strimwidth($deskripsiEv, 0, 115, '...'))
+                                                        : 'Klik tombol Daftar untuk melihat daftar divisi dan kuota yang tersedia.' ?>
+                                                </span>
+                                                <span class="countdown-chip" data-countdown="<?= htmlspecialchars($tglMentah) ?>">
+                                                    Cek Jadwal
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                <?php endforeach; ?>
+                            </div>
+                            <p class="empty-inline" id="eventFilterEmpty" style="display: none;">
+                                Tidak ada event dengan kategori status tersebut.
+                            </p>
+                        <?php endif; ?>
+                    </section>
+
+                    <!-- BAGIAN 2: PENDAFTARAN TERBARU -->
+                    <section class="editorial-block">
+                        <div class="block-head">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span class="block-label">Pendaftaran Terbaru</span>
+                                <span class="active-filter-tag" id="resetFilterTag" title="Klik untuk menampilkan semua">
+                                    Filter: <span id="activeFilterName">Semua</span> &times;
+                                </span>
+                            </div>
+                            <a href="pendaftaran.php" class="block-link">Riwayat &rarr;</a>
+                        </div>
+
+                        <?php if (empty($pendaftaranTerbaru)): ?>
+                            <p class="empty-inline">Kamu belum pernah mendaftar ke kepanitiaan mana pun.</p>
+                        <?php else: ?>
+                            <div class="riwayat-strip" id="riwayatStrip">
+                                <?php foreach ($pendaftaranTerbaru as $s): ?>
+                                    <?php $st = strtolower($s['status_pendaftaran']); ?>
+                                    <div class="riwayat-item-wrap <?= htmlspecialchars($st) ?>" data-status="<?= htmlspecialchars($st) ?>">
+                                        <div class="riwayat-row">
+                                            <div class="riwayat-kiri">
+                                                <span class="riwayat-titik" aria-hidden="true"></span>
+                                                <div class="riwayat-teks">
+                                                    <strong><?= htmlspecialchars($s['nama_event']) ?></strong>
+                                                    <span>Divisi <?= htmlspecialchars($s['nama_divisi']) ?> &bull; <small style="opacity:0.75;">klik detail</small></span>
+                                                </div>
+                                            </div>
+                                            <span class="riwayat-pill">
+                                                <?= htmlspecialchars(ucfirst($st)) ?>
+                                            </span>
+                                        </div>
+
+                                        <div class="riwayat-stepper">
+                                            <div class="stepper-line">
+                                                <div class="step-node done">&#10003; Terkirim</div>
+                                                <div class="step-node <?= $st === 'menunggu' ? 'active-wait' : 'done' ?>">
+                                                    <?= $st === 'menunggu' ? '&#9679; Review Panitia' : '&#10003; Selesai Review' ?>
+                                                </div>
+                                                <div class="step-node <?= $st === 'diterima' ? 'done' : ($st === 'ditolak' ? 'rejected' : '') ?>">
+                                                    <?php
+                                                        if ($st === 'diterima') echo '&#10003; Diterima';
+                                                        elseif ($st === 'ditolak') echo '&#10005; Belum Lolos';
+                                                        else echo '&#9675; Menunggu Hasil';
+                                                    ?>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                <?php endforeach; ?>
+                            </div>
+                            <p class="empty-inline" id="riwayatFilterEmpty" style="display: none;">
+                                Belum ada riwayat pendaftaran dengan status ini.
+                            </p>
+                        <?php endif; ?>
+                    </section>
+
+                </div>
+
+            </div>
+        </div>
     </main>
 
-    <!-- 1. Untuk memanggil file eksternal (tombol hamburger, dll) -->
+    <!-- 1. File eksternal (tombol hamburger, dll) -->
     <script src="../assets/js/dashboard.js"></script>
 
-    <!-- 2. Animasi counter KPI & penanda tanggal event dekat -->
+    <!-- 2. Interaktivitas Dashboard -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            // 1. Animasi Counter Angka pada 4 Kartu KPI (0 -> angka asli)
-            const angkaRingkasan = document.querySelectorAll(".kpi-angka");
+            // 1. Sapaan Waktu Dinamis di Topbar
+            const sapaanEl = document.getElementById("sapaanWaktu");
+            if (sapaanEl) {
+                const jam = new Date().getHours();
+                let salam = "Selamat Malam";
+                if (jam >= 4 && jam < 11) salam = "Selamat Pagi";
+                else if (jam >= 11 && jam < 15) salam = "Selamat Siang";
+                else if (jam >= 15 && jam < 18) salam = "Selamat Sore";
+                sapaanEl.textContent = `${salam} • Siap Berkarya`;
+            }
 
-            angkaRingkasan.forEach((el) => {
+            // 2. Ambient Cursor Glow (Desktop)
+            const glow = document.getElementById("cursorGlow");
+            if (glow && window.matchMedia("(pointer: fine)").matches) {
+                window.addEventListener("mousemove", (e) => {
+                    glow.style.left = `${e.clientX}px`;
+                    glow.style.top = `${e.clientY}px`;
+                }, { passive: true });
+            }
+
+            // 3. Animasi Counter Angka pada KPI
+            document.querySelectorAll(".kpi-angka").forEach((el) => {
                 const target = parseInt(el.textContent.trim(), 10);
                 if (isNaN(target) || target === 0) return;
 
                 let mulai = 0;
-                const durasi = 700;
+                const durasi = 650;
                 const langkahWaktu = Math.max(Math.floor(durasi / target), 25);
 
                 el.textContent = "0";
@@ -792,20 +1123,122 @@ function formatTanggalSingkat(string $tanggal): string {
                 }, langkahWaktu);
             });
 
-            // 2. Sorot otomatis tanggal event yang sudah dekat (<= 7 hari lagi)
-            const elemenTanggal = document.querySelectorAll(".event-tanggal-row[data-tanggal]");
+            // 4. Filter Interaktif Pendaftaran via Klik KPI
+            const kpiCards = document.querySelectorAll(".kpi-mini[data-filter]");
+            const riwayatItems = document.querySelectorAll(".riwayat-item-wrap");
+            const riwayatEmpty = document.getElementById("riwayatFilterEmpty");
+            const resetTag = document.getElementById("resetFilterTag");
+            const activeFilterName = document.getElementById("activeFilterName");
+
+            function terapkanFilterRiwayat(statusFilter) {
+                kpiCards.forEach((c) => {
+                    c.classList.toggle("is-selected", c.dataset.filter === statusFilter);
+                });
+
+                let tampil = 0;
+                riwayatItems.forEach((item) => {
+                    const cocok = statusFilter === "all" || item.dataset.status === statusFilter;
+                    item.style.display = cocok ? "" : "none";
+                    if (cocok) tampil++;
+                });
+
+                if (riwayatEmpty) {
+                    riwayatEmpty.style.display = (riwayatItems.length > 0 && tampil === 0) ? "block" : "none";
+                }
+
+                if (resetTag && activeFilterName) {
+                    if (statusFilter === "all") {
+                        resetTag.classList.remove("show");
+                    } else {
+                        activeFilterName.textContent = statusFilter.charAt(0).toUpperCase() + statusFilter.slice(1);
+                        resetTag.classList.add("show");
+                    }
+                }
+            }
+
+            kpiCards.forEach((card) => {
+                card.addEventListener("click", () => {
+                    const pilihan = card.dataset.filter;
+                    const sudahAktif = card.classList.contains("is-selected") && pilihan !== "all";
+                    terapkanFilterRiwayat(sudahAktif ? "all" : pilihan);
+                });
+
+                card.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        card.click();
+                    }
+                });
+            });
+
+            if (resetTag) {
+                resetTag.addEventListener("click", () => terapkanFilterRiwayat("all"));
+            }
+
+            // 5. Expand/Collapse Stepper pada Baris Riwayat
+            riwayatItems.forEach((item) => {
+                item.addEventListener("click", () => {
+                    item.classList.toggle("is-expanded");
+                });
+            });
+
+            // 6. Tab Filter & Laci Pratinjau pada Baris Event
+            const eventFilterBtns = document.querySelectorAll(".filter-pill-btn[data-event-filter]");
+            const eventWraps = document.querySelectorAll(".event-item-wrap");
+            const eventEmpty = document.getElementById("eventFilterEmpty");
+
+            eventFilterBtns.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const kategori = btn.dataset.eventFilter;
+                    eventFilterBtns.forEach((b) => b.classList.remove("active"));
+                    btn.classList.add("active");
+
+                    let jumlahTampil = 0;
+                    eventWraps.forEach((wrap) => {
+                        const cocok = kategori === "all" || wrap.dataset.eventStatus === kategori;
+                        wrap.style.display = cocok ? "" : "none";
+                        if (cocok) jumlahTampil++;
+                    });
+
+                    if (eventEmpty) {
+                        eventEmpty.style.display = (eventWraps.length > 0 && jumlahTampil === 0) ? "block" : "none";
+                    }
+                });
+            });
+
+            eventWraps.forEach((wrap) => {
+                const row = wrap.querySelector(".event-row");
+                if (row) {
+                    row.addEventListener("click", () => {
+                        wrap.classList.toggle("is-expanded");
+                    });
+                }
+            });
+
+            // 7. Penanda Tanggal & Hitung Mundur Hari H
             const hariIni = new Date();
             hariIni.setHours(0, 0, 0, 0);
 
-            elemenTanggal.forEach((el) => {
-                const teksTanggal = el.dataset.tanggal.trim();
-                const tanggalEvent = new Date(teksTanggal);
-
+            document.querySelectorAll(".event-tanggal-row[data-tanggal]").forEach((el) => {
+                const tanggalEvent = new Date(el.dataset.tanggal.trim());
                 if (!isNaN(tanggalEvent.getTime())) {
                     const selisihHari = Math.ceil((tanggalEvent - hariIni) / (1000 * 60 * 60 * 24));
                     if (selisihHari >= 0 && selisihHari <= 7) {
                         el.classList.add("mendesak");
-                        el.title = `Segera berlangsung (${selisihHari === 0 ? "Hari ini" : selisihHari + " hari lagi"})`;
+                    }
+                }
+            });
+
+            document.querySelectorAll(".countdown-chip[data-countdown]").forEach((chip) => {
+                const tanggalEvent = new Date(chip.dataset.countdown.trim());
+                if (!isNaN(tanggalEvent.getTime())) {
+                    const selisihHari = Math.ceil((tanggalEvent - hariIni) / (1000 * 60 * 60 * 24));
+                    if (selisihHari > 0) {
+                        chip.textContent = `H-${selisihHari} menuju acara`;
+                    } else if (selisihHari === 0) {
+                        chip.textContent = "Berlangsung hari ini";
+                    } else {
+                        chip.textContent = "Acara telah lewat";
                     }
                 }
             });

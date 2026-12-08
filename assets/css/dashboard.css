@@ -1,46 +1,12 @@
-/* =========================================
-   NAVBAR UTAMA (MOBILE & DESKTOP)
-   ========================================= */
-
-/* ===== KUNCI LOGO NAVBAR GLOBAL (BERLAKU DI SEMUA HALAMAN) ===== */
-.navbar__brand {
-  display: inline-flex !important;
-  align-items: center !important;
-  flex-shrink: 0 !important;
-  text-decoration: none !important;
-  padding: 0 !important;
-  margin: 0 !important;
-}
-
-.navbar__logo {
-  height: 120 !important;
-  width: auto !important;
-  max-height: 120 !important;
-  max-width: 120px !important;
-  object-fit: contain !important;
-  display: block !important;
-  margin: 0 !important;
-  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.28s ease !important;
-}
-
-.navbar__brand:hover .navbar__logo {
-  transform: scale(1.12) translateY(-2px) !important;
-  filter: drop-shadow(0 6px 12px rgba(212, 175, 55, 0.45)) !important;
-}
-
-.navbar__brand:active .navbar__logo {
-  transform: scale(0.96) !important;
-}
-
 /* Import Kombinasi Font Berkelas: Playfair Display (Judul) + Outfit (UI & Angka) */
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap');
 
-/* 1. Font Utama UI & Background Utuh Satu Layar */
+/* =========================================
+   1. FONT UTAMA & BACKGROUND UTUH SATU LAYAR
+   ========================================= */
 body {
   font-family: 'Outfit', sans-serif !important;
   letter-spacing: 0.01em;
-
-  /* Langit malam Deep Navy dengan taburan bintang halus + gradasi lembut ke Cream/Putih di bawah */
   background-color: #FAF8F5;
   background-image:
     radial-gradient(2px 2px at 12% 14%, rgba(255, 255, 255, 0.85), transparent),
@@ -74,7 +40,6 @@ button {
   letter-spacing: 0.01em;
 }
 
-/* Hapus background solid pada tiap halaman agar bg-image dari body tampil utuh */
 .halaman-dashboard,
 .halaman-event,
 .halaman-pendaftaran,
@@ -82,22 +47,27 @@ button {
   background: transparent !important;
 }
 
-/* 2. Font Judul Utama & Sapaan: Playfair Display (mewah, serasi dengan aksen emas) */
 .sambutan-teks h2,
 .kepala-pendaftaran h1,
 .profil-ringkas h1,
 .halaman-event .event h3 {
-  font-family: var(--font-judul) !important;
+  font-family: 'Playfair Display', Georgia, serif !important;
   letter-spacing: -0.01em;
 }
 
+/* =========================================
+   2. NAVBAR UTAMA (MODERN GLASS HEADER)
+   ========================================= */
 .navbar {
   position: sticky;
   top: 0;
   z-index: 110;
-  background: #121a41;
+  background: rgba(11, 16, 44, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+  box-shadow: 0 8px 24px rgba(4, 0, 53, 0.28);
   color: var(--ink);
-  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
 }
 
 .img-logo-mhs {
@@ -112,43 +82,54 @@ button {
 .navbar__inner {
   display: flex;
   justify-content: space-between;
-  height: 64px;
+  align-items: center;
+  height: 68px;
   padding: 0 24px;
   width: 100%;
   max-width: 100%;
   color: var(--cream);
 }
 
-/* Brand */
+/* Brand & Logo */
 .navbar__brand {
-  display: flex;
-  align-items: center;
-  height: 100%;
-  flex-shrink: 0;
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 100% !important;
+  flex-shrink: 0 !important;
   gap: 8px;
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--muted) !important;
+  text-decoration: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
 }
 
-.navbar__brand .logo {
-  height: 120px;
-  width: auto;
-  display: block;
-  object-fit: contain;
-  transform: scale(1.35);
+.navbar__brand .logo,
+.navbar__logo {
+  height: 110px !important;
+  max-height: 110px !important;
+  width: auto !important;
+  display: block !important;
+  object-fit: contain !important;
+  margin: 0 !important;
+  transform: scale(1.22);
   transform-origin: left center;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease !important;
   will-change: transform;
   pointer-events: none;
 }
 
-.navbar__brand:hover .logo {
-  transform: scale(1.42);
+.navbar__brand:hover .logo,
+.navbar__brand:hover .navbar__logo {
+  transform: scale(1.28) !important;
+  filter: drop-shadow(0 6px 14px rgba(212, 175, 55, 0.42)) !important;
+}
+
+.navbar__brand:active .logo,
+.navbar__brand:active .navbar__logo {
+  transform: scale(1.16) !important;
 }
 
 /* =========================================
-   MOBILE SIDE DRAWER & SMOOTH ANIMATION
+   3. MOBILE SIDE DRAWER & SMOOTH ANIMATION
    ========================================= */
 .navbar__toggle {
   width: 44px;
@@ -159,24 +140,27 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 0;
-  border-radius: 10px;
-  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
   color: var(--cream);
   cursor: pointer;
   transition: background-color 0.25s ease, transform 0.25s ease;
 }
+
 .navbar__toggle[aria-expanded="true"] {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(212, 175, 55, 0.2);
+  border-color: rgba(212, 175, 55, 0.45);
 }
+
 .navbar__toggle:active {
   transform: scale(0.92);
 }
+
 .navbar__toggle .icon-close { display: none; }
 .navbar__toggle[aria-expanded="true"] .icon-open { display: none; }
 .navbar__toggle[aria-expanded="true"] .icon-close { display: block; }
 
-/* Lapisan gelap blur di belakang drawer */
 .navbar__backdrop {
   position: fixed;
   inset: 0;
@@ -188,12 +172,12 @@ button {
   visibility: hidden;
   transition: opacity 0.35s ease, visibility 0.35s ease;
 }
+
 .navbar__backdrop.is-open {
   opacity: 1;
   visibility: visible;
 }
 
-/* Panel Side Drawer dari Samping Kanan */
 .navbar__menu {
   display: flex;
   flex-direction: column;
@@ -257,10 +241,12 @@ button {
   color: #FAF8F5;
   transition: background-color 0.25s ease, transform 0.25s ease, color 0.25s ease;
 }
+
 .navbar__links a:hover {
   background: rgba(255, 255, 255, 0.08);
   transform: translateX(4px);
 }
+
 .navbar__links a.is-active {
   background: #D4AF37;
   color: #121a41;
@@ -268,7 +254,6 @@ button {
   box-shadow: 0 6px 16px rgba(212, 175, 55, 0.28);
 }
 
-/* Area User di Bagian Bawah Drawer */
 .navbar__user {
   display: flex;
   flex-direction: column;
@@ -280,6 +265,7 @@ button {
   transform: translateY(14px);
   transition: opacity 0.35s ease 0.28s, transform 0.4s ease 0.28s;
 }
+
 .navbar__menu.is-open .navbar__user {
   opacity: 1;
   transform: translateY(0);
@@ -291,6 +277,7 @@ button {
   gap: 12px;
   padding: 0 6px;
 }
+
 .navbar__avatar {
   width: 40px;
   height: 40px;
@@ -303,6 +290,7 @@ button {
   color: #121a41;
   font-weight: 700;
 }
+
 .navbar__profile-text { display: flex; flex-direction: column; }
 .navbar__name { font-size: 15px; font-weight: 700; color: #FAF8F5; }
 .navbar__nim { font-size: 13px; color: rgba(255, 255, 255, 0.7); }
@@ -322,20 +310,20 @@ button {
   will-change: transform;
   transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease;
 }
+
 .navbar__logout:hover {
   background: #eab308;
   transform: scale(1.03);
 }
 
-/* Fokus keyboard */
 .navbar a:focus-visible,
 .navbar__toggle:focus-visible {
-  outline: 3px solid var(--nav-dark);
+  outline: 3px solid #D4AF37;
   outline-offset: 2px;
 }
 
 /* =========================================
-   DASHBOARD MAHASISWA - EDITORIAL WORKSPACE
+   4. DASHBOARD MAHASISWA - EDITORIAL WORKSPACE
    ========================================= */
 @keyframes dashMasuk {
   0% { opacity: 0; transform: translateY(20px); }
@@ -360,7 +348,7 @@ button {
   gap: 1.75rem;
 }
 
-/* 1. HERO BANNER FULL-WIDTH */
+/* HERO BANNER */
 .hero-mahasiswa {
   display: flex;
   align-items: center;
@@ -465,20 +453,7 @@ button {
   background: rgba(255, 255, 255, 0.08);
 }
 
-.sambutan-gambar {
-  flex: 0 0 190px;
-  z-index: 1;
-}
-
-.sambutan-gambar img {
-  width: 100%;
-  height: 155px;
-  object-fit: contain;
-  display: block;
-  animation: bannerMelayang 4s ease-in-out infinite;
-}
-
-/* 2. EMPAT KARTU KPI MANDIRI */
+/* EMPAT KARTU KPI MANDIRI */
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -546,7 +521,7 @@ button {
 .kpi-card.diterima .kpi-ikon { background: #dcfce7; color: #16a34a; }
 .kpi-card.ditolak .kpi-ikon  { background: #fee2e2; color: #dc2626; }
 
-/* 3. WORKSPACE UTAMA: KATALOG EVENT (KIRI) & TIMELINE RIWAYAT (KANAN) */
+/* WORKSPACE UTAMA */
 .workspace-grid {
   display: grid;
   grid-template-columns: 1.75fr 1fr;
@@ -598,7 +573,6 @@ button {
   color: #D4AF37;
 }
 
-/* Grid 3 Kartu Vertikal untuk Event */
 .event-cards-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -723,7 +697,7 @@ button {
   box-shadow: 0 6px 14px rgba(212, 175, 55, 0.35);
 }
 
-/* Panel Vertical Timeline Pendaftaran Terbaru (Kanan) */
+/* TIMELINE PANEL */
 .timeline-panel {
   background: #ffffff;
   border: 1px solid #eef2f6;
@@ -859,7 +833,9 @@ button {
   margin: 0;
 }
 
-/* ===== RESPONSIF TABLET & HP ===== */
+/* =========================================
+   5. RESPONSIF TABLET & HP
+   ========================================= */
 @media (max-width: 960px) {
   .workspace-grid {
     grid-template-columns: 1fr;
@@ -867,21 +843,6 @@ button {
 }
 
 @media (max-width: 720px) {
-  .hero-mahasiswa {
-    flex-direction: column;
-    text-align: center;
-    padding: 1.65rem 1.35rem;
-  }
-  .sambutan-aksi {
-    justify-content: center;
-  }
-  .sambutan-gambar {
-    flex: none;
-    max-width: 170px;
-  }
-  .sambutan-gambar img {
-    height: 135px;
-  }
   .kpi-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -891,23 +852,33 @@ button {
 }
 
 /* =========================================
-   NAVBAR DESKTOP (>= 900px)
+   6. NAVBAR DESKTOP (>= 900px)
    ========================================= */
 @media (min-width: 900px) {
-  .navbar__backdrop { display: none !important; }
-  .navbar__toggle { display: none; }
+  .navbar__backdrop {
+    display: none !important;
+  }
+
+  .navbar__toggle {
+    display: none !important;
+  }
 
   .navbar__inner {
-    height: 68px;
-    padding: 0 32px;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    height: 70px;
+    padding: 0 20px;
+    display: flex;
     align-items: center;
+    justify-content: space-between;
   }
 
   .navbar__menu {
     display: flex;
     position: static;
     width: auto;
-    height: 100%;
+    height: auto;
     flex: 1;
     flex-direction: row;
     align-items: center;
@@ -921,44 +892,51 @@ button {
   }
 
   .navbar__menu nav {
-    height: 100%;
+    height: auto;
     margin: 0 auto;
   }
 
   .navbar__links {
     flex-direction: row;
     align-items: center;
-    height: 100%;
-    gap: 8px;
+    height: auto;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 5px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
   }
 
   .navbar__links li {
     opacity: 1;
     transform: none;
-    height: 100%;
+    height: auto;
   }
 
   .navbar__links a {
-    height: 100%;
+    height: auto;
     min-height: 0;
-    padding: 0 14px;
-    border-radius: 0;
-    border-bottom: 3px solid transparent;
-    font-size: 15px;
+    padding: 7px 18px;
+    border-radius: 999px;
+    border-bottom: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(250, 248, 245, 0.8);
     background: transparent;
+    transition: all 0.22s ease;
   }
 
   .navbar__links a:hover {
-    background: transparent;
-    color: #D4AF37;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
     transform: none;
   }
 
   .navbar__links a.is-active {
-    background: transparent;
-    color: #ffffff;
-    border-bottom-color: #D4AF37;
-    box-shadow: none;
+    background: rgba(212, 175, 55, 0.18);
+    color: #f3d266;
+    font-weight: 700;
+    box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.45);
   }
 
   .navbar__user {
@@ -966,14 +944,26 @@ button {
     transform: none;
     flex-direction: row;
     align-items: center;
-    gap: 14px;
+    gap: 10px;
     margin: 0;
     padding: 0;
     border: 0;
   }
 
+  .navbar__name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #FAF8F5;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 7px 14px;
+    border-radius: 999px;
+  }
+
   .navbar__logout {
-    min-height: 40px;
-    padding: 0 20px;
+    min-height: 0;
+    padding: 8px 18px;
+    font-size: 13.5px;
+    border-radius: 999px;
   }
 }

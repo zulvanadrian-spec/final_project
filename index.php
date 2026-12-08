@@ -4,8 +4,8 @@ session_start();
 
 $tujuan = [
     'mahasiswa' => 'pages/dashboard_mahasiswa.php',
-    'rekruter'  => 'pages/dashboard_rekruter.php',
-    'admin'     => 'pages/dashboard_admin.php',
+    'rekruter' => 'pages/dashboard_rekruter.php',
+    'admin' => 'pages/dashboard_admin.php',
 ];
 
 if (isset($_SESSION['role']) && isset($tujuan[$_SESSION['role']])) {
@@ -24,7 +24,8 @@ if (isset($_SESSION['role']) && isset($tujuan[$_SESSION['role']])) {
     <link rel="stylesheet" href="assets/css/lobby.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 </head>
 
 <body>
@@ -51,6 +52,10 @@ if (isset($_SESSION['role']) && isset($tujuan[$_SESSION['role']])) {
                 </p>
                 <a href="pages/register.php" class="btn-hero">Mulai Sekarang &rarr;</a>
             </div>
+
+            <div class="hero-gambar">
+                <img src="assets/images/nunjuk.png" alt="Tim Kepanitiaan Sylvara">
+            </div>
         </section>
 
         <section class="tentang" id="tentang">
@@ -76,7 +81,7 @@ if (isset($_SESSION['role']) && isset($tujuan[$_SESSION['role']])) {
             </div>
         </section>
 
-        <img src="assets/images/group_lobby.png" alt="Ilustrasi kepanitiaan Sylvara" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <img src="assets/images/nyeret.png" alt="Ilustrasi kepanitiaan Sylvara" class="img-nyeret">
 
         <section class="section-divisi">
             <div class="divisi-header">
@@ -89,52 +94,52 @@ if (isset($_SESSION['role']) && isset($tujuan[$_SESSION['role']])) {
             </div>
 
             <div class="divisi-grid">
-    <!-- Kartu 1: Kreatif & Publikasi (Ikon Pen Design) -->
-    <div class="divisi-card">
-        <div class="divisi-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 19l7-7 3 3-7 7-3-3z"/>
-                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
-                <path d="M2 2l7.586 7.586"/>
-                <circle cx="11" cy="11" r="2"/>
-            </svg>
-        </div>
-        <h3>Kreatif &amp; Publikasi</h3>
-        <p>Rancang konsep visual, konten, dan cerita yang membuat orang tertarik untuk datang.</p>
-    </div>
+                <!-- Kartu 1: Kreatif & Publikasi (Ikon Pen Design) -->
+                <div class="divisi-card">
+                    <div class="divisi-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                            <path d="M2 2l7.586 7.586" />
+                            <circle cx="11" cy="11" r="2" />
+                        </svg>
+                    </div>
+                    <h3>Kreatif &amp; Publikasi</h3>
+                    <p>Rancang konsep visual, konten, dan cerita yang membuat orang tertarik untuk datang.</p>
+                </div>
 
-    <!-- Kartu 2: Acara & Operasional (Ikon Kalender Agenda) -->
-    <div class="divisi-card">
-        <div class="divisi-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                <line x1="16" y1="2" x2="16" y2="6"/>
-                <line x1="8" y1="2" x2="8" y2="6"/>
-                <line x1="3" y1="10" x2="21" y2="10"/>
-                <path d="m9 16 2 2 4-4"/>
-            </svg>
-        </div>
-        <h3>Acara &amp; Operasional</h3>
-        <p>Atur jalannya acara, koordinasi lapangan, dan pastikan semua momen lancar.</p>
-    </div>
+                <!-- Kartu 2: Acara & Operasional (Ikon Kalender Agenda) -->
+                <div class="divisi-card">
+                    <div class="divisi-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                            <line x1="16" y1="2" x2="16" y2="6" />
+                            <line x1="8" y1="2" x2="8" y2="6" />
+                            <line x1="3" y1="10" x2="21" y2="10" />
+                            <path d="m9 16 2 2 4-4" />
+                        </svg>
+                    </div>
+                    <h3>Acara &amp; Operasional</h3>
+                    <p>Atur jalannya acara, koordinasi lapangan, dan pastikan semua momen lancar.</p>
+                </div>
 
-    <!-- Kartu 3: Relasi & Sponsorship (Ikon Relasi / Koneksi) -->
-    <div class="divisi-card">
-        <div class="divisi-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-                <circle cx="9" cy="7" r="4"/>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-            </svg>
-        </div>
-        <h3>Relasi &amp; Sponsorship</h3>
-        <p>Bangun koneksi, kerja sama, dan dukungan untuk mewujudkan ide besar.</p>
-    </div>
-</div>
+                <!-- Kartu 3: Relasi & Sponsorship (Ikon Relasi / Koneksi) -->
+                <div class="divisi-card">
+                    <div class="divisi-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                    </div>
+                    <h3>Relasi &amp; Sponsorship</h3>
+                    <p>Bangun koneksi, kerja sama, dan dukungan untuk mewujudkan ide besar.</p>
+                </div>
+            </div>
         </section>
     </main>
 
@@ -179,9 +184,12 @@ if (isset($_SESSION['role']) && isset($tujuan[$_SESSION['role']])) {
                     navbar.style.boxShadow = "none";
                 }
 
-                if (heroIsi && scrollY < 600) {
+                if (heroIsi && window.innerWidth > 900 && scrollY < 600) {
                     heroIsi.style.transform = `translateY(${scrollY * 0.22}px)`;
                     heroIsi.style.opacity = `${1 - scrollY / 550}`;
+                } else if (heroIsi && window.innerWidth <= 900) {
+                    heroIsi.style.transform = "none";
+                    heroIsi.style.opacity = "1";
                 }
             });
 

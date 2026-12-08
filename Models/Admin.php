@@ -1,6 +1,7 @@
 <?php
 
 namespace pbo_FP\Models;
+
 use pbo_FP\Core\Database;
 
 class Admin extends User
@@ -16,6 +17,21 @@ class Admin extends User
     public function getIdAdmin()
     {
         return $this->id_admin;
+    }
+
+    // Implementasi Polymorphism khusus Admin
+    public function getDashboardUrl(): string
+    {
+        return 'dashboard_admin.php';
+    }
+
+    public function simpanSession(): void
+    {
+        $_SESSION['id_user']   = $this->id_user;
+        $_SESSION['nama_user'] = $this->nama_user;
+        $_SESSION['email']     = $this->email;
+        $_SESSION['role']      = 'admin';
+        $_SESSION['id_admin']  = $this->id_admin;
     }
 
     public static function semuaAkun()
@@ -77,11 +93,9 @@ class Admin extends User
 
             $id_user = $calon['id_user'];
 
-            // Simpan status keputusan beserta catatan dari admin
             $stmt = $db->prepare("UPDATE pengajuan_rekruter SET status_pengajuan = ?, catatan = ? WHERE id_pengajuan = ?");
             $stmt->execute([$keputusan, $catatan, $id_pengajuan]);
 
-            // Jika disetujui, daftarkan user ke tabel rekruter lengkap dengan program_studi
             if ($keputusan === 'disetujui') {
                 $stmt = $db->prepare(
                     "INSERT INTO rekruter (id_user, nama_rekruter, program_studi, email_rekruter)
@@ -102,7 +116,6 @@ class Admin extends User
 
             $db->commit();
 
-            // Hapus file SK fisik dari folder uploads setelah keputusan tersimpan
             if (!empty($calon['berkas'])) {
                 $pathBerkas = __DIR__ . '/../uploads/' . basename($calon['berkas']);
                 if (file_exists($pathBerkas)) {
