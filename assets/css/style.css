@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&display=swap');
 
 :root {
   --forest: #242d58;
@@ -17,7 +17,7 @@
   --biru-tua: #0F172A;
   --biru-indigo: #1E2952;
   --gold-terang: rgb(255, 247, 0);
-  --font-judul: 'Poppins', sans-serif;
+  --font-judul: 'Inter', sans-serif;
   --font-isi: 'Poppins', sans-serif;
 }
 
@@ -34,6 +34,17 @@ html {
 
 body {
   min-height: 100vh;
-  font-family: var(--font-isi) !important;
+  font-family: var(--font-judul) !important;
   background: linear-gradient(to bottom, #040035 0%, #7B93AB 45%, #FAF8F5 100%) !important;
+}
+
+.blok-judul {
+  display: inline-block;
+  background-color: #FFD500;
+  color: #040035;
+  padding: 0.06em 0.32em;
+  border-radius: 12px;
+  text-shadow: none;         
+  margin-bottom: 6px;        
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
 }

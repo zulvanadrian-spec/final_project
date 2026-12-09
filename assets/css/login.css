@@ -23,24 +23,35 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: center; /* Mengatur posisi tengah atas-bawah (ganti flex-start + padding-top jika ingin agak ke atas) */
+  align-items: center;     /* Mengatur posisi tengah kiri-kanan */
+  text-align: center;
   padding: 3rem 2.5rem;
-  color: var(--cream);
   background-image: 
-  linear-gradient(to bottom, rgba(4, 0, 53, 0.55) 0%, rgba(255, 255, 255, 0.95) 100%), 
-  url('../images/corak.jpg');
+    linear-gradient(to bottom, rgba(4, 0, 53, 0.55) 0%, rgba(255, 255, 255, 0.95) 100%), 
+    url('../images/corak.jpg');
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
 }
+
 .login-sisi h2 {
+  font-family: var(--font-judul) !important;
+  text-align: center;
   font-size: 1.9rem;
+  font-weight: 800;
   line-height: 1.25;
-  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+  color: #FFD500; /* Bisa diganti #ffffff kalau mau tetap putih */
+  margin-bottom: 0.85rem;
+  text-shadow: 0 2px 10px rgba(4, 0, 53, 0.45);
 }
+
 .login-sisi p {
-  line-height: 1.7;
-  color: var(--cream);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: rgb(255, 255, 255);
+  text-shadow: 0 1px 8px rgba(4, 0, 53, 0.55);
 }
 
 /* form kanan */
@@ -284,8 +295,13 @@
 /* HP */
 @media (max-width: 700px) {
   .login-kartu { flex-direction: column; }
-  .login-sisi { padding: 2rem 1.5rem; }
-  .login-sisi h2 { font-size: 1.5rem; }
+  .login-sisi {
+    align-items: center;
+    text-align: center;
+    padding: 2.25rem 1.75rem 4.25rem;
+  }
+  .login-sisi h2 { font-size: 1.55rem; }
+  .login-sisi p { font-size: 0.9rem; }
   .login-form { padding: 2rem 1.5rem; }
 }
 
