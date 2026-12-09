@@ -1,5 +1,4 @@
-/* Import Kombinasi Font Berkelas: Playfair Display (Judul) + Outfit (UI & Angka) */
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
 
 /* =========================================
    1. FONT UTAMA & BACKGROUND UTUH SATU LAYAR
@@ -74,8 +73,8 @@ button {
 .kepala-pendaftaran h1,
 .profil-ringkas h1,
 .halaman-event .event h3 {
-  font-family: 'Playfair Display', Georgia, serif !important;
-  letter-spacing: -0.01em;
+  font-family: 'Inter', sans-serif !important;
+  letter-spacing: -0.02em;
 }
 
 /* =========================================

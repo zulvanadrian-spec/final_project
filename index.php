@@ -43,9 +43,11 @@ if (isset($_SESSION['role']) && isset($tujuan[$_SESSION['role']])) {
     <main>
         <section class="hero">
             <div class="hero-isi">
-                <h1 id="headline">
-                    Buat event.<br />Bangun cerita.<br />Mulai dari sini.
-                </h1>
+                <h1>
+  <span class="blok-judul">Buat event.</span><br>
+  Bangun cerita.<br>
+  Mulai dari sini.
+</h1>
                 <p>
                     Punya ide, energi, atau sekadar ingin mencoba hal baru? Temukan tim
                     kepanitiaan yang cocok dan ciptakan momen kampus bareng Sylvara.

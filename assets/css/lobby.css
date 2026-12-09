@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&display=swap');
+
 html, body {
   max-width: 100%;
   overflow-x: clip;
@@ -114,10 +116,17 @@ html, body {
 }
 
 .hero-isi h1 {
-  font-size: 3.5rem;
+  font-size: 3.4rem;
+  font-weight: 800;
   line-height: 1.15;
+  letter-spacing: -0.03em;
   margin-bottom: 1.25rem;
   text-shadow: 0 2px 8px rgba(100, 98, 98, 0.5);
+}
+
+.hero-isi h1,
+.hero-isi h1 * {
+  font-family: 'Inter', sans-serif !important;
 }
 
 .hero-isi p {
@@ -578,6 +587,7 @@ html, body {
   }
 
   .hero-isi h1 {
-    font-size: 2.2rem;
+    font-size: 1.5rem;
+    line-height: 1.25;
   }
 }
