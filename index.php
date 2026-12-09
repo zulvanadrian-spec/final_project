@@ -21,7 +21,7 @@ if (isset($_SESSION['role']) && isset($tujuan[$_SESSION['role']])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SYLVARA</title>
     <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/lobby.css">
+    <link rel="stylesheet" href="assets/css/lobby.css?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
@@ -81,7 +81,20 @@ if (isset($_SESSION['role']) && isset($tujuan[$_SESSION['role']])) {
             </div>
         </section>
 
-        <img src="assets/images/nyeret.png" alt="Ilustrasi kepanitiaan Sylvara" class="img-nyeret">
+       <section class="nyeret-showcase" aria-label="Ilustrasi Ajakan Kepanitiaan">
+            <div class="nyeret-track" id="nyeretTrack">
+                <div class="nyeret-bubble" id="nyeretBubble" role="status">
+                    <span class="nyeret-bubble-tag">TIM SYLVARA</span>
+                    <p id="nyeretQuote">"Ayo bangun, jangan cuma jadi penonton acara kampus!"</p>
+                </div>
+
+                <div class="nyeret-figure" id="nyeretFigure" title="Klik atau tap untuk menarik lebih kencang!">
+                    <img src="assets/images/nyeret.png" alt="Ilustrasi kepanitiaan Sylvara" class="img-nyeret">
+                    <div class="nyeret-shadow" aria-hidden="true"></div>
+                </div>
+
+            </div>
+        </section>
 
         <section class="section-divisi">
             <div class="divisi-header">
@@ -229,6 +242,70 @@ if (isset($_SESSION['role']) && isset($tujuan[$_SESSION['role']])) {
                     });
                 });
             }
+
+            // 4. Animasi Tarik Menyamping (Scroll-Driven Pull) & Klik Interaktif pada nyeret.png
+            const nyeretShowcase = document.querySelector(".nyeret-showcase");
+            const nyeretTrack = document.getElementById("nyeretTrack");
+            const nyeretFigure = document.getElementById("nyeretFigure");
+            const nyeretBubble = document.getElementById("nyeretBubble");
+            const nyeretQuote = document.getElementById("nyeretQuote");
+
+            if (nyeretShowcase && nyeretTrack) {
+                let currentX = 0;
+                let targetX = 0;
+
+                const updateTargetScroll = () => {
+                    const rect = nyeretShowcase.getBoundingClientRect();
+                    const windowH = window.innerHeight;
+                    // Progres 0 saat masuk dari bawah layar, 1 saat keluar ke atas layar
+                    const rawProgress = (windowH - rect.top) / (windowH + rect.height);
+                    const progress = Math.max(0, Math.min(1, rawProgress));
+
+                    // Jarak geser horizontal disesuaikan untuk layar desktop vs mobile
+                    const jarakMax = window.innerWidth <= 768 ? 22 : 65;
+                    targetX = (progress - 0.5) * 2 * jarakMax;
+                };
+
+                const animateNyeret = () => {
+                    // Lerp agar gerakan terasa halus dan punya bobot tarikan
+                    currentX += (targetX - currentX) * 0.1;
+                    const rotasiHalus = currentX * 0.015;
+                    nyeretTrack.style.transform = `translate3d(${currentX.toFixed(2)}px, 0, 0) rotate(${rotasiHalus.toFixed(2)}deg)`;
+                    requestAnimationFrame(animateNyeret);
+                };
+
+                window.addEventListener("scroll", updateTargetScroll, { passive: true });
+                window.addEventListener("resize", updateTargetScroll);
+                updateTargetScroll();
+                requestAnimationFrame(animateNyeret);
+            }
+
+            if (nyeretFigure && nyeretQuote && nyeretBubble) {
+                const daftarKutipan = [
+                    "\"Ayo bangun, jangan cuma jadi penonton acara kampus!\"",
+                    "\"Kuota divisi terbatas, ayo daftar sebelum ditutup!\"",
+                    "\"Belum punya pengalaman? Sans aja, kita belajar bareng!\"",
+                    "\"Satu klik daftar bisa jadi awal relasi terbaikmu di kampus.\""
+                ];
+                let indeksKutipan = 0;
+
+                nyeretFigure.addEventListener("click", () => {
+                    // Picu animasi sentakan tarik ke kanan
+                    nyeretFigure.classList.remove("is-tugged");
+                    void nyeretFigure.offsetWidth; // reset reflow animasi
+                    nyeretFigure.classList.add("is-tugged");
+
+                    // Ganti teks balon dialog dengan efek pop
+                    indeksKutipan = (indeksKutipan + 1) % daftarKutipan.length;
+                    nyeretQuote.textContent = daftarKutipan[indeksKutipan];
+
+                    nyeretBubble.classList.remove("pop");
+                    void nyeretBubble.offsetWidth;
+                    nyeretBubble.classList.add("pop");
+                    setTimeout(() => nyeretBubble.classList.remove("pop"), 380);
+                });
+            }
+
         });
     </script>
 </body>

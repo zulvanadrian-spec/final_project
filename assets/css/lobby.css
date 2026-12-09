@@ -1,6 +1,6 @@
 html, body {
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .navbar {
@@ -175,7 +175,7 @@ html, body {
 
 .tentang {
   background: var(--frosted-mint);
-  padding: 5rem 8%;
+  padding: 5rem 8% 2.5rem;
 }
 
 .tentang-wadah {
@@ -222,21 +222,155 @@ html, body {
   margin-bottom: 0;
 }
 
-/* Gambar nyeret.png di bawah section Tentang */
-.img-nyeret {
-  display: block;
-  margin: 24px auto;
-  width: 750px;
-  max-width: 90%;
-  height: auto;
-  animation: melayangTerasa 3.8s ease-in-out infinite !important;
+/* =========================================
+   INTERACTIVE SHOWCASE: NYERET.PNG
+   ========================================= */
+.nyeret-showcase {
+  width: 100%;
+  overflow: hidden;
+  padding: 20px 16px 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.nyeret-track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 780px;
+  width: 100%;
   will-change: transform;
 }
 
+.nyeret-bubble {
+  position: relative;
+  background: #ffffff;
+  color: #121a41;
+  border: 2px solid #121a41;
+  border-radius: 18px;
+  padding: 12px 18px;
+  max-width: 340px;
+  text-align: center;
+  box-shadow: 0 12px 26px rgba(4, 0, 53, 0.16);
+  margin-bottom: 12px;
+  align-self: flex-end;
+  margin-right: 8%;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease;
+}
+
+.nyeret-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  right: 46px;
+  width: 16px;
+  height: 16px;
+  background: #ffffff;
+  border-right: 2px solid #121a41;
+  border-bottom: 2px solid #121a41;
+  transform: rotate(45deg);
+}
+
+.nyeret-bubble.pop {
+  transform: scale(1.06) translateY(-4px);
+  border-color: #D4AF37;
+}
+
+.nyeret-bubble-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  background: #121a41;
+  color: #f3d266;
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 5px;
+}
+
+.nyeret-bubble p {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #121a41;
+}
+
+.nyeret-figure {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nyeret-figure:hover {
+  transform: scale(1.025);
+}
+
+.nyeret-figure.is-tugged {
+  animation: sentakanTarik 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes sentakanTarik {
+  0%   { transform: translateX(0) rotate(0deg) scale(1); }
+  35%  { transform: translateX(18px) rotate(1.6deg) scale(1.03, 0.97); }
+  70%  { transform: translateX(-5px) rotate(-0.5deg) scale(0.99, 1.01); }
+  100% { transform: translateX(0) rotate(0deg) scale(1); }
+}
+
+.img-nyeret {
+  display: block;
+  width: 600px;
+  max-width: 82vw;
+  height: auto;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 10px 18px rgba(4, 0, 53, 0.18));
+  transition: filter 0.3s ease;
+}
+
+.nyeret-figure:hover .img-nyeret {
+  filter: drop-shadow(0 14px 24px rgba(4, 0, 53, 0.28));
+}
+
+.nyeret-shadow {
+  width: 76%;
+  height: 18px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(18, 26, 65, 0.28) 0%, transparent 72%);
+  z-index: 1;
+  transition: transform 0.35s ease;
+}
+
+.nyeret-figure.is-tugged .nyeret-shadow {
+  transform: scaleX(1.08) translateX(12px);
+}
+
+.nyeret-hint {
+  margin-top: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(18, 26, 65, 0.78);
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(6px);
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(18, 26, 65, 0.14);
+}
+
+/* =========================================
+   SECTION DIVISI (KARTU BAWAH)
+   ========================================= */
 .section-divisi {
   padding: 80px 24px;
   background-color: #FAF9F6;
-  font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
 .divisi-header {
@@ -266,10 +400,9 @@ html, body {
 }
 
 .divisi-title {
-  font-family: 'Newsreader', Georgia, serif;
-  font-size: clamp(2rem, 4vw, 2.85rem);
-  font-weight: 500;
-  line-height: 1.15;
+  font-size: clamp(1.85rem, 3.8vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.2;
   color: #161822;
   margin: 0 0 16px 0;
 }
@@ -302,10 +435,11 @@ html, body {
               background-color 0.4s ease !important;
 }
 
-.divisi-card:hover {
-  transform: translateY(-12px) scale(1.02) !important;
+.divisi-card:hover,
+.divisi-card.kartu-aktif-mobile {
+  transform: translateY(-10px) scale(1.02) !important;
   border-color: #D4AF37 !important;
-  box-shadow: 0 20px 40px rgba(4, 0, 53, 0.16) !important;
+  box-shadow: 0 20px 40px rgba(4, 0, 53, 0.14) !important;
 }
 
 .divisi-icon {
@@ -323,16 +457,16 @@ html, body {
               color 0.3s ease !important;
 }
 
-.divisi-card:hover .divisi-icon {
-  transform: scale(1.18) rotate(10deg) !important;
+.divisi-card:hover .divisi-icon,
+.divisi-card.kartu-aktif-mobile .divisi-icon {
+  transform: scale(1.15) rotate(8deg) !important;
   background-color: #121a41 !important;
   color: #D4AF37 !important;
 }
 
 .divisi-card h3 {
-  font-family: 'Newsreader', Georgia, serif;
-  font-size: 1.38rem;
-  font-weight: 600;
+  font-size: 1.28rem;
+  font-weight: 700;
   color: #161822;
   margin: 0 0 8px 0;
 }
@@ -345,7 +479,7 @@ html, body {
 }
 
 /* =========================================
-   ANIMASI HERO & ILUSTRASI
+   ANIMASI HERO & SCROLL REVEAL
    ========================================= */
 @keyframes masukHeroDramatis {
   0% {
@@ -370,17 +504,9 @@ html, body {
   animation: masukHeroDramatis 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards !important;
 }
 
-@keyframes melayangTerasa {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-16px) rotate(0.6deg); }
-}
-
-/* =========================================
-   SCROLL REVEAL
-   ========================================= */
 .reveal-item {
   opacity: 0;
-  transform: translateY(50px) scale(0.97);
+  transform: translateY(40px) scale(0.97);
   transition: opacity 0.8s ease, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -414,16 +540,11 @@ html, body {
     margin: 24px auto 0;
     justify-content: center;
   }
-
-  .img-nyeret {
-    width: 92%;
-    margin: 16px auto;
-  }
 }
 
 @media (max-width: 768px) {
   .tentang {
-    padding: 3rem 1.5rem;
+    padding: 3rem 1.5rem 2rem;
   }
 
   .tentang-wadah {
@@ -433,6 +554,21 @@ html, body {
 
   .tentang-judul h2 {
     font-size: 1.7rem;
+  }
+
+  .nyeret-bubble {
+    align-self: center;
+    margin-right: 0;
+    max-width: 280px;
+    padding: 10px 14px;
+  }
+
+  .nyeret-bubble::after {
+    right: 34px;
+  }
+
+  .img-nyeret {
+    width: 84vw;
   }
 }
 
