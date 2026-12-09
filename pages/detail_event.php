@@ -65,10 +65,10 @@ unset($_SESSION['error'], $_SESSION['sukses']);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($event->getNamaEvent()) ?> - Rekruterin</title>
+    <title><?= htmlspecialchars($event->getNamaEvent()) ?> - Sylvara</title>
     <link rel="stylesheet" href="../assets/css/style.css">
-    <link rel="stylesheet" href="../assets/css/dashboard.css">
-    <link rel="stylesheet" href="../assets/css/form-daftar.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css?v=2">
+    <link rel="stylesheet" href="../assets/css/form-daftar.css?v=2">
 </head>
 <body>
     <?php include __DIR__ . '/../includes/navbar.php'; ?>
@@ -164,12 +164,14 @@ unset($_SESSION['error'], $_SESSION['sukses']);
                     <?php endif; ?>
                 </form>
 
+                <div class="baris-kembali-bawah">
+                    <a href="events.php" class="kembali">&larr; Kembali ke daftar event</a>
+                </div>
+
             </div>
         </section>
-        <a href="events.php" class="kembali">&larr; Kembali ke daftar event</a>
-    </main>
     </main>
 
-    <script src="../assets/js/dashboard.js"></script>
+    <script src="../assets/js/dashboard.js?v=2kf"></script>
 </body>
 </html>
