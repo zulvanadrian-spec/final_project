@@ -4,6 +4,29 @@
 /* =========================================
    1. FONT UTAMA & BACKGROUND UTUH SATU LAYAR
    ========================================= */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+}
+
+/* Kunci scroll & sentuhan layar belakang saat menu burger terbuka */
+html.menu-terbuka,
+body.menu-terbuka,
+html:has(.navbar__menu.is-open),
+body:has(.navbar__menu.is-open) {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  touch-action: none;
+}
+
+.navbar__menu.is-open {
+  transform: translateX(0);
+  visibility: visible;
+  touch-action: pan-y;
+}
+
 body {
   font-family: 'Outfit', sans-serif !important;
   letter-spacing: 0.01em;
@@ -59,15 +82,28 @@ button {
    2. NAVBAR UTAMA (MODERN GLASS HEADER)
    ========================================= */
 .navbar {
-  position: sticky;
-  top: 0;
-  z-index: 110;
-  background: rgba(11, 16, 44, 0.84);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  transform: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border-bottom: 1px solid rgba(212, 175, 55, 0.22);
   box-shadow: 0 8px 24px rgba(4, 0, 53, 0.28);
   color: var(--ink);
+}
+
+/* Efek kaca dipindah ke ::before agar tidak menjebak position: fixed milik menu burger */
+.navbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(11, 16, 44, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  pointer-events: none;
 }
 
 .img-logo-mhs {
@@ -80,6 +116,8 @@ button {
 }
 
 .navbar__inner {
+  position: relative;
+  z-index: 1;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -189,6 +227,8 @@ button {
   left: auto;
   width: min(300px, 82vw);
   height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   z-index: 115;
   padding: 84px 20px 28px;
   background: linear-gradient(180deg, #0b102b 0%, #121a41 100%);
@@ -879,6 +919,7 @@ button {
     position: static;
     width: auto;
     height: auto;
+    overflow: visible;
     flex: 1;
     flex-direction: row;
     align-items: center;

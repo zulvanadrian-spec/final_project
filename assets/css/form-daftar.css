@@ -6,6 +6,12 @@
   100% { opacity: 1; transform: translateY(0); }
 }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 .halaman-form-daftar {
   background: transparent;
   min-height: calc(100vh - 68px);
@@ -15,115 +21,43 @@
   max-width: 820px;
   margin: 0 auto;
   padding: 2rem 1.5rem 3.5rem;
+  box-sizing: border-box;
 }
 
-.form-wadah {
-  opacity: 0;
-  animation: formMasuk 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* ===== LINK KEMBALI & HEADER EVENT (CENTERED & LEGA) ===== */
 .form-wadah {
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 100%;
   opacity: 0;
   animation: formMasuk 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.halaman-form-daftar .kembali {
-  position: fixed;
-  right: 28px;
-  bottom: 28px;
-  z-index: 95;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  padding: 0.7rem 1.3rem;
-  border-radius: 50px;
-  background: #121a41;
-  border: 1.5px solid #D4AF37;
-  color: #FAF8F5;
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-decoration: none;
-  margin: 0;
-  box-shadow: 0 10px 26px rgba(4, 0, 53, 0.35);
-  transition: all 0.25s ease;
-}
-
-.halaman-form-daftar .kembali:hover {
-  background: #D4AF37;
-  color: #121a41;
-  transform: translateY(-3px);
-  box-shadow: 0 14px 30px rgba(212, 175, 55, 0.4);
-}
-
+/* ===== HEADER EVENT ===== */
 .halaman-form-daftar .info-event {
   text-align: center;
-  margin-top: 1.25rem;
-  margin-bottom: 3.25rem;
-}
-
-.halaman-form-daftar .info-event h1 {
-  font-family: var(--font-judul) !important;
-  font-size: 2.45rem;
-  font-weight: 700;
-  color: #ffffff;
-  text-transform: capitalize;
-  margin: 0 0 0.75rem;
-  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
-}
-
-.halaman-form-daftar .info-event p {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.4rem 1.05rem;
-  border-radius: 50px;
-  background: rgba(212, 175, 55, 0.16);
-  border: 1px solid rgba(212, 175, 55, 0.42);
-  color: #f8e396;
-  font-size: 0.85rem;
-  font-weight: 600;
-  margin: 0;
-}
-
-/* Pastikan form & alert tetap selebar wadah penuh */
-#form-pendaftaran,
-.form-wadah > div[style] {
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.halaman-form-daftar .kembali:hover {
-  background: #D4AF37;
-  color: #121a41;
-  border-color: #D4AF37;
-  transform: translateX(-3px);
-}
-
-.halaman-form-daftar .info-event {
+  margin-top: 0.75rem;
   margin-bottom: 1.75rem;
+  max-width: 100%;
 }
 
 .halaman-form-daftar .info-event h1 {
   font-family: var(--font-judul) !important;
-  font-size: 2.1rem;
+  font-size: 2.15rem;
   font-weight: 700;
   color: #ffffff;
   text-transform: capitalize;
-  margin: 0 0 0.45rem;
+  margin: 0 0 0.55rem;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
 }
 
 .halaman-form-daftar .info-event p {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0.9rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.38rem 0.95rem;
   border-radius: 50px;
   background: rgba(212, 175, 55, 0.16);
   border: 1px solid rgba(212, 175, 55, 0.4);
@@ -131,6 +65,13 @@
   font-size: 0.84rem;
   font-weight: 600;
   margin: 0;
+}
+
+/* Pastikan form & alert selebar wadah penuh */
+#form-pendaftaran,
+.form-wadah > div[style] {
+  width: 100%;
+  box-sizing: border-box;
 }
 
 /* ===== KARTU FORM UTAMA ===== */
@@ -155,7 +96,7 @@
   margin-top: 2rem;
 }
 
-/* ===== GRID DATA MAHASISWA (READONLY TERBINGKAI RAPI) ===== */
+/* ===== GRID DATA MAHASISWA ===== */
 .data-mhs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -222,7 +163,6 @@
   box-shadow: 0 8px 20px rgba(18, 26, 65, 0.06);
 }
 
-/* Saat radio button dipilih (:has) */
 .daftar-divisi .divisi:has(input[type="radio"]:checked) {
   border-color: #121a41;
   background: linear-gradient(135deg, #FAF8F5 0%, #fef9e7 100%);
@@ -239,6 +179,7 @@
 
 .divisi-isi {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
@@ -273,7 +214,6 @@
   color: #64748b;
 }
 
-/* Status Divisi Nonaktif / Penuh / Sudah Daftar */
 .daftar-divisi .divisi.nonaktif {
   opacity: 0.6;
   background: #f8fafc;
@@ -313,18 +253,67 @@
   transform: scale(0.98);
 }
 
+/* ===== TOMBOL KEMBALI DI BAWAH FORM ===== */
+.baris-kembali-bawah {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+}
+
+.halaman-form-daftar .kembali {
+  position: static !important;
+  right: auto !important;
+  bottom: auto !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1.4rem;
+  border-radius: 50px;
+  background: #121a41;
+  border: 1.5px solid rgba(212, 175, 55, 0.45);
+  color: #D4AF37;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(4, 0, 53, 0.18);
+  transition: all 0.2s ease;
+}
+
+.halaman-form-daftar .kembali:hover {
+  background: #D4AF37;
+  color: #121a41;
+  border-color: #D4AF37;
+  transform: translateY(-2px);
+}
+
 /* ===== RESPONSIF HP ===== */
 @media (max-width: 640px) {
+  .halaman-form-daftar .isi-dashboard {
+    padding: 1.25rem 1rem 2.75rem;
+  }
+
   .halaman-form-daftar .info-event h1 {
     font-size: 1.65rem;
   }
 
   #form-pendaftaran {
-    padding: 1.5rem 1.25rem;
+    padding: 1.45rem 1.15rem;
     border-radius: 18px;
   }
 
   .data-mhs {
     grid-template-columns: 1fr;
+  }
+
+  .baris-kembali-bawah {
+    justify-content: center;
+    margin-top: 1.15rem;
+  }
+
+  .halaman-form-daftar .kembali {
+    width: 100%;
+    box-sizing: border-box;
   }
 }

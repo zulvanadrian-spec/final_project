@@ -38,4 +38,35 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
   });
+
+  // 3. Kunci scroll & geseran jari (touchmove) saat menu burger (.navbar__menu.is-open) terbuka
+  const menuBurger = document.querySelector(".navbar__menu");
+  if (menuBurger) {
+    const sinkronScrollMenu = () => {
+      const terbuka = menuBurger.classList.contains("is-open");
+      document.documentElement.classList.toggle("menu-terbuka", terbuka);
+      document.body.classList.toggle("menu-terbuka", terbuka);
+    };
+
+    const observer = new MutationObserver(sinkronScrollMenu);
+    observer.observe(menuBurger, { attributes: true, attributeFilter: ["class"] });
+    sinkronScrollMenu();
+
+    document.addEventListener(
+      "touchmove",
+      (e) => {
+        if (menuBurger.classList.contains("is-open") && !menuBurger.contains(e.target)) {
+          e.preventDefault();
+        }
+      },
+      { passive: false }
+    );
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth >= 900) {
+        document.documentElement.classList.remove("menu-terbuka");
+        document.body.classList.remove("menu-terbuka");
+      }
+    });
+  }
 });
