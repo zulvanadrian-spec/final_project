@@ -23,7 +23,7 @@ function validasiEvent($nama, $tanggal, $status) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST'
-    || !isset($_SESSION['id_user'])
+    || !isset($_SESSION['id_user'], $_SESSION['id_rekruter'])
     || ($_SESSION['role'] ?? '') !== 'rekruter') {
     header("Location: ../pages/login.php");
     exit;
@@ -73,7 +73,7 @@ if ($aksi === 'tambah') {
     try {
         $db->beginTransaction();
 
-        if (!Event::tambahEvent($_SESSION['id_user'], $nama, $tanggal, $status)) {
+        if (!Event::tambahEvent($_SESSION['id_rekruter'], $nama, $tanggal, $status)) {
             $db->rollBack();
             kembali('error', 'Gagal menyimpan event.');
         }
@@ -106,7 +106,7 @@ if ($aksi === 'ubah') {
         kembali('error', $pesan);
     }
 
-    if (Event::ubahEvent($id_event, $_SESSION['id_user'], $nama, $tanggal, $status)) {
+    if (Event::ubahEvent($id_event, $_SESSION['id_rekruter'], $nama, $tanggal, $status)) {
         kembali('sukses', 'Event berhasil diubah.');
     }
     kembali('error', 'Event tidak ditemukan.');
@@ -116,7 +116,7 @@ if ($aksi === 'hapus') {
     $id_event = (int) ($_POST['id_event'] ?? 0);
 
     try {
-        if (Event::hapusEvent($id_event, $_SESSION['id_user'])) {
+        if (Event::hapusEvent($id_event, $_SESSION['id_rekruter'])) {
             kembali('sukses', 'Event berhasil dihapus.');
         }
         kembali('error', 'Event tidak ditemukan.');
