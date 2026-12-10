@@ -7,7 +7,7 @@ use pbo_FP\Models\Divisi;
 
 session_start();
 
-if (!isset($_SESSION['id_user']) || $_SESSION['role'] !== 'rekruter') {
+if (!isset($_SESSION['id_user'], $_SESSION['id_rekruter']) || $_SESSION['role'] !== 'rekruter') {
     header("Location: login.php");
     exit;
 }
@@ -15,7 +15,7 @@ if (!isset($_SESSION['id_user']) || $_SESSION['role'] !== 'rekruter') {
 $id_event = (int) ($_GET['id'] ?? 0);
 $event = Event::cari($id_event);
 
-if (!$event || !Event::milikRekruterIni($id_event, $_SESSION['id_user'])) {
+if (!$event || !Event::milikRekruterIni($id_event, $_SESSION['id_rekruter'])) {
     header("Location: kelola_event.php");
     exit;
 }
@@ -34,12 +34,13 @@ $stmtTerisi = $db->prepare("
 $stmtTerisi->execute();
 $terisiPerDivisi = $stmtTerisi->fetchAll(\PDO::FETCH_KEY_PAIR);
 
-$error  = $_SESSION['error'] ?? null;
+$error = $_SESSION['error'] ?? null;
 $sukses = $_SESSION['sukses'] ?? null;
 unset($_SESSION['error'], $_SESSION['sukses']);
 ?>
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -50,6 +51,7 @@ unset($_SESSION['error'], $_SESSION['sukses']);
     <link rel="stylesheet" href="../assets/css/kelola-event.css">
     <link rel="stylesheet" href="../assets/css/kelola-divisi.css?v=2">
 </head>
+
 <body>
     <?php include __DIR__ . '/../includes/navbar-rekruter.php'; ?>
 
@@ -95,26 +97,31 @@ unset($_SESSION['error'], $_SESSION['sukses']);
                         <?php else: ?>
                             <?php foreach ($daftarDivisi as $d): ?>
                                 <?php
-                                    $idDiv  = (int) $d->getIdDivisi();
-                                    $kuota  = (int) $d->getKuota();
-                                    $terisi = (int) ($terisiPerDivisi[$idDiv] ?? 0);
+                                $idDiv = (int) $d->getIdDivisi();
+                                $kuota = (int) $d->getKuota();
+                                $terisi = (int) ($terisiPerDivisi[$idDiv] ?? 0);
                                 ?>
                                 <tr>
                                     <form action="../proses/proses_divisi.php" method="POST">
-                                        <input type="hidden" name="aksi" value="ubah">
                                         <input type="hidden" name="id_event" value="<?= $id_event ?>">
                                         <input type="hidden" name="id_divisi" value="<?= $idDiv ?>">
                                         <td data-label="Nama Divisi">
-                                            <input type="text" class="input-tabel input-tabel-nama" name="nama_divisi" value="<?= htmlspecialchars($d->getNamaDivisi()) ?>" required>
+                                            <input type="text" class="input-tabel input-tabel-nama" name="nama_divisi"
+                                                value="<?= htmlspecialchars($d->getNamaDivisi()) ?>" required>
                                         </td>
                                         <td data-label="Kuota">
-                                            <input type="number" class="input-tabel input-tabel-kuota" name="kuota" min="1" value="<?= $kuota ?>" required>
+                                            <input type="number" class="input-tabel input-tabel-kuota" name="kuota" min="1"
+                                                value="<?= $kuota ?>" required>
                                         </td>
                                         <td data-label="Terisi">
                                             <span class="badge-terisi"><?= $terisi ?> dari <?= $kuota ?></span>
                                         </td>
                                         <td class="sel-aksi" data-label="Aksi">
-                                            <button type="submit" class="aksi aksi-detail">Simpan</button>
+                                            <button type="submit" name="aksi" value="ubah"
+                                                class="aksi aksi-detail">Simpan</button>
+                                            <button type="submit" name="aksi" value="hapus" class="aksi aksi-hapus"
+                                                formnovalidate
+                                                onclick="return confirm('Yakin ingin menghapus divisi ini?')">Hapus</button>
                                         </td>
                                     </form>
                                 </tr>
@@ -132,7 +139,8 @@ unset($_SESSION['error'], $_SESSION['sukses']);
                 <div class="dua-kolom">
                     <div class="kolom">
                         <label for="nama_divisi">Nama Divisi</label>
-                        <input type="text" id="nama_divisi" name="nama_divisi" placeholder="Contoh: Acara / Humas" required>
+                        <input type="text" id="nama_divisi" name="nama_divisi" placeholder="Contoh: Acara / Humas"
+                            required>
                     </div>
                     <div class="kolom">
                         <label for="kuota">Kuota (orang)</label>
@@ -154,4 +162,5 @@ unset($_SESSION['error'], $_SESSION['sukses']);
 
     <script src="../assets/js/dashboard.js"></script>
 </body>
+
 </html>

@@ -3,13 +3,15 @@
 namespace pbo_FP\Models;
 use pbo_FP\Core\Database;
 
-class Divisi {
+class Divisi
+{
     private $id_divisi;
     private $id_event;
     private $nama_divisi;
     private $kuota;
 
-    public function __construct($id_divisi, $id_event, $nama_divisi, $kuota){
+    public function __construct($id_divisi, $id_event, $nama_divisi, $kuota)
+    {
         $this->id_divisi = $id_divisi;
         $this->id_event = $id_event;
         $this->nama_divisi = $nama_divisi;
@@ -17,20 +19,25 @@ class Divisi {
 
     }
 
-    public function getIdDivisi(){
+    public function getIdDivisi()
+    {
         return $this->id_divisi;
     }
-    public function getIdEvent(){
+    public function getIdEvent()
+    {
         return $this->id_event;
     }
-    public function getNamaDivisi(){
+    public function getNamaDivisi()
+    {
         return $this->nama_divisi;
     }
-    public function getkuota(){
+    public function getkuota()
+    {
         return $this->kuota;
     }
 
-    public static function byEvent($id_event) {
+    public static function byEvent($id_event)
+    {
         $db = Database::getConnection();
         $stmt = $db->prepare("SELECT * FROM divisi WHERE id_event = ? ORDER BY nama_divisi");
         $stmt->execute([$id_event]);
@@ -42,29 +49,31 @@ class Divisi {
         return $hasil;
     }
 
-    public static function milikRekruterIni($id_divisi, $id_user) {
-    $db = Database::getConnection();
-    $stmt = $db->prepare(
-        "SELECT 1 FROM divisi d
+    public static function milikRekruterIni($id_divisi, $id_rekruter): bool
+    {
+        $db = Database::getConnection();
+        $stmt = $db->prepare(
+            "SELECT 1 FROM divisi d
          JOIN event e ON e.id_event = d.id_event
-         JOIN rekruter p ON p.id_rekruter = e.id_rekruter
-         WHERE d.id_divisi = ? AND p.id_user = ?"
-    );
-    $stmt->execute([$id_divisi, $id_user]);
-    return (bool) $stmt->fetchColumn();
-}
-
-public static function tambahDivisi($id_event, $id_user, $nama_divisi, $kuota) {
-    if (!Event::milikRekruterIni($id_event, $id_user)) {
-        return false;
+         WHERE d.id_divisi = ? AND e.id_rekruter = ?"
+        );
+        $stmt->execute([$id_divisi, $id_rekruter]);
+        return (bool) $stmt->fetchColumn();
     }
-    $db = Database::getConnection();
-    $stmt = $db->prepare("INSERT INTO divisi (id_event, nama_divisi, kuota) VALUES (?, ?, ?)");
-    $stmt->execute([$id_event, $nama_divisi, $kuota]);
-    return true;
-}
 
-    public static function ubahDivisi($id_divisi, $id_user, $nama_divisi, $kuota) {
+    public static function tambahDivisi($id_event, $id_rekruter, $nama_divisi, $kuota)
+    {
+        if (!Event::milikRekruterIni($id_event, $id_rekruter)) {
+            return false;
+        }
+        $db = Database::getConnection();
+        $stmt = $db->prepare("INSERT INTO divisi (id_event, nama_divisi, kuota) VALUES (?, ?, ?)");
+        $stmt->execute([$id_event, $nama_divisi, $kuota]);
+        return true;
+    }
+
+    public static function ubahDivisi($id_divisi, $id_user, $nama_divisi, $kuota)
+    {
         if (!self::milikRekruterIni($id_divisi, $id_user)) {
             return false;
         }
@@ -73,4 +82,26 @@ public static function tambahDivisi($id_event, $id_user, $nama_divisi, $kuota) {
         $stmt->execute([$nama_divisi, $kuota, $id_divisi]);
         return true;
     }
+
+    public static function hapusDivisi($id_divisi, $id_rekruter): bool
+{
+    // 1. Pastikan divisi ini memang milik event dari rekruter yang login
+    if (!self::milikRekruterIni($id_divisi, $id_rekruter)) {
+        return false;
+    }
+
+    $db = Database::getConnection();
+
+    // 2. Cek apakah sudah ada mahasiswa yang mendaftar ke divisi ini
+    // Mencegah error Foreign Key dari tabel pendaftaran
+    $cek = $db->prepare("SELECT COUNT(*) FROM pendaftaran WHERE id_divisi = ?");
+    $cek->execute([$id_divisi]);
+    if ($cek->fetchColumn() > 0) {
+        return false;
+    }
+
+    // 3. Hapus divisi
+    $stmt = $db->prepare("DELETE FROM divisi WHERE id_divisi = ?");
+    return $stmt->execute([$id_divisi]);
+}
 }
