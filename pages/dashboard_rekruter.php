@@ -7,15 +7,16 @@ use pbo_FP\Models\Pendaftaran;
 
 session_start();
 
-if (!isset($_SESSION['id_user']) || $_SESSION['role'] !== 'rekruter') {
+if (!isset($_SESSION['id_user'], $_SESSION['id_rekruter']) || $_SESSION['role'] !== 'rekruter') {
     header("Location: login.php");
     exit;
 }
 
-$halaman = 'dashboard';
-$id_user = $_SESSION['id_user'];
+$halaman     = 'dashboard';
+$id_user     = $_SESSION['id_user'];
+$id_rekruter = $_SESSION['id_rekruter'];
 
-$eventSaya = Event::milikRekruter($id_user);
+$eventSaya      = Event::milikRekruter($id_rekruter);
 $semuaPendaftar = Pendaftaran::untukRekruter($id_user);
 
 // Hitung ringkasan statistik

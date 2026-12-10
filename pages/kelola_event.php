@@ -6,13 +6,13 @@ use pbo_FP\Models\Event;
 
 session_start();
 
-if (!isset($_SESSION['id_user']) || $_SESSION['role'] !== 'rekruter') {
+if (!isset($_SESSION['id_rekruter']) || $_SESSION['role'] !== 'rekruter') {
     header("Location: login.php");
     exit;
 }
 
 $halaman = 'event';
-$daftarEvent = Event::milikRekruter($_SESSION['id_user']);
+$daftarEvent = Event::milikRekruter($_SESSION['id_rekruter']);
 
 // Hitung jumlah divisi & jumlah pendaftar per event
 $db = Database::getConnection();

@@ -36,7 +36,6 @@ unset($_SESSION['error'], $_SESSION['sukses']);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Verifikasi Panitia - Rekruterin</title>
     <title>Verifikasi Panitia - Sylvara</title>
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/dashboard.css">
@@ -162,9 +161,6 @@ unset($_SESSION['error'], $_SESSION['sukses']);
             <div class="baris-kembali-bawah">
                 <a href="dashboard_admin.php" class="kembali">&larr; Kembali ke Dashboard</a>
             </div>
-
-        </section>
-
         </section>
     </main>
 
