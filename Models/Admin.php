@@ -27,11 +27,11 @@ class Admin extends User
 
     public function simpanSession(): void
     {
-        $_SESSION['id_user']   = $this->id_user;
+        $_SESSION['id_user'] = $this->id_user;
         $_SESSION['nama_user'] = $this->nama_user;
-        $_SESSION['email']     = $this->email;
-        $_SESSION['role']      = 'admin';
-        $_SESSION['id_admin']  = $this->id_admin;
+        $_SESSION['email'] = $this->email;
+        $_SESSION['role'] = 'admin';
+        $_SESSION['id_admin'] = $this->id_admin;
     }
 
     public static function semuaAkun()
@@ -70,9 +70,10 @@ class Admin extends User
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
 
-    public static function putuskanPengajuan($id_pengajuan, $keputusan, $catatan = null)
+    public static function putuskanPengajuan($id_pengajuan, $keputusan, $catatan = null, $id_admin = null)
     {
         $db = Database::getConnection();
+        $id_admin = $id_admin ?? ($_SESSION['id_admin'] ?? null);
 
         try {
             $db->beginTransaction();
@@ -93,20 +94,18 @@ class Admin extends User
 
             $id_user = $calon['id_user'];
 
-            $stmt = $db->prepare("UPDATE pengajuan_rekruter SET status_pengajuan = ?, catatan = ? WHERE id_pengajuan = ?");
-            $stmt->execute([$keputusan, $catatan, $id_pengajuan]);
+            $stmt = $db->prepare("UPDATE pengajuan_rekruter SET id_admin = ?, status_pengajuan = ?, catatan = ? WHERE id_pengajuan = ?");
+            $stmt->execute([$id_admin, $keputusan, $catatan, $id_pengajuan]);
 
             if ($keputusan === 'disetujui') {
                 $stmt = $db->prepare(
-                    "INSERT INTO rekruter (id_user, nama_rekruter, program_studi, email_rekruter)
-                    SELECT ?, ?, ?, ?
-                    WHERE NOT EXISTS (SELECT 1 FROM rekruter WHERE id_user = ?)"
+                    "INSERT INTO rekruter (id_user, program_studi)
+         SELECT ?, ?
+         WHERE NOT EXISTS (SELECT 1 FROM rekruter WHERE id_user = ?)"
                 );
                 $stmt->execute([
                     $id_user,
-                    $calon['nama_user'],
                     $calon['program_studi'],
-                    $calon['email'],
                     $id_user
                 ]);
 
@@ -132,9 +131,9 @@ class Admin extends User
 
     public static function editAkun(int $id_user, string $nama_user, string $email, ?string $passwordBaru = null): array
     {
-        $db        = Database::getConnection();
+        $db = Database::getConnection();
         $nama_user = trim($nama_user);
-        $email     = trim($email);
+        $email = trim($email);
 
         if ($nama_user === '' || $email === '') {
             return ['sukses' => false, 'pesan' => 'Nama dan email wajib diisi.'];
@@ -161,9 +160,6 @@ class Admin extends User
                 $stmt = $db->prepare("UPDATE `user` SET nama_user = ?, email = ? WHERE id_user = ?");
                 $stmt->execute([$nama_user, $email, $id_user]);
             }
-
-            $stmtRek = $db->prepare("UPDATE rekruter SET nama_rekruter = ?, email_rekruter = ? WHERE id_user = ?");
-            $stmtRek->execute([$nama_user, $email, $id_user]);
 
             $db->commit();
             return ['sukses' => true, 'pesan' => 'Data akun berhasil diperbarui.'];

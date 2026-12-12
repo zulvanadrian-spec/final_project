@@ -70,7 +70,6 @@ CREATE TABLE `event` (
 CREATE TABLE `mahasiswa` (
   `id_mahasiswa` int(11) NOT NULL,
   `id_user` int(11) NOT NULL,
-  `nama_mahasiswa` varchar(100) NOT NULL,
   `nim` varchar(20) NOT NULL,
   `tanggal_lahir` date DEFAULT NULL,
   `jenis_kelamin` varchar(20) DEFAULT NULL,
@@ -89,7 +88,6 @@ CREATE TABLE `rekruter` (
   `id_rekruter` int(11) NOT NULL,
   `id_user` int(11) NOT NULL,
   `program_studi` varchar(100) NOT NULL,
-  `email_rekruter` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -309,12 +307,14 @@ COMMIT;
 CREATE TABLE `pengajuan_rekruter` (
   `id_pengajuan` INT AUTO_INCREMENT PRIMARY KEY,
   `id_user` INT NOT NULL UNIQUE,
+  `id_admin` INT NULL,
   `program_studi` VARCHAR(100) NULL,
   `berkas` VARCHAR(255) NULL,
   `status_pengajuan` VARCHAR(30) NOT NULL DEFAULT 'menunggu',
   `catatan` TEXT NULL,
   `tanggal_pengajuan` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT `fk_pengajuan_user` FOREIGN KEY (id_user) REFERENCES user(id_user) ON DELETE CASCADE ON UPDATE CASCADE
+  CONSTRAINT `fk_pengajuan_user` FOREIGN KEY (`id_user`) REFERENCES `user`(`id_user`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `fk_pengajuan_admin` FOREIGN KEY (`id_admin`) REFERENCES `admin`(`id_admin`) ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
