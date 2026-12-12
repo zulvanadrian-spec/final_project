@@ -70,7 +70,6 @@ CREATE TABLE `event` (
 CREATE TABLE `mahasiswa` (
   `id_mahasiswa` int(11) NOT NULL,
   `id_user` int(11) NOT NULL,
-  `nama_mahasiswa` varchar(100) NOT NULL,
   `nim` varchar(20) NOT NULL,
   `tanggal_lahir` date DEFAULT NULL,
   `jenis_kelamin` varchar(20) DEFAULT NULL,
@@ -89,7 +88,6 @@ CREATE TABLE `rekruter` (
   `id_rekruter` int(11) NOT NULL,
   `id_user` int(11) NOT NULL,
   `program_studi` varchar(100) NOT NULL,
-  `email_rekruter` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------

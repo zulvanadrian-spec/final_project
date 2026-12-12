@@ -6,7 +6,8 @@ use pbo_FP\Models\User;
 
 session_start();
 
-function kembali($tujuan, $kunci, $pesan) {
+function kembali($tujuan, $kunci, $pesan)
+{
     $_SESSION[$kunci] = $pesan;
     header("Location: ../pages/$tujuan");
     exit;
@@ -17,22 +18,24 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-$nama_user     = trim($_POST['nama'] ?? '');
-$email         = trim($_POST['email'] ?? '');
-$nim           = trim($_POST['nim'] ?? '');
-$no_hp         = preg_replace('/[^0-9+]/', '', trim($_POST['no_hp'] ?? ''));
+$nama_user = trim($_POST['nama'] ?? '');
+$email = trim($_POST['email'] ?? '');
+$nim = trim($_POST['nim'] ?? '');
+$no_hp = preg_replace('/[^0-9+]/', '', trim($_POST['no_hp'] ?? ''));
 $program_studi = trim($_POST['program_studi'] ?? $_POST['prodi'] ?? '');
-$password      = $_POST['password'] ?? '';
-$konfirmasi    = $_POST['konfirmasi'] ?? '';
-$role          = $_POST['peran'] ?? 'mahasiswa';
+$password = $_POST['password'] ?? '';
+$konfirmasi = $_POST['konfirmasi'] ?? '';
+$role = $_POST['peran'] ?? 'mahasiswa';
 
 if (!in_array($role, ['mahasiswa', 'rekruter'], true)) {
     kembali('register.php', 'error', 'Pilihan peran tidak valid.');
 }
 
-if ($nama_user === '' || $email === '' || $password === '' 
+if (
+    $nama_user === '' || $email === '' || $password === ''
     || ($role === 'mahasiswa' && ($nim === '' || $no_hp === ''))
-    || ($role === 'rekruter' && $program_studi === '')) {
+    || ($role === 'rekruter' && $program_studi === '')
+) {
     kembali('register.php', 'error', 'Semua field wajib diisi.');
 }
 
@@ -105,8 +108,8 @@ try {
     $id_user = $db->lastInsertId();
 
     if ($role === 'mahasiswa') {
-        $stmt = $db->prepare("INSERT INTO mahasiswa (id_user, nim, nama_mahasiswa, no_hp) VALUES (?, ?, ?, ?)");
-        $stmt->execute([$id_user, $nim, $nama_user, $no_hp]);
+        $stmt = $db->prepare("INSERT INTO mahasiswa (id_user, nim, no_hp) VALUES (?, ?, ?)");
+        $stmt->execute([$id_user, $nim, $no_hp]);
     } else {
         $stmt = $db->prepare("INSERT INTO pengajuan_rekruter (id_user, program_studi, berkas) VALUES (?, ?, ?)");
         $stmt->execute([$id_user, $program_studi, $namaFileBerkas]);
