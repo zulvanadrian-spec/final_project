@@ -70,9 +70,10 @@ class Admin extends User
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
 
-    public static function putuskanPengajuan($id_pengajuan, $keputusan, $catatan = null)
+    public static function putuskanPengajuan($id_pengajuan, $keputusan, $catatan = null, $id_admin = null)
     {
         $db = Database::getConnection();
+        $id_admin = $id_admin ?? ($_SESSION['id_admin'] ?? null);
 
         try {
             $db->beginTransaction();
@@ -93,8 +94,8 @@ class Admin extends User
 
             $id_user = $calon['id_user'];
 
-            $stmt = $db->prepare("UPDATE pengajuan_rekruter SET status_pengajuan = ?, catatan = ? WHERE id_pengajuan = ?");
-            $stmt->execute([$keputusan, $catatan, $id_pengajuan]);
+            $stmt = $db->prepare("UPDATE pengajuan_rekruter SET id_admin = ?, status_pengajuan = ?, catatan = ? WHERE id_pengajuan = ?");
+            $stmt->execute([$id_admin, $keputusan, $catatan, $id_pengajuan]);
 
             if ($keputusan === 'disetujui') {
                 $stmt = $db->prepare(
