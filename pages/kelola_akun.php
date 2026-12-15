@@ -8,8 +8,6 @@ require_once __DIR__ . '/../autoload.php';
 use pbo_FP\Core\AlgoritmaHelper;
 use pbo_FP\Models\Admin;
 
-// ... bagian session & proses POST edit/hapus tetap sama ...
-
 $flash = $_SESSION['flash_akun'] ?? null;
 unset($_SESSION['flash_akun']);
 

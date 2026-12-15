@@ -44,13 +44,13 @@ if (isset($_SESSION['role']) && isset($tujuan[$_SESSION['role']])) {
         <section class="hero">
             <div class="hero-isi">
                 <h1>
-  <span class="blok-judul">Buat event.</span><br>
-  Bangun cerita.<br>
-  Mulai dari sini.
-</h1>
+                    <span class="blok-judul">Cari kepanitiaan.</span><br>
+                    Raih pengalaman.<br>
+                    Mulai dari sini.
+                </h1>
                 <p>
-                    Punya ide, energi, atau sekadar ingin mencoba hal baru? Temukan tim
-                    kepanitiaan yang cocok dan ciptakan momen kampus bareng Sylvara.
+                    Tidak perlu bingung cari info open recruitment acara kampus. Temukan
+                    berbagai rekruter dan divisi kepanitiaan yang cocok denganmu di Sylvara.
                 </p>
                 <a href="pages/register.php" class="btn-hero">Mulai Sekarang &rarr;</a>
             </div>
