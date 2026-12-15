@@ -130,60 +130,60 @@ unset($_SESSION['error'], $_SESSION['sukses']);
                 </table>
             </div>
 
-            <!-- MODAL TAMBAH EVENT -->
-            <div class="modal-overlay" id="modalTambahEvent">
-                <form class="panel-form" id="formTambahEvent" action="../proses/proses_event.php" method="POST">
-                    <input type="hidden" name="aksi" value="tambah">
-                    <div class="modal-kepala">
-                        <h2>Tambah Event Baru</h2>
-                        <button type="button" class="btn-tutup-modal" id="btnTutupModal" aria-label="Tutup">&times;</button>
-                    </div>
-
-                    <div class="kolom">
-                        <label for="nama_event">Nama Event</label>
-                        <input type="text" id="nama_event" name="nama_event" placeholder="Contoh: Seminar Nasional Teknologi" required>
-                    </div>
-
-                    <div class="dua-kolom">
-                        <div class="kolom">
-                            <label for="tanggal_event">Tanggal Event</label>
-                            <input type="date" id="tanggal_event" name="tanggal_event" required>
-                        </div>
-                        <div class="kolom">
-                            <label for="status_event">Status Awal</label>
-                            <select id="status_event" name="status_event">
-                                <option value="direncanakan">Direncanakan</option>
-                                <option value="open_recruitment">Open Recruitment</option>
-                                <option value="selesai">Selesai</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <!-- BAGIAN DIVISI YANG DIBUTUHKAN -->
-                    <div class="bagian-divisi-form">
-                        <div class="divisi-form-kepala">
-                            <label>Divisi yang Dibutuhkan</label>
-                            <button type="button" class="btn-tambah-divisi" id="btnTambahBarisDivisi">+ Tambah Divisi</button>
-                        </div>
-
-                        <div class="daftar-input-divisi" id="daftarInputDivisi">
-                            <div class="baris-input-divisi">
-                                <input type="text" name="nama_divisi[]" placeholder="Nama divisi (misal: Acara)" required>
-                                <input type="number" name="kuota[]" min="1" value="5" placeholder="Kuota" title="Jumlah kuota" required>
-                                <button type="button" class="btn-hapus-baris" title="Hapus divisi" disabled>&times;</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="aksi-form">
-                        <button type="button" class="btn-batal" id="btnBatalModal">Batal</button>
-                        <button type="submit" class="btn-simpan">Simpan Event</button>
-                    </div>
-                </form>
-            </div>
-
         </section>
     </main>
+
+   <!-- MODAL TAMBAH EVENT -->
+    <div class="modal-overlay" id="modalTambahEvent" style="position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; z-index: 2147483647 !important; padding: 24px 16px !important; box-sizing: border-box !important;">
+        <form class="panel-form" id="formTambahEvent" action="../proses/proses_event.php" method="POST">
+            <input type="hidden" name="aksi" value="tambah">
+            <div class="modal-kepala">
+                <h2>Tambah Event Baru</h2>
+                <button type="button" class="btn-tutup-modal" id="btnTutupModal" aria-label="Tutup">&times;</button>
+            </div>
+
+            <div class="kolom">
+                <label for="nama_event">Nama Event</label>
+                <input type="text" id="nama_event" name="nama_event" placeholder="Contoh: Seminar Nasional Teknologi" required>
+            </div>
+
+            <div class="dua-kolom">
+                <div class="kolom">
+                    <label for="tanggal_event">Tanggal Event</label>
+                    <input type="date" id="tanggal_event" name="tanggal_event" required>
+                </div>
+                <div class="kolom">
+                    <label for="status_event">Status Awal</label>
+                    <select id="status_event" name="status_event">
+                        <option value="direncanakan">Direncanakan</option>
+                        <option value="open_recruitment">Open Recruitment</option>
+                        <option value="selesai">Selesai</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- BAGIAN DIVISI YANG DIBUTUHKAN -->
+            <div class="bagian-divisi-form">
+                <div class="divisi-form-kepala">
+                    <label>Divisi yang Dibutuhkan</label>
+                    <button type="button" class="btn-tambah-divisi" id="btnTambahBarisDivisi">+ Tambah Divisi</button>
+                </div>
+
+                <div class="daftar-input-divisi" id="daftarInputDivisi">
+                    <div class="baris-input-divisi">
+                        <input type="text" name="nama_divisi[]" placeholder="Nama divisi (misal: Acara)" required>
+                        <input type="number" name="kuota[]" min="1" value="5" placeholder="Kuota" title="Jumlah kuota" required>
+                        <button type="button" class="btn-hapus-baris" title="Hapus divisi" disabled>&times;</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="aksi-form">
+                <button type="button" class="btn-batal" id="btnBatalModal">Batal</button>
+                <button type="submit" class="btn-simpan">Simpan Event</button>
+            </div>
+        </form>
+    </div>
 
     <script src="../assets/js/dashboard.js"></script>
     <script>

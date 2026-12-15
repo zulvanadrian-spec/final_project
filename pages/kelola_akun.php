@@ -8,6 +8,53 @@ require_once __DIR__ . '/../autoload.php';
 use pbo_FP\Core\AlgoritmaHelper;
 use pbo_FP\Models\Admin;
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $aksi   = $_POST['aksi'] ?? '';
+    $idUser = (int) ($_POST['id_user'] ?? 0);
+
+    if ($aksi === 'edit' && $idUser > 0) {
+        $namaUser     = $_POST['nama_user'] ?? '';
+        $email        = $_POST['email'] ?? '';
+        $passwordBaru = $_POST['password_baru'] ?? null;
+
+        $hasil = Admin::editAkun($idUser, $namaUser, $email, $passwordBaru);
+
+        // Perbarui session jika admin mengedit akunnya sendiri
+        if ($hasil['sukses'] && $idUser === (int) ($_SESSION['id_user'] ?? 0)) {
+            $_SESSION['nama_user'] = trim($namaUser);
+            $_SESSION['email']     = trim($email);
+        }
+
+        $_SESSION['flash_akun'] = [
+            'tipe'  => $hasil['sukses'] ? 'sukses' : 'error',
+            'pesan' => $hasil['pesan'],
+        ];
+    } elseif ($aksi === 'hapus' && $idUser > 0) {
+        if ($idUser === (int) ($_SESSION['id_user'] ?? 0)) {
+            $_SESSION['flash_akun'] = [
+                'tipe'  => 'error',
+                'pesan' => 'Akun yang sedang digunakan tidak dapat dihapus.',
+            ];
+        } else {
+            try {
+                Admin::hapusAkun($idUser);
+                $_SESSION['flash_akun'] = [
+                    'tipe'  => 'sukses',
+                    'pesan' => 'Akun beserta seluruh data terkait berhasil dihapus.',
+                ];
+            } catch (\Throwable $e) {
+                $_SESSION['flash_akun'] = [
+                    'tipe'  => 'error',
+                    'pesan' => 'Gagal menghapus akun: ' . $e->getMessage(),
+                ];
+            }
+        }
+    }
+
+    header('Location: kelola_akun.php');
+    exit;
+}
+
 $flash = $_SESSION['flash_akun'] ?? null;
 unset($_SESSION['flash_akun']);
 
