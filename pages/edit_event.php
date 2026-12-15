@@ -5,7 +5,7 @@ use pbo_FP\Models\Event;
 
 session_start();
 
-if (!isset($_SESSION['id_user']) || $_SESSION['role'] !== 'rekruter') {
+if (!isset($_SESSION['id_rekruter']) || $_SESSION['role'] !== 'rekruter') {
     header("Location: login.php");
     exit;
 }
@@ -13,7 +13,7 @@ if (!isset($_SESSION['id_user']) || $_SESSION['role'] !== 'rekruter') {
 $id_event = (int) ($_GET['id'] ?? 0);
 $event = Event::cari($id_event);
 
-if (!$event || !Event::milikRekruterIni($id_event, $_SESSION['id_user'])) {
+if (!$event || !Event::milikRekruterIni($id_event, $_SESSION['id_rekruter'])) {
     header("Location: kelola_event.php");
     exit;
 }
