@@ -1,25 +1,14 @@
--- phpMyAdmin SQL Dump
--- version 5.2.3
--- https://www.phpmyadmin.net/
---
--- Host: sql306.infinityfree.com
--- Waktu pembuatan: 15 Des 2026 pada 19.51
--- Versi server: 11.8.10-MariaDB
--- Versi PHP: 8.4.28
+-- SQL Dump (MySQL Compatible)
+-- Database: Sylvara - Sistem Rekrutmen Kepanitiaan Event
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
 
-
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
 /*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
 /*!40101 SET NAMES utf8mb4 */;
-
---
--- Basis data: `if0_43681955_projek_akhir`
---
 
 -- --------------------------------------------------------
 
@@ -175,7 +164,7 @@ CREATE TABLE `pengajuan_rekruter` (
   `berkas` varchar(255) DEFAULT NULL,
   `status_pengajuan` varchar(30) NOT NULL DEFAULT 'menunggu',
   `catatan` text DEFAULT NULL,
-  `tanggal_pengajuan` datetime NOT NULL DEFAULT current_timestamp()
+  `tanggal_pengajuan` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -220,7 +209,7 @@ CREATE TABLE `review` (
   `id_rekruter` int(11) NOT NULL,
   `keputusan` varchar(30) NOT NULL,
   `catatan` text DEFAULT NULL,
-  `waktu_review` datetime NOT NULL DEFAULT current_timestamp()
+  `waktu_review` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
