@@ -77,8 +77,20 @@ try {
 
     $db->commit();
     $_SESSION['nama_user'] = $nama;
+    $_SESSION['email']     = $email;
+    $_SESSION['nim']       = $nim;
     kembali('sukses', 'Profil berhasil diperbarui.');
+} catch (\PDOException $e) {
+    if ($db->inTransaction()) {
+        $db->rollBack();
+    }
+    if ((string)$e->getCode() === '23000') {
+        kembali('error', 'Email atau NIM sudah digunakan oleh akun lain.');
+    }
+    kembali('error', 'Gagal memperbarui profil.');
 } catch (\Exception $e) {
-    $db->rollBack();
+    if ($db->inTransaction()) {
+        $db->rollBack();
+    }
     kembali('error', 'Gagal memperbarui profil.');
 }
