@@ -141,7 +141,7 @@ function formatTanggalAdmin(string $tanggal): string
                             Kelola Akun
                         </a>
                         <a href="verifikasi.php" class="btn-gold-solid">
-                            Verifikasi Panitia
+                            Verifikasi Rekruter
                             <?php if ($jmlMenungguVerif > 0): ?>
                                 <span class="notif-count"><?= $jmlMenungguVerif ?></span>
                             <?php endif; ?>
@@ -182,7 +182,7 @@ function formatTanggalAdmin(string $tanggal): string
                         <div class="bento-card-head">
                             <div>
                                 <span class="eyebrow-muted">OTORISASI REKRUTER</span>
-                                <h2>Verifikasi Panitia</h2>
+                                <h2>Verifikasi Rekruter</h2>
                             </div>
                             <span class="verif-counter-pill <?= $jmlMenungguVerif > 0 ? 'is-urgent' : 'is-clear' ?>">
                                 <?php if ($jmlMenungguVerif > 0): ?>
