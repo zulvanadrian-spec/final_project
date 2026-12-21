@@ -7,14 +7,14 @@ use pbo_FP\Models\Divisi;
 
 session_start();
 
-if (!isset($_SESSION['id_user']) || $_SESSION['role'] !== 'rekruter') {
+if (!isset($_SESSION['id_rekruter']) || $_SESSION['role'] !== 'rekruter') {
     header("Location: login.php");
     exit;
 }
 
 $halaman = 'laporan';
-$id_user = $_SESSION['id_user'];
-$eventSaya = Event::milikRekruter($id_user);
+$id_rekruter = (int) $_SESSION['id_rekruter'];
+$eventSaya = Event::milikRekruter($id_rekruter);
 
 // Tentukan event yang dipilih dari ?id_event=... (default: event pertama milik rekruter)
 $selectedEvent = null;

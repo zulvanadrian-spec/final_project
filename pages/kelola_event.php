@@ -24,12 +24,13 @@ $jumlahPendaftarPerEvent = $db->query("
     GROUP BY d.id_event
 ")->fetchAll(\PDO::FETCH_KEY_PAIR);
 
-$error  = $_SESSION['error'] ?? null;
+$error = $_SESSION['error'] ?? null;
 $sukses = $_SESSION['sukses'] ?? null;
 unset($_SESSION['error'], $_SESSION['sukses']);
 ?>
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -55,13 +56,15 @@ unset($_SESSION['error'], $_SESSION['sukses']);
             </div>
 
             <?php if ($sukses): ?>
-                <div style="background: #dcfce7; color: #15803d; padding: 12px 16px; border-radius: 12px; margin-bottom: 16px; font-size: 14px; font-weight: 600;">
+                <div
+                    style="background: #dcfce7; color: #15803d; padding: 12px 16px; border-radius: 12px; margin-bottom: 16px; font-size: 14px; font-weight: 600;">
                     <?= htmlspecialchars($sukses) ?>
                 </div>
             <?php endif; ?>
 
             <?php if ($error): ?>
-                <div style="background: #fee2e2; color: #b91c1c; padding: 12px 16px; border-radius: 12px; margin-bottom: 16px; font-size: 14px; font-weight: 600;">
+                <div
+                    style="background: #fee2e2; color: #b91c1c; padding: 12px 16px; border-radius: 12px; margin-bottom: 16px; font-size: 14px; font-weight: 600;">
                     <?= htmlspecialchars($error) ?>
                 </div>
             <?php endif; ?>
@@ -97,14 +100,15 @@ unset($_SESSION['error'], $_SESSION['sukses']);
                         <?php else: ?>
                             <?php foreach ($daftarEvent as $e): ?>
                                 <?php
-                                    $idEv       = (int) $e->getIdEvent();
-                                    $statusRaw  = $e->getStatusEvent();
-                                    $isOpen     = ($statusRaw === 'open_recruitment');
-                                    $dataStatus = $isOpen ? 'buka' : 'tutup';
-                                    $jmlDiv     = (int) ($jumlahDivisiPerEvent[$idEv] ?? 0);
-                                    $jmlPend    = (int) ($jumlahPendaftarPerEvent[$idEv] ?? 0);
+                                $idEv = (int) $e->getIdEvent();
+                                $statusRaw = $e->getStatusEvent();
+                                $isOpen = ($statusRaw === 'open_recruitment');
+                                $dataStatus = $isOpen ? 'buka' : 'tutup';
+                                $jmlDiv = (int) ($jumlahDivisiPerEvent[$idEv] ?? 0);
+                                $jmlPend = (int) ($jumlahPendaftarPerEvent[$idEv] ?? 0);
                                 ?>
-                                <tr data-status="<?= $dataStatus ?>" data-nama="<?= htmlspecialchars($e->getNamaEvent()) ?>" data-pendaftar="<?= $jmlPend ?>">
+                                <tr data-status="<?= $dataStatus ?>" data-nama="<?= htmlspecialchars($e->getNamaEvent()) ?>"
+                                    data-pendaftar="<?= $jmlPend ?>">
                                     <td><span class="utama"><?= htmlspecialchars($e->getNamaEvent()) ?></span></td>
                                     <td><?= htmlspecialchars($e->getTanggalEvent()) ?></td>
                                     <td>
@@ -117,10 +121,11 @@ unset($_SESSION['error'], $_SESSION['sukses']);
                                     <td class="sel-aksi">
                                         <a href="kelola_divisi.php?id=<?= $idEv ?>" class="aksi aksi-detail">Divisi</a>
                                         <a href="edit_event.php?id=<?= $idEv ?>" class="aksi aksi-detail">Ubah</a>
-                                        <form action="../proses/proses_event.php" method="POST" style="display:inline" onsubmit="return confirm('Hapus event ini?')">
-                                            <input type="hidden" name="aksi" value="hapus">
-                                            <input type="hidden" name="id_event" value="<?= $idEv ?>">
-                                            <button type="submit" class="aksi aksi-hapus">Hapus</button>
+                                        <form action="../proses/proses_event.php" method="POST" style="display:inline"
+                                            onsubmit="return confirm('Hapus event ini beserta <?= $jmlDiv ?> divisi di dalamnya?')">
+                                        <input type="hidden" name="aksi" value="hapus">
+                                        <input type="hidden" name="id_event" value="<?= $idEv ?>">
+                                        <button type="submit" class="aksi aksi-hapus">Hapus</button>
                                         </form>
                                     </td>
                                 </tr>
@@ -133,8 +138,9 @@ unset($_SESSION['error'], $_SESSION['sukses']);
         </section>
     </main>
 
-   <!-- MODAL TAMBAH EVENT -->
-    <div class="modal-overlay" id="modalTambahEvent" style="position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; z-index: 2147483647 !important; padding: 24px 16px !important; box-sizing: border-box !important;">
+    <!-- MODAL TAMBAH EVENT -->
+    <div class="modal-overlay" id="modalTambahEvent"
+        style="position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; z-index: 2147483647 !important; padding: 24px 16px !important; box-sizing: border-box !important;">
         <form class="panel-form" id="formTambahEvent" action="../proses/proses_event.php" method="POST">
             <input type="hidden" name="aksi" value="tambah">
             <div class="modal-kepala">
@@ -144,7 +150,8 @@ unset($_SESSION['error'], $_SESSION['sukses']);
 
             <div class="kolom">
                 <label for="nama_event">Nama Event</label>
-                <input type="text" id="nama_event" name="nama_event" placeholder="Contoh: Seminar Nasional Teknologi" required>
+                <input type="text" id="nama_event" name="nama_event" placeholder="Contoh: Seminar Nasional Teknologi"
+                    required>
             </div>
 
             <div class="dua-kolom">
@@ -172,7 +179,8 @@ unset($_SESSION['error'], $_SESSION['sukses']);
                 <div class="daftar-input-divisi" id="daftarInputDivisi">
                     <div class="baris-input-divisi">
                         <input type="text" name="nama_divisi[]" placeholder="Nama divisi (misal: Acara)" required>
-                        <input type="number" name="kuota[]" min="1" value="5" placeholder="Kuota" title="Jumlah kuota" required>
+                        <input type="number" name="kuota[]" min="1" value="5" placeholder="Kuota" title="Jumlah kuota"
+                            required>
                         <button type="button" class="btn-hapus-baris" title="Hapus divisi" disabled>&times;</button>
                     </div>
                 </div>
@@ -186,50 +194,7 @@ unset($_SESSION['error'], $_SESSION['sukses']);
     </div>
 
     <script src="../assets/js/dashboard.js"></script>
-    <script>
-        const modal = document.getElementById('modalTambahEvent');
-        const btnBuka = document.getElementById('btnBukaModal');
-        const btnTutup = document.getElementById('btnTutupModal');
-        const btnBatal = document.getElementById('btnBatalModal');
-        const daftarDivisi = document.getElementById('daftarInputDivisi');
-        const btnTambahDivisi = document.getElementById('btnTambahBarisDivisi');
-
-        const tutupModal = () => modal.classList.remove('is-open');
-
-        btnBuka.addEventListener('click', () => modal.classList.add('is-open'));
-        btnTutup.addEventListener('click', tutupModal);
-        btnBatal.addEventListener('click', tutupModal);
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) tutupModal();
-        });
-
-        const perbaruiTombolHapus = () => {
-            const semuaBaris = daftarDivisi.querySelectorAll('.baris-input-divisi');
-            semuaBaris.forEach((baris) => {
-                const btnHapus = baris.querySelector('.btn-hapus-baris');
-                btnHapus.disabled = semuaBaris.length === 1;
-            });
-        };
-
-        btnTambahDivisi.addEventListener('click', () => {
-            const baris = document.createElement('div');
-            baris.className = 'baris-input-divisi';
-            baris.innerHTML = `
-                <input type="text" name="nama_divisi[]" placeholder="Nama divisi (misal: Publikasi)" required>
-                <input type="number" name="kuota[]" min="1" value="5" placeholder="Kuota" title="Jumlah kuota" required>
-                <button type="button" class="btn-hapus-baris" title="Hapus divisi">&times;</button>
-            `;
-            daftarDivisi.appendChild(baris);
-            baris.querySelector('input[type="text"]').focus();
-            perbaruiTombolHapus();
-        });
-
-        daftarDivisi.addEventListener('click', (e) => {
-            const btnHapus = e.target.closest('.btn-hapus-baris');
-            if (!btnHapus || btnHapus.disabled) return;
-            btnHapus.closest('.baris-input-divisi').remove();
-            perbaruiTombolHapus();
-        });
-    </script>
+    <script src="../assets/js/kelola-event.js?v=2"></script>
 </body>
+
 </html>
