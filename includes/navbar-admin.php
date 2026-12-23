@@ -21,7 +21,7 @@
                 <ul class="navbar__links">
                     <li><a href="dashboard_admin.php" class="<?= ($halaman ?? '') === 'dashboard' ? 'is-active' : '' ?>">Dashboard</a></li>
                     <li><a href="kelola_akun.php" class="<?= ($halaman ?? '') === 'akun' ? 'is-active' : '' ?>">Kelola Akun</a></li>
-                    <li><a href="verifikasi.php" class="<?= ($halaman ?? '') === 'verifikasi' ? 'is-active' : '' ?>">Verifikasi Panitia</a></li>
+                    <li><a href="verifikasi.php" class="<?= ($halaman ?? '') === 'verifikasi' ? 'is-active' : '' ?>">Verifikasi Rekruter</a></li>
                 </ul>
             </nav>
 

@@ -52,7 +52,7 @@ unset($_SESSION['error'], $_SESSION['sukses']);
 
             <div class="kepala-halaman">
                 <div>
-                    <h1>Verifikasi panitia / rekruter</h1>
+                    <h1>Verifikasi Rekruter</h1>
                     <p>Periksa berkas SK pendaftar yang ingin menjadi rekruter, lalu setujui atau tolak beserta catatannya.</p>
                 </div>
             </div>
