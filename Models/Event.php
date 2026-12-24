@@ -119,15 +119,8 @@ class Event {
         }
 
         $db = Database::getConnection();
-
-        // Cegah error Foreign Key jika event sudah memiliki divisi
-        $cek = $db->prepare("SELECT COUNT(*) FROM divisi WHERE id_event = ?");
-        $cek->execute([$id_event]);
-        if ($cek->fetchColumn() > 0) {
-            return false;
-        }
-
-        $stmt = $db->prepare("DELETE FROM event WHERE id_event = ?");
-        return $stmt->execute([$id_event]);
+        $stmt = $db->prepare("DELETE FROM event WHERE id_event = ? AND id_rekruter = ?");
+        $stmt->execute([$id_event, $id_rekruter]);
+        return $stmt->rowCount() > 0;
     }
 }

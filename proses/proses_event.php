@@ -113,15 +113,35 @@ if ($aksi === 'ubah') {
 }
 
 if ($aksi === 'hapus') {
-    $id_event = (int) ($_POST['id_event'] ?? 0);
+    $id_event    = (int) ($_POST['id_event'] ?? 0);
+    $id_rekruter = (int) $_SESSION['id_rekruter'];
+
+    // 1. Pastikan event memang ada dan milik rekruter ini
+    if (!Event::milikRekruterIni($id_event, $id_rekruter)) {
+        kembali('error', 'Event tidak ditemukan.');
+    }
+
+    // 2. Cek langsung apakah masih ada pendaftar di divisi mana pun
+    $db = Database::getConnection();
+    $stmtCek = $db->prepare("
+        SELECT COUNT(*)
+        FROM pendaftaran p
+        JOIN divisi d ON d.id_divisi = p.id_divisi
+        WHERE d.id_event = ?
+    ");
+    $stmtCek->execute([$id_event]);
+
+    if ((int) $stmtCek->fetchColumn() > 0) {
+        kembali('error', 'Event tidak bisa dihapus karena sudah ada pendaftar.');
+    }
 
     try {
-        if (Event::hapusEvent($id_event, $_SESSION['id_rekruter'])) {
+        if (Event::hapusEvent($id_event, $id_rekruter)) {
             kembali('sukses', 'Event berhasil dihapus.');
         }
-        kembali('error', 'Event tidak ditemukan.');
+        kembali('error', 'Event gagal dihapus.');
     } catch (\PDOException $e) {
-        if ($e->getCode() == 23000) {
+        if ((string) $e->getCode() === '23000') {
             kembali('error', 'Event tidak bisa dihapus karena sudah ada pendaftar.');
         }
         throw $e;

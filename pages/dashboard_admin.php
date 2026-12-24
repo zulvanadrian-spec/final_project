@@ -53,7 +53,12 @@ $persenEventBuka = $totalEvent > 0 ? round(($eventBuka / $totalEvent) * 100) : 0
 $persenBelumDiperiksa = $totalPendaftaran > 0 ? round(($belumDiperiksa / $totalPendaftaran) * 100) : 0;
 
 // 5 akun terbaru & maksimal 3 pratinjau pengajuan menunggu
-$akunTerbaru = array_slice(array_reverse($semuaAkun), 0, 5);
+$akunTerbaru = $akunTerbaru = $db->query("
+    SELECT id_user, nama_user, email, role
+    FROM user
+    ORDER BY id_user DESC
+    LIMIT 5
+")->fetchAll(\PDO::FETCH_ASSOC);
 $previewPengajuan = array_slice($pengajuanMenunggu, 0, 3);
 
 // Daftar seluruh event beserta nama rekruter, jumlah divisi, dan jumlah pendaftar
