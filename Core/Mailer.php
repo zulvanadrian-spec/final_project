@@ -67,4 +67,26 @@ class Mailer {
 
         $mail->send();
     }
+
+    public static function kabarkanKeputusanEvent($email, $nama, $namaEvent, $keputusan, $catatan = null) {
+    $mail = self::buatMailer();
+    $mail->addAddress($email, $nama);
+
+    $teksCatatan = '';
+    if (!empty($catatan)) {
+        $label = strtolower(trim((string) $keputusan)) === 'ditolak' ? 'Alasan penolakan' : 'Catatan rekruter';
+        $teksCatatan = "\n\n{$label}:\n{$catatan}";
+    }
+
+    $statusNormal = strtolower(trim((string) $keputusan));
+    if ($statusNormal === 'disetujui' || $statusNormal === 'diterima') {
+        $mail->Subject = "Status Pendaftaran Event: Diterima - {$namaEvent}";
+        $mail->Body    = "Halo {$nama},\n\nSelamat! Pendaftaran kamu pada event \"{$namaEvent}\" telah diterima oleh rekruter. Silakan login ke Sylvara untuk melihat detail selanjutnya.{$teksCatatan}";
+    } else {
+        $mail->Subject = "Status Pendaftaran Event: Ditolak - {$namaEvent}";
+        $mail->Body    = "Halo {$nama},\n\nMaaf, pendaftaran kamu pada event \"{$namaEvent}\" belum dapat diterima oleh rekruter.{$teksCatatan}";
+    }
+
+    $mail->send();
+}
 }
