@@ -104,7 +104,7 @@ Setelah instalasi selesai, gunakan checklist singkat ini untuk memastikan seluru
 *(Catatan: Untuk keamanan, gunakan akun **dummy** khusus demo saat menguji penghapusan akun atau membagikan kredensial uji coba.)*
 
 ## 🌐 Demo Online
-* **Live URL:** <https://sylvara.wuaze.com>
+* **Live URL:** <https://sylvara.yipanel.my.id/>
 
 ## 📄 Lisensi
 Proyek ini dibuat untuk keperluan akademik dan pembelajaran.
