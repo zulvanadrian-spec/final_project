@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 23, 2026 at 01:58 PM
+-- Generation Time: Dec 25, 2026 at 06:30 AM
 -- Server version: 8.0.30
 -- PHP Version: 8.1.10
 
@@ -67,7 +67,9 @@ INSERT INTO `divisi` (`id_divisi`, `id_event`, `nama_divisi`, `kuota`) VALUES
 (20, 11, 'Dokumentasi & Publikasi', 3),
 (21, 11, 'Logistik', 6),
 (23, 10, 'Publikasi & Dokumentasi', 3),
-(24, 10, 'Kordinasi Lapangan', 3);
+(24, 10, 'Kordinasi Lapangan', 3),
+(25, 13, 'Kordinator Lapangan', 5),
+(26, 13, 'Publikasi & Dokumentasi', 3);
 
 -- --------------------------------------------------------
 
@@ -90,7 +92,8 @@ CREATE TABLE `event` (
 INSERT INTO `event` (`id_event`, `id_rekruter`, `nama_event`, `tanggal_event`, `status_event`) VALUES
 (9, 10, 'UBP Runn 27', '2027-03-11', 'direncanakan'),
 (10, 10, 'Boot Camp UI-UX Designer', '2026-12-29', 'open_recruitment'),
-(11, 12, 'Inaugurasi FIK', '2027-10-08', 'open_recruitment');
+(11, 12, 'Inaugurasi FIK', '2027-10-08', 'open_recruitment'),
+(13, 11, 'Seminnar Kebangsaan', '2027-01-02', 'open_recruitment');
 
 -- --------------------------------------------------------
 
@@ -143,7 +146,9 @@ INSERT INTO `pendaftaran` (`id_pendaftaran`, `id_mahasiswa`, `id_divisi`, `tangg
 (8, 14, 12, '2026-12-17 21:35:38', 'diterima'),
 (9, 12, 15, '2026-12-18 22:15:27', 'diterima'),
 (10, 15, 16, '2026-12-23 14:00:58', 'ditolak'),
-(11, 16, 16, '2026-12-23 14:03:21', 'menunggu');
+(11, 16, 16, '2026-12-23 14:03:21', 'menunggu'),
+(12, 14, 26, '2026-12-25 09:54:56', 'diterima'),
+(13, 12, 25, '2026-12-25 09:55:20', 'diterima');
 
 -- --------------------------------------------------------
 
@@ -170,7 +175,7 @@ INSERT INTO `pengajuan_rekruter` (`id_pengajuan`, `id_user`, `id_admin`, `progra
 (16, 27, 2, 'teknik informatika', 'sk_1796640612_738860b1.png', 'disetujui', 'anda telah diterima sebagai rekruter', '2026-12-07 17:50:12'),
 (17, 28, 2, 'Teknik Informatika', 'sk_1796721494_5aeb8a87.pdf', 'disetujui', 'Selamat Bergabung!!!, Anda telah diterima sebagai Rekruter!!', '2026-12-08 16:18:14'),
 (18, 30, 2, 'teknik mesin', 'sk_1797066929_ac8fbc5f.pdf', 'disetujui', 'Selamat bergabung, anda telah diterima sebagai Rekruter di Apikasi kami', '2026-12-12 16:15:29'),
-(20, 34, NULL, 'Sistem Informasi', 'sk_1797607945_4cd05326.pdf', 'menunggu', NULL, '2026-12-18 22:32:25');
+(21, 37, NULL, 'Teknik Industri', 'sk_1798179975_f58a7721.pdf', 'menunggu', NULL, '2026-12-25 13:26:15');
 
 -- --------------------------------------------------------
 
@@ -217,7 +222,9 @@ INSERT INTO `review` (`id_review`, `id_pendaftaran`, `id_rekruter`, `keputusan`,
 (7, 7, 10, 'diterima', 'Selaat Bergabung!!', '2026-12-12 16:07:18'),
 (8, 8, 10, 'diterima', 'Selamat diterima! Info grup kepanitiaan akan dikirim via WhatsApp.', '2026-12-18 22:17:50'),
 (9, 9, 10, 'diterima', 'Selamat diterima! Info grup kepanitiaan akan dikirim via WhatsApp.', '2026-12-18 22:19:51'),
-(10, 10, 10, 'ditolak', 'Mohon maaf, profil belum sesuai kebutuhan divisi saat ini.', '2026-12-23 14:05:48');
+(10, 10, 10, 'ditolak', 'Mohon maaf, profil belum sesuai kebutuhan divisi saat ini.', '2026-12-23 14:05:48'),
+(11, 12, 11, 'diterima', 'Selamat diterima! Info grup kepanitiaan akan dikirim via WhatsApp.', '2026-12-25 09:56:13'),
+(12, 13, 11, 'diterima', 'Selamat diterima! Info grup kepanitiaan akan dikirim via WhatsApp.', '2026-12-25 10:36:14');
 
 -- --------------------------------------------------------
 
@@ -238,15 +245,15 @@ CREATE TABLE `user` (
 --
 
 INSERT INTO `user` (`id_user`, `role`, `nama_user`, `email`, `password`) VALUES
-(26, 'admin', 'Zulavanadriansa Futra', 'zulvanadrian+admin@gmail.com', '$2y$10$U1zEOEpSFpsAIccVsuv28OhNlxH3OJqCu6fNoMz6ZdzvzE9QNcwCa'),
-(27, 'rekruter', 'Siti Maghfirah Rahmadhany', 'zulvanadrian+rekruter2@gmail.com', '$2y$10$xTmZ3BzUkNv0x4jIC4i7mu1.U2YcLf39AAYptKxQbrkhWcZIJxvSq'),
-(28, 'rekruter', 'Dimas Rizal Tiansyah', 'zulvanadrian+rekruter3@gmail.com', '$2y$10$k/2cDqeLMuyN5xOhiWKsbOAdPkbMAPLcwSqPJF6vyrk/q9uw.J.E2'),
-(29, 'mahasiswa', 'zulvan adrian', 'zulvanadrian+mahasiswa@gmail.com', '$2y$10$4w0APMH9T2/861bfYL/km.bS1IYkvFgDLAv9OsnQQ8CE7S3ieMZ9q'),
+(26, 'admin', 'Zulavanadriansa Futra', 'demosylvara+admin@gmail.com', '$2y$10$U1zEOEpSFpsAIccVsuv28OhNlxH3OJqCu6fNoMz6ZdzvzE9QNcwCa'),
+(27, 'rekruter', 'Siti Maghfirah Rahmadhany', 'demosylvara+rekruter2@gmail.com', '$2y$10$xTmZ3BzUkNv0x4jIC4i7mu1.U2YcLf39AAYptKxQbrkhWcZIJxvSq'),
+(28, 'rekruter', 'Dimas Rizal Tiansyah', 'demosylvara+rekruter3@gmail.com', '$2y$10$02joJ2wBEJxRH/Chkk3NHe3WFDpbHlt3FbbkuzTlaLiK2Kp2Uv6jy'),
+(29, 'mahasiswa', 'zulvan adrian', 'demosylvara+mahasiswa@gmail.com', '$2y$10$Fx3u2b/f61sZ4TnQZw.YzuCKtXD/uw3mqdSVFJOTLRc5Q1mi9L7rG'),
 (30, 'rekruter', 'Ray Hanung Bintang Mahatma', 'zulvanadrian+rekruter@gmail.com', '$2y$10$zsr.jojaJ3XJ5uR3AnYZSePqH4DBa91po3Nr/r6XW5zTMlrxpjsBS'),
-(33, 'mahasiswa', 'Flora Shafiq', 'zulvanadrian+mahasiswa2@gmail.com', '$2y$10$Gh6fgFQWUaQVjB5cuEwnrOpUm674jKTmBVLybZf.8GHwHOCegUx8y'),
-(34, 'rekruter', 'Anthony Wicaksono', 'anthony@gmail.com', '$2y$10$xYhM/OILGe3ymUaLfPebp.7Z.SxW5Bq7gBQW7fu7fR5Xz1GNM3Qgu'),
+(33, 'mahasiswa', 'Flora Shafiq', 'demosylvara+mahasiswa2@gmail.com', '$2y$10$S/eKf0kZDuLOdK12ggaS.uzPJIAKnqGtsVyfsRGABporChtJwySCK'),
 (35, 'mahasiswa', 'Jenna Ortega', 'zulvanadrian+jenna@gmail.com', '$2y$10$25I4tZRnNd20W6Gt/44ozuaDiCBMUzwO5fjIqztMVnvliYVAiXRve'),
-(36, 'mahasiswa', 'Steve Subianto', 'zulvanadrian+steve@gmail.com', '$2y$10$4a.wqg4/ZOx7cLrI4jeIteP.daE9D46Na7Sl9.6AnUWuqWHioDZe6');
+(36, 'mahasiswa', 'Steve Subianto', 'zulvanadrian+steve@gmail.com', '$2y$10$4a.wqg4/ZOx7cLrI4jeIteP.daE9D46Na7Sl9.6AnUWuqWHioDZe6'),
+(37, 'rekruter', 'Budi Rakabuming', 'demosylvara+budi@gmail.com', '$2y$10$mbv1PB86eWjohkQz2HSrXuVulYVK88xq8A9knACyulye/n8fYbgEG');
 
 --
 -- Indexes for dumped tables
@@ -335,13 +342,13 @@ ALTER TABLE `admin`
 -- AUTO_INCREMENT for table `divisi`
 --
 ALTER TABLE `divisi`
-  MODIFY `id_divisi` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
+  MODIFY `id_divisi` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
 -- AUTO_INCREMENT for table `event`
 --
 ALTER TABLE `event`
-  MODIFY `id_event` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `id_event` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `mahasiswa`
@@ -353,13 +360,13 @@ ALTER TABLE `mahasiswa`
 -- AUTO_INCREMENT for table `pendaftaran`
 --
 ALTER TABLE `pendaftaran`
-  MODIFY `id_pendaftaran` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `id_pendaftaran` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `pengajuan_rekruter`
 --
 ALTER TABLE `pengajuan_rekruter`
-  MODIFY `id_pengajuan` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `id_pengajuan` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
 -- AUTO_INCREMENT for table `rekruter`
@@ -371,13 +378,13 @@ ALTER TABLE `rekruter`
 -- AUTO_INCREMENT for table `review`
 --
 ALTER TABLE `review`
-  MODIFY `id_review` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id_review` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `user`
 --
 ALTER TABLE `user`
-  MODIFY `id_user` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
+  MODIFY `id_user` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=38;
 
 --
 -- Constraints for dumped tables
