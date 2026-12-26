@@ -1,4 +1,4 @@
-# 🌿 Sylvara — Sistem Rekrutmen Kepanitiaan Event Kampus
+# 🌿 Sylvara — Aplikasi  Pendaftaran Kepanitiaan Event Kampus
 
 **Sylvara**
 adalah aplikasi web berbasis PHP (OOP) dan MySQL yang dirancang untuk memusatkan seluruh proses rekrutmen kepanitiaan event kampus—mulai dari pengajuan akun rekruter oleh organisasi/panitia, publikasi event beserta kuota divisi, pendaftaran mahasiswa, hingga proses seleksi dan pencatatan hasil review secara terstruktur.
